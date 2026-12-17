@@ -876,6 +876,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <option value="1.15">⚡ Đọc nhanh (1.15x)</option>
       </select>
       <button class="pill-select" onclick="stopTTS()">⏹ Dừng đọc</button>
+      <span id="server-sync-badge" class="pill-select" style="cursor:pointer;" onclick="document.querySelectorAll('.nav-btn')[3].click()" title="Trạng thái đồng bộ Google Sheets Server">☁️ Chưa kết nối Server</span>
     </div>
   </div>
 </header>
@@ -891,6 +892,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   <!-- TAB 1: ADAPTIVE ROADMAP -->
   <section id="tab-roadmap" class="screen active">
     <div class="card hero-rec" id="adaptive-rec-card"></div>
+    <div class="card" id="schedule-overdue-card"></div>
     <div class="stat-row" id="overall-stats"></div>
     <h2 style="margin: 18px 0 10px; font-size: 1.05rem;">📊 Tiến độ 6 Chuyên đề Toán Tư Duy (Tự động điều chỉnh theo kết quả)</h2>
     <div class="grid-2" id="topic-roadmap-grid"></div>
@@ -974,8 +976,29 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
   <!-- TAB 4: ERROR NOTEBOOK & STORAGE -->
   <section id="tab-notebook" class="screen">
+    <div class="card" id="server-config-card">
+      <h2 style="margin-top:0;">☁️ Lưu tiến độ & Bài trễ hạn lên Google Sheets Server</h2>
+      <p style="color:var(--muted);font-size:0.92rem;">Kết nối với Google Sheets (Apps Script) để lưu toàn bộ kết quả, tiến độ và số bài trễ hạn lên Server — đồng bộ tự động giữa iPad mini, máy Mac và điện thoại của ba mẹ.</p>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div>
+          <label><strong>Google Apps Script Web App URL:</strong></label><br>
+          <input id="inp-server-url" type="url" placeholder="https://script.google.com/macros/s/.../exec"
+            style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);font-size:16px;margin-top:4px;">
+        </div>
+        <div>
+          <label><strong>Mã học sinh (Student ID):</strong></label><br>
+          <input id="inp-student-id" type="text" placeholder="puchi-g4"
+            style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);font-size:16px;margin-top:4px;">
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+        <button class="btn btn-primary btn-sm" onclick="saveServerConfig()">💾 Lưu kết nối & Đồng bộ lên Server</button>
+        <button class="btn btn-outline btn-sm" onclick="loadFromServer(false)">⬇️ Tải tiến độ từ Server về máy</button>
+        <span id="server-msg" style="font-size:0.86rem;color:var(--muted);"></span>
+      </div>
+    </div>
     <div class="card">
-      <h2 style="margin-top:0;">💾 Lưu & Sao lưu Lộ trình học</h2>
+      <h2 style="margin-top:0;">💾 Sao lưu dự phòng (.json)</h2>
       <p style="color:var(--muted);font-size:0.9rem;">Lộ trình học của bé được tự động lưu trên trình duyệt này. Ba mẹ có thể xuất file dự phòng hoặc chuyển sang máy khác (iPad/Laptop).</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
         <button class="btn btn-primary btn-sm" onclick="exportProgress()">⬇️ Tải file Lộ trình (.json)</button>
@@ -1005,6 +1028,11 @@ const TOPICS = __TOPICS_JSON__;
 const QB = __QB_JSON__;
 
 const STORAGE_KEY = 'tdn_math_g4_adaptive_v1';
+const SERVER_CFG_KEY = 'tdn_server_config_v1';
+
+function todayStr() {
+  return new Date().toISOString().slice(0, 10);
+}
 
 function defaultState() {
   const topics = {};
@@ -1014,6 +1042,7 @@ function defaultState() {
   return {
     gradePhase: 'HK1 Lớp 4 — Xây nền tảng',
     langMode: 'bi',
+    schedule: { startDate: todayStr(), sessionsPerWeek: 2 },
     topics,
     wrongIds: [],
     wrongNotes: {},
@@ -1022,9 +1051,21 @@ function defaultState() {
 }
 
 let state = loadState();
+let serverConfig = loadServerConfig();
 let currentLessonId = 'c1';
 let quizSession = null;
 let timerInterval = null;
+
+function loadServerConfig() {
+  try {
+    const raw = localStorage.getItem(SERVER_CFG_KEY);
+    if (!raw) return { url: '', studentId: 'puchi-g4' };
+    const p = JSON.parse(raw);
+    return { url: p.url || '', studentId: p.studentId || 'puchi-g4' };
+  } catch (e) {
+    return { url: '', studentId: 'puchi-g4' };
+  }
+}
 
 function loadState() {
   try {
@@ -1032,14 +1073,136 @@ function loadState() {
     if (!raw) return defaultState();
     const parsed = JSON.parse(raw);
     const def = defaultState();
-    return { ...def, ...parsed, topics: { ...def.topics, ...(parsed.topics || {}) } };
+    return {
+      ...def,
+      ...parsed,
+      schedule: { ...def.schedule, ...(parsed.schedule || {}) },
+      topics: { ...def.topics, ...(parsed.topics || {}) }
+    };
   } catch (e) {
     return defaultState();
   }
 }
 
-function saveState() {
+function saveState(syncNow = false, newSession = null) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  if (syncNow && serverConfig.url) {
+    syncToServer(newSession);
+  }
+}
+
+function computeScheduleStats() {
+  const start = new Date((state.schedule && state.schedule.startDate) || todayStr());
+  const now = new Date();
+  const diffDays = Math.max(0, Math.floor((now - start) / 86400000));
+  const perWeek = Math.max(1, parseInt((state.schedule && state.schedule.sessionsPerWeek) || 2, 10));
+  // Expected sessions: at least 1 if started, growing by perWeek every 7 days
+  const expectedSessions = Math.max(1, Math.floor(((diffDays + 1) * perWeek) / 7));
+  const completedSessions = state.history.length;
+  const overdueCount = Math.max(0, expectedSessions - completedSessions);
+
+  let totalAttempts = 0, totalCorrect = 0;
+  TOPICS.forEach(t => {
+    totalAttempts += state.topics[t.id].attempts;
+    totalCorrect += state.topics[t.id].correct;
+  });
+  const accuracyPct = totalAttempts ? Math.round(totalCorrect * 100 / totalAttempts) : 0;
+
+  return { diffDays, perWeek, expectedSessions, completedSessions, overdueCount, accuracyPct };
+}
+
+function setSyncBadge(text, bg = '') {
+  const el = document.getElementById('server-sync-badge');
+  if (!el) return;
+  el.textContent = text;
+  if (bg) el.style.background = bg;
+  else el.style.background = '';
+}
+
+async function syncToServer(newSession = null) {
+  if (!serverConfig.url) {
+    setSyncBadge('☁️ Chưa kết nối Server');
+    return;
+  }
+  setSyncBadge('⏳ Đang lưu Server...');
+  const stats = computeScheduleStats();
+  try {
+    const res = await fetch(serverConfig.url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        studentId: serverConfig.studentId || 'puchi-g4',
+        state,
+        stats,
+        newSession
+      })
+    });
+    const data = await res.json();
+    if (data && data.ok) {
+      setSyncBadge('☁️ Đã lưu Server', 'rgba(22,163,74,0.45)');
+      const msgEl = document.getElementById('server-msg');
+      if (msgEl) msgEl.textContent = `✅ Đã đồng bộ lên Google Sheets lúc ${data.savedAt || ''}`;
+    } else {
+      setSyncBadge('⚠️ Lỗi lưu Server', 'rgba(220,38,38,0.45)');
+    }
+  } catch (err) {
+    setSyncBadge('⚠️ Lỗi mạng Server', 'rgba(217,119,6,0.45)');
+  }
+}
+
+async function loadFromServer(silent = false) {
+  if (!serverConfig.url) {
+    setSyncBadge('☁️ Chưa kết nối Server');
+    return;
+  }
+  setSyncBadge('⏳ Đang tải từ Server...');
+  try {
+    const sep = serverConfig.url.includes('?') ? '&' : '?';
+    const url = `${serverConfig.url}${sep}studentId=${encodeURIComponent(serverConfig.studentId || 'puchi-g4')}`;
+    const res = await fetch(url);
+    const data = await res.json();
+    if (data && data.ok && data.found && data.state && data.state.topics) {
+      const def = defaultState();
+      state = {
+        ...def,
+        ...data.state,
+        schedule: { ...def.schedule, ...(data.state.schedule || {}) },
+        topics: { ...def.topics, ...(data.state.topics || {}) }
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+      setSyncBadge('☁️ Đã đồng bộ Server', 'rgba(22,163,74,0.45)');
+      const msgEl = document.getElementById('server-msg');
+      if (msgEl) msgEl.textContent = `✅ Đã tải tiến độ từ Server (cập nhật: ${data.updatedAt || ''})`;
+      if (!silent) alert('Đã tải tiến độ mới nhất từ Google Sheets Server!');
+    } else if (data && data.ok && !data.found) {
+      setSyncBadge('☁️ Server sẵn sàng');
+      if (!silent) alert('Chưa có dữ liệu trên Server cho mã học sinh này. Hãy bấm Lưu & Đồng bộ lên Server.');
+    }
+  } catch (err) {
+    setSyncBadge('⚠️ Không tải được Server', 'rgba(217,119,6,0.45)');
+    if (!silent) alert('Không kết nối được tới Google Sheets URL.');
+  }
+}
+
+function saveServerConfig() {
+  const url = (document.getElementById('inp-server-url').value || '').trim();
+  const studentId = (document.getElementById('inp-student-id').value || 'puchi-g4').trim();
+  serverConfig = { url, studentId };
+  localStorage.setItem(SERVER_CFG_KEY, JSON.stringify(serverConfig));
+  if (url) {
+    syncToServer(null);
+  } else {
+    setSyncBadge('☁️ Chưa kết nối Server');
+  }
+}
+
+function saveScheduleSettings() {
+  const sd = document.getElementById('inp-start-date').value;
+  const spw = parseInt(document.getElementById('inp-sessions-week').value, 10) || 2;
+  state.schedule = { startDate: sd || todayStr(), sessionsPerWeek: spw };
+  saveState(true, null);
+  renderRoadmap();
 }
 
 function setLangMode(mode) {
@@ -1220,6 +1383,42 @@ function renderRoadmap() {
     </div>
   `;
 
+  const sched = computeScheduleStats();
+  const schedCard = document.getElementById('schedule-overdue-card');
+  const overdueBadge = sched.overdueCount > 0
+    ? `<span class="badge badge-warn" style="font-size:0.88rem;padding:6px 14px;">⚠️ Đang trễ ${sched.overdueCount} buổi học</span>`
+    : `<span class="badge badge-lv1" style="font-size:0.88rem;padding:6px 14px;">✅ Đúng tiến độ (0 bài trễ)</span>`;
+
+  schedCard.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <strong style="font-size:1.05rem;">⏰ Theo dõi Lịch học & Bài trễ hạn</strong>
+          ${overdueBadge}
+        </div>
+        <div style="color:var(--muted);font-size:0.9rem;margin-top:6px;">
+          Mục tiêu: <strong>${sched.perWeek} buổi/tuần</strong> • Dự kiến đến hôm nay: <strong>${sched.expectedSessions} buổi</strong> • Đã hoàn thành: <strong>${sched.completedSessions} buổi</strong>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <label style="font-size:0.82rem;color:var(--muted);">Ngày bắt đầu:
+          <input id="inp-start-date" type="date" value="${state.schedule.startDate}" onchange="saveScheduleSettings()"
+            style="padding:5px 8px;border:1px solid var(--border);border-radius:8px;font-size:0.85rem;">
+        </label>
+        <label style="font-size:0.82rem;color:var(--muted);">Buổi/tuần:
+          <select id="inp-sessions-week" onchange="saveScheduleSettings()"
+            style="padding:5px 8px;border:1px solid var(--border);border-radius:8px;font-size:0.85rem;">
+            <option value="2" ${sched.perWeek === 2 ? 'selected' : ''}>2 buổi/tuần</option>
+            <option value="3" ${sched.perWeek === 3 ? 'selected' : ''}>3 buổi/tuần</option>
+            <option value="4" ${sched.perWeek === 4 ? 'selected' : ''}>4 buổi/tuần</option>
+            <option value="5" ${sched.perWeek === 5 ? 'selected' : ''}>5 buổi/tuần</option>
+          </select>
+        </label>
+        ${sched.overdueCount > 0 ? `<button class="btn btn-primary btn-sm" onclick="startRecommendedSession()">🚀 Học bù ngay</button>` : ''}
+      </div>
+    </div>
+  `;
+
   let totalAttempts = 0, totalCorrect = 0, unlockedSum = 0;
   TOPICS.forEach(t => {
     totalAttempts += state.topics[t.id].attempts;
@@ -1230,8 +1429,8 @@ function renderRoadmap() {
   document.getElementById('overall-stats').innerHTML = `
     <div class="stat-pill"><div class="stat-lbl">📝 Số câu đã làm</div><div class="stat-val">${totalAttempts} câu</div></div>
     <div class="stat-pill"><div class="stat-lbl">✅ Tỷ lệ chính xác</div><div class="stat-val">${acc}%</div></div>
+    <div class="stat-pill"><div class="stat-lbl">⏰ Bài học trễ hạn</div><div class="stat-val" style="color:${sched.overdueCount > 0 ? 'var(--danger)' : 'var(--success)'};">${sched.overdueCount} buổi</div></div>
     <div class="stat-pill"><div class="stat-lbl">🔓 Cấp độ mở khóa</div><div class="stat-val">${unlockedSum} / ${TOPICS.length * 3}</div></div>
-    <div class="stat-pill"><div class="stat-lbl">📅 Số buổi đã học</div><div class="stat-val">${state.history.length} buổi</div></div>
   `;
 
   const grid = document.getElementById('topic-roadmap-grid');
@@ -1974,14 +2173,15 @@ function finishQuiz() {
     }
   });
 
-  state.history.unshift({
+  const newSessionObj = {
     date: new Date().toLocaleString('vi-VN'),
     score: `${correctCount}/${quizSession.questions.length}`,
     pct: Math.round(correctCount * 100 / quizSession.questions.length),
     adjustments
-  });
+  };
+  state.history.unshift(newSessionObj);
   state.history = state.history.slice(0, 40);
-  saveState();
+  saveState(true, newSessionObj);
 
   quizSession.showAll = true;
   document.getElementById('btn-toggle-all').textContent = '🎯 Xem từng câu';
@@ -2001,6 +2201,11 @@ function finishQuiz() {
 
 // ==================== TAB 4: NOTEBOOK & STORAGE ====================
 function renderNotebook() {
+  const urlInp = document.getElementById('inp-server-url');
+  const idInp = document.getElementById('inp-student-id');
+  if (urlInp) urlInp.value = serverConfig.url || '';
+  if (idInp) idInp.value = serverConfig.studentId || 'puchi-g4';
+
   document.getElementById('wrong-count').textContent = state.wrongIds.length;
   document.getElementById('btn-retry-wrong').disabled = state.wrongIds.length === 0;
 
@@ -2044,7 +2249,7 @@ function renderNotebook() {
 
 function saveWrongNote(qid, val) {
   state.wrongNotes[qid] = val;
-  saveState();
+  saveState(true, null);
 }
 
 function startWrongRetry() {
@@ -2092,11 +2297,14 @@ function resetProgress() {
   }
 }
 
-// Init voices & UI
+// Init voices, UI & auto-load from server
 if ('speechSynthesis' in window) {
   window.speechSynthesis.onvoiceschanged = () => {};
 }
 renderAll();
+if (serverConfig.url) {
+  loadFromServer(true);
+}
 </script>
 </body>
 </html>
