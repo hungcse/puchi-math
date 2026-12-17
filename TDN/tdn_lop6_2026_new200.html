@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn Thi Lớp 6 – Trần Đại Nghĩa 2026 (Bộ đề mới 202 câu)</title>
+<style>
+:root{--teal:#0e7490;--teal-l:#e0f2fe;--bd:#e2e8f0;--r:10px;--f:'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f);background:#f0f9ff;min-height:100vh;color:#1e293b}
+#ss{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:2rem}
+.logo{font-size:2rem;font-weight:700;color:var(--teal);margin-bottom:.25rem}
+.sub{color:#64748b;margin-bottom:1.5rem;font-size:1rem}
+.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin-bottom:1.5rem;width:100%;max-width:460px}
+.sbox{background:#fff;border-radius:var(--r);padding:.9rem;text-align:center;border:1px solid var(--bd)}
+.snum{font-size:1.8rem;font-weight:700}.slbl{font-size:.75rem;color:#64748b;margin-top:2px}
+.cc{background:#fff;border-radius:var(--r);padding:1.25rem;width:100%;max-width:460px;border:1px solid var(--bd);margin-bottom:1.25rem}
+.cc h3{font-size:.9rem;color:#1e293b;margin-bottom:.75rem;font-weight:600}
+.cr{display:flex;gap:.6rem;margin-bottom:.6rem;flex-wrap:wrap}
+.cb{flex:1;min-width:70px;padding:.45rem;border:1.5px solid var(--bd);border-radius:6px;background:#fff;cursor:pointer;font-size:.8rem;color:#64748b;transition:all .15s}
+.cb.on{border-color:var(--teal);color:var(--teal);background:var(--teal-l);font-weight:600}
+.bstart{background:var(--teal);color:#fff;border:none;border-radius:var(--r);padding:.9rem 2rem;font-size:1rem;font-weight:600;cursor:pointer;width:100%;max-width:460px}
+.bstart:hover{background:#0c6680}
+#es{display:none;padding:1rem;max-width:760px;margin:0 auto}
+.eh{background:#fff;border-radius:var(--r);padding:.85rem 1.1rem;margin-bottom:.75rem;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--bd);position:sticky;top:0;z-index:10}
+.et{font-weight:600;color:var(--teal);font-size:.95rem}
+.tmr{font-size:1rem;font-weight:700;color:#1e293b;min-width:55px}
+.pbg{width:100%;height:4px;background:#e2e8f0;border-radius:2px;margin-bottom:.75rem;overflow:hidden}
+.pf{height:100%;background:var(--teal);border-radius:2px;transition:width .3s}
+.rg{background:#fff8ed;border:1.5px solid var(--teal);border-radius:var(--r);padding:1.1rem;margin-bottom:.75rem}
+.pb{font-size:.85rem;line-height:1.75;color:#374151;margin-bottom:.75rem;padding-bottom:.75rem;border-bottom:1px dashed #cbd5e1}
+.plbl{font-weight:600;color:var(--teal);font-size:.8rem;margin-bottom:.4rem}
+.qc{background:#fff;border:1px solid var(--bd);border-radius:var(--r);padding:1.1rem;margin-bottom:.6rem}
+.qcs{background:#fff;border:1px solid var(--bd);border-radius:var(--r);padding:1.1rem;margin-bottom:.6rem}
+.qn{font-size:.7rem;font-weight:600;color:#94a3b8;margin-bottom:.4rem}
+.qt{font-size:.9rem;line-height:1.55;margin-bottom:.65rem}
+.ops{display:flex;flex-direction:column;gap:.35rem}
+.ob{text-align:left;padding:.5rem .8rem;border:1.5px solid var(--bd);border-radius:6px;background:#fff;cursor:pointer;font-size:.83rem;color:#374151;transition:all .15s;line-height:1.35}
+.ob:hover{border-color:var(--teal);background:var(--teal-l)}
+.ob.on{border-color:var(--teal);background:var(--teal-l);color:var(--teal);font-weight:500}
+.wi{width:100%;padding:.5rem .8rem;border:1.5px solid var(--bd);border-radius:6px;font-size:.83rem;outline:none}
+.wi:focus{border-color:var(--teal)}
+.wcue{font-style:italic;color:#6366f1;background:#f0f0ff;padding:.4rem .7rem;border-radius:6px;font-size:.8rem;margin-bottom:.5rem}
+.sb{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--bd);padding:.85rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.ac{font-size:.85rem;color:#64748b}
+.bsub{background:var(--teal);color:#fff;border:none;border-radius:var(--r);padding:.65rem 1.5rem;font-size:.9rem;font-weight:600;cursor:pointer}
+#rs{display:none;padding:1.5rem;max-width:640px;margin:0 auto}
+.rc{background:#fff;border-radius:var(--r);padding:1.75rem;text-align:center;border:1px solid var(--bd);margin-bottom:1.25rem}
+.rscore{font-size:3rem;font-weight:800;color:var(--teal)}
+.rlbl{color:#64748b;margin-top:.2rem;font-size:.9rem}
+.rg2{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-top:1.25rem}
+.ri{background:#f8fafc;border-radius:8px;padding:.65rem;text-align:center}
+.rin{font-size:1.3rem;font-weight:700}.ril{font-size:.7rem;color:#64748b;margin-top:2px}
+.rvs{background:#fff;border-radius:var(--r);padding:1.1rem;border:1px solid var(--bd);margin-bottom:.75rem}
+.rvq{font-size:.85rem;font-weight:500;margin-bottom:.45rem;line-height:1.45}
+.rvo{display:flex;flex-direction:column;gap:.25rem}
+.ropt{padding:.4rem .65rem;border-radius:6px;font-size:.78rem;border:1px solid transparent}
+.ok{background:#dcfce7;border-color:#86efac;color:#166534}
+.ng{background:#fee2e2;border-color:#fca5a5;color:#991b1b}
+.nt{background:#f1f5f9;color:#475569}
+.expl{font-size:.75rem;color:#64748b;background:#f8fafc;padding:.4rem .65rem;border-radius:6px;margin-top:.4rem;border-left:3px solid var(--teal)}
+.ar{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.bs{border:1.5px solid var(--teal);color:var(--teal);background:#fff;border-radius:var(--r);padding:.55rem 1.1rem;font-size:.85rem;font-weight:600;cursor:pointer}
+.bs:hover{background:var(--teal-l)}
+.badge{display:inline-block;font-size:.65rem;padding:1px 6px;border-radius:20px;font-weight:600;margin-left:5px;vertical-align:middle}
+.bs{background:#E1F5EE;color:#0F6E56}.bm{background:#E6F1FB;color:#185FA5}.be{background:#EEEDFE;color:#534AB7}.bv{background:#FAEEDA;color:#854F0B}
+</style>
+</head>
+<body>
+<div id="ss">
+  <div class="logo">📚 TDN Lớp 6 – 2026</div>
+  <div class="sub">Bộ đề tổng hợp mới · 202 câu hỏi</div>
+  <div class="sgrid">
+    <div class="sbox"><div class="snum" style="color:#0F6E56">50</div><div class="slbl">Science (EN)</div></div>
+    <div class="sbox"><div class="snum" style="color:#185FA5">50</div><div class="slbl">Toán Logic</div></div>
+    <div class="sbox"><div class="snum" style="color:#534AB7">55</div><div class="slbl">English (Grammar+Reading+Writing)</div></div>
+    <div class="sbox"><div class="snum" style="color:#854F0B">47</div><div class="slbl">Tiếng Việt · LS · ĐL</div></div>
+  </div>
+  <div class="cc">
+    <h3>Chọn môn</h3>
+    <div class="cr" id="tb">
+      <button class="cb on" data-t="all">Tất cả</button>
+      <button class="cb" data-t="science">Science</button>
+      <button class="cb" data-t="math">Toán</button>
+      <button class="cb" data-t="english">Tiếng Anh</button>
+      <button class="cb" data-t="viet">TV/LS/ĐL</button>
+    </div>
+    <h3 style="margin-top:.9rem">Số câu</h3>
+    <div class="cr" id="nb">
+      <button class="cb on" data-n="20">20 câu</button>
+      <button class="cb" data-n="30">30 câu</button>
+      <button class="cb" data-n="50">50 câu</button>
+      <button class="cb" data-n="all">Tất cả</button>
+    </div>
+  </div>
+  <button class="bstart" onclick="go()">Bắt đầu thi thử ▶</button>
+</div>
+
+<div id="es">
+  <div class="eh">
+    <div><div class="et">TDN Lớp 6 – 2026</div><div style="font-size:.75rem;color:#64748b" id="esub"></div></div>
+    <div class="tmr" id="tmr">90:00</div>
+  </div>
+  <div class="pbg"><div class="pf" id="pf" style="width:0%"></div></div>
+  <div id="ec"></div>
+  <div class="sb">
+    <div class="ac" id="ac">Đã trả lời: 0 / 0</div>
+    <button class="bsub" onclick="submit()">Nộp bài ✓</button>
+  </div>
+</div>
+
+<div id="rs">
+  <div class="rc">
+    <div class="rscore" id="rsc">0/0</div>
+    <div class="rlbl">Điểm số</div>
+    <div class="rg2">
+      <div class="ri"><div class="rin" id="rco" style="color:#16a34a">0</div><div class="ril">Câu đúng</div></div>
+      <div class="ri"><div class="rin" id="rwr" style="color:#dc2626">0</div><div class="ril">Câu sai</div></div>
+      <div class="ri"><div class="rin" id="rpc">0%</div><div class="ril">Tỉ lệ đúng</div></div>
+      <div class="ri"><div class="rin" id="rtm">0:00</div><div class="ril">Thời gian</div></div>
+    </div>
+  </div>
+  <div class="ar">
+    <button class="bs" onclick="review()">Xem đáp án ✎</button>
+    <button class="bs" onclick="location.reload()">Thi lại ↺</button>
+  </div>
+  <div id="rc2"></div>
+</div>
+
+<script>
+const PASSAGES={  pnew_the_amazing_world: {label:'The Amazing World of Bees',text:'Bees are some of the most important insects on Earth. There are over 20,000 species of bees, but the honeybee is the most well-known. Bees live in large groups called colonies. A honeybee colony can contain up to 60,000 bees, all working together.\n\nBees play a vital role in nature by pollinating plants. When a bee visits a flower to collect nectar, pollen sticks to its body. The bee carries this pollen to the next flower, helping plants to reproduce. About one third of the food we eat depends on bee pollination.\n\nHoneybees are also famous for making honey. Worker bees collect nectar from flowers and bring it back to the hive. The nectar is then transformed into honey, which the colony uses as food during winter.\n\nUnfortunately, bee populations have been declining worldwide due to pesticides, habitat loss, and disease. Scientists and farmers are working together to protect these essential creatures.'},
+  pnew_marie_curie__a_pio: {label:'Marie Curie: A Pioneer of Science',text:'Marie Curie was one of the most remarkable scientists who ever lived. Born in Warsaw, Poland, in 1867, she overcame great obstacles to pursue her passion for science at a time when women were not usually allowed to study at universities.\n\nCurie moved to Paris, where she studied physics and mathematics. She worked tirelessly in her laboratory, often in very difficult conditions. Her research led to the discovery of two new elements: polonium, named after her homeland Poland, and radium.\n\nIn 1903, Marie Curie became the first woman to win the Nobel Prize, which she shared with her husband Pierre and another scientist for their work on radioactivity. In 1911, she won a second Nobel Prize in Chemistry, making her the first person ever to win Nobel Prizes in two different sciences.\n\nMarie Curie\'s discoveries transformed medicine. Radioactivity is now used in cancer treatment and medical imaging. Her legacy continues to inspire millions of scientists around the world.'},
+  pnew_plastic_pollution: {label:'Plastic Pollution: A Global Crisis',text:'Every year, millions of tonnes of plastic waste enter the world\'s oceans. Plastic bags, bottles, and packaging that are thrown away carelessly end up in rivers and eventually reach the sea. This plastic pollution is devastating for marine life.\n\nSea turtles often mistake plastic bags for jellyfish and swallow them. Seabirds feed plastic pieces to their chicks, believing it is food. Fish and other sea creatures become entangled in discarded fishing nets and plastic rings.\n\nPlastic takes hundreds of years to decompose. Instead of breaking down completely, it breaks into tiny pieces called microplastics. These microplastics are now found everywhere — in the deepest oceans, on mountain tops, and even inside the human body.\n\nMany countries are taking action. Some governments have banned single-use plastic bags. Scientists are developing new biodegradable materials. Volunteers around the world organise beach clean-ups every weekend. However, experts warn that individual action alone is not enough — large-scale industrial change is needed to solve this global crisis.'},
+  pnew_v_nh_h__long___k: {label:'Vịnh Hạ Long – Kỳ quan thiên nhiên thế giới',text:'Vịnh Hạ Long nằm ở tỉnh Quảng Ninh, miền Bắc Việt Nam. Đây là một trong những kỳ quan thiên nhiên đẹp nhất thế giới và đã được UNESCO công nhận là Di sản Thiên nhiên Thế giới hai lần, vào năm 1994 và 2000.\n\nVịnh Hạ Long có diện tích khoảng 1.553 km², với hơn 1.600 hòn đảo lớn nhỏ, trong đó khoảng 40 hòn đảo có người sinh sống. Những hòn đảo này được tạo thành từ đá vôi, trải qua hàng triệu năm bị sóng biển và mưa bào mòn, tạo nên những hình dáng kỳ lạ, độc đáo. Nhiều đảo có tên gọi dựa trên hình dáng của chúng như đảo Hòn Gà Chọi, đảo Hòn Đầu Người.\n\nDưới lòng biển và trong các hang động, vịnh Hạ Long là nơi cư trú của hàng trăm loài sinh vật quý hiếm. Mỗi năm, hàng triệu du khách từ khắp nơi trên thế giới đến thăm vịnh Hạ Long, đóng góp lớn cho ngành du lịch Việt Nam.'},
+  pnew_anh_h_ng_tr_n_h_ng: {label:'Anh hùng Trần Hưng Đạo',text:'Trần Hưng Đạo, tên thật là Trần Quốc Tuấn, là một danh tướng kiệt xuất của dân tộc Việt Nam. Ông sinh năm 1228 và mất năm 1300. Ông là cháu vua Trần Thái Tông và được phong là Hưng Đạo Đại Vương.\n\nTrong lịch sử Việt Nam, quân Mông Nguyên đã ba lần xâm lược nước ta vào các năm 1258, 1285 và 1288. Cả ba lần, dưới sự chỉ huy tài tình của Trần Hưng Đạo và tinh thần chiến đấu kiên cường của quân dân nhà Trần, quân xâm lược đều bị đánh bại. Trận Bạch Đằng năm 1288 là chiến thắng vĩ đại nhất, khi Trần Hưng Đạo dùng kế cắm cọc gỗ dưới lòng sông để đánh chìm thuyền giặc.\n\nÔng còn là tác giả của \'Hịch tướng sĩ\', bài hịch nổi tiếng kêu gọi tinh thần yêu nước và ý chí chiến đấu của quân sĩ. Ngày nay, Trần Hưng Đạo được thờ phụng ở nhiều nơi và được nhân dân coi là vị thần bảo hộ của đất nước.'},
+  pnew_r_ng_ng_p_m_n_c_n: {label:'Rừng ngập mặn Cần Giờ',text:'Rừng ngập mặn Cần Giờ nằm ở huyện Cần Giờ, thành phố Hồ Chí Minh. Đây là khu dự trữ sinh quyển được UNESCO công nhận vào năm 2000. Rừng có diện tích khoảng 75.000 ha, là lá phổi xanh của thành phố lớn nhất Việt Nam.\n\nRừng ngập mặn là môi trường sống đặc biệt, nơi cây cối sống được trong nước mặn. Hệ rễ cây đước, vẹt, mắm xoắn xuýt vào nhau, vừa giữ đất vừa tạo chỗ trú ngụ cho nhiều loài sinh vật. Tại Cần Giờ, hơn 200 loài chim và nhiều loài thú quý hiếm như khỉ đuôi dài, cá sấu hoa cà sinh sống.\n\nRừng ngập mặn đóng vai trò quan trọng trong việc bảo vệ bờ biển khỏi xói mòn và giảm thiểu tác hại của bão. Chúng còn hấp thụ một lượng lớn khí CO₂, góp phần làm chậm quá trình biến đổi khí hậu. Hàng năm, hàng nghìn học sinh và du khách đến tham quan, học tập và trải nghiệm hệ sinh thái độc đáo này.'}};
+const QB=[  {id:'s_n01',year:'2026',topic:'science',text:'What process converts liquid water into water vapor?',opts:['A) Condensation','B) Evaporation','C) Precipitation','D) Transpiration'],ans:1,expl:'Evaporation is when liquid water is heated and turns into water vapor gas.'},
+  {id:'s_n02',year:'2026',topic:'science',text:'Which layer of the atmosphere contains most of our weather?',opts:['A) Stratosphere','B) Mesosphere','C) Troposphere','D) Thermosphere'],ans:2,expl:'The troposphere is the lowest layer where clouds, rain and weather occur.'},
+  {id:'s_n03',year:'2026',topic:'science',text:'What causes rain to fall from clouds?',opts:['A) Wind pushes water droplets down','B) Water droplets combine and become heavy enough to fall','C) The sun heats the cloud','D) Cold air rises and pushes water out'],ans:1,expl:'Water droplets in clouds collide and merge; when heavy enough, gravity pulls them down as rain.'},
+  {id:'s_n04',year:'2026',topic:'science',text:'During the water cycle, what happens to water after it evaporates?',opts:['A) It becomes snow immediately','B) It sinks underground','C) It rises, cools, and condenses into clouds','D) It flows into rivers'],ans:2,expl:'Water vapor rises into the cooler upper atmosphere where it condenses around dust particles to form clouds.'},
+  {id:'s_n05',year:'2026',topic:'science',text:'Which of the following is NOT a form of precipitation?',opts:['A) Rain','B) Snow','C) Fog','D) Hail'],ans:2,expl:'Fog is water droplets suspended in air near the ground, not falling precipitation.'},
+  {id:'s_n06',year:'2026',topic:'science',text:'What do plants release into the air that contributes to the water cycle?',opts:['A) Carbon dioxide','B) Water vapor through transpiration','C) Oxygen','D) Nitrogen'],ans:1,expl:'Plants absorb water through roots and release water vapor through leaves — this is called transpiration.'},
+  {id:'s_n07',year:'2026',topic:'science',text:'What type of cloud is flat and low, often bringing light rain or drizzle?',opts:['A) Cumulus','B) Cirrus','C) Stratus','D) Cumulonimbus'],ans:2,expl:'Stratus clouds form in flat, gray layers close to the ground and often produce light rain or drizzle.'},
+  {id:'s_n08',year:'2026',topic:'science',text:'What season occurs in the Northern Hemisphere when Earth is tilted away from the Sun?',opts:['A) Summer','B) Spring','C) Autumn','D) Winter'],ans:3,expl:'When the Northern Hemisphere tilts away from the Sun, it receives less direct sunlight, causing winter.'},
+  {id:'s_n09',year:'2026',topic:'science',text:'Which of these correctly describes the water cycle order?',opts:['A) Precipitation → Evaporation → Condensation','B) Evaporation → Condensation → Precipitation','C) Condensation → Precipitation → Evaporation','D) Transpiration → Condensation → Evaporation'],ans:1,expl:'Water evaporates, rises and condenses into clouds, then falls as precipitation — the basic water cycle.'},
+  {id:'s_n10',year:'2026',topic:'science',text:'If the temperature drops below 0°C, precipitation will most likely fall as:',opts:['A) Rain','B) Fog','C) Snow','D) Dew'],ans:2,expl:'Below 0°C, water freezes and precipitation falls as snow or sleet instead of rain.'},
+  {id:'s_n11',year:'2026',topic:'science',text:'In a food chain, which organism is always the first link?',opts:['A) Carnivore','B) Decomposer','C) Producer','D) Herbivore'],ans:2,expl:'Producers (plants) use sunlight to make food and form the base of every food chain.'},
+  {id:'s_n12',year:'2026',topic:'science',text:'What do decomposers do in an ecosystem?',opts:['A) Hunt and eat other animals','B) Break down dead organisms returning nutrients to soil','C) Convert sunlight to food','D) Pollinate flowers'],ans:1,expl:'Decomposers like fungi and bacteria break down dead matter, recycling nutrients back into the soil.'},
+  {id:'s_n13',year:'2026',topic:'science',text:'A rabbit eats grass, and a fox eats the rabbit. The fox is a:',opts:['A) Producer','B) Primary consumer','C) Secondary consumer','D) Decomposer'],ans:2,expl:'The fox eats a primary consumer (rabbit), making it a secondary consumer.'},
+  {id:'s_n14',year:'2026',topic:'science',text:'What process do plants use to make their own food using sunlight?',opts:['A) Respiration','B) Transpiration','C) Fermentation','D) Photosynthesis'],ans:3,expl:'Photosynthesis uses sunlight, water, and CO₂ to produce glucose and oxygen.'},
+  {id:'s_n15',year:'2026',topic:'science',text:'If all the rabbits disappeared from a grassland, what would most likely happen to the fox population?',opts:['A) It would increase','B) It would stay the same','C) It would decrease','D) It would move underground'],ans:2,expl:'Foxes depend on rabbits for food. Less food means the fox population would decline.'},
+  {id:'s_n16',year:'2026',topic:'science',text:'Which gas do plants absorb during photosynthesis?',opts:['A) Oxygen','B) Nitrogen','C) Carbon dioxide','D) Hydrogen'],ans:2,expl:'Plants absorb carbon dioxide (CO₂) and use it along with water and sunlight to make glucose.'},
+  {id:'s_n17',year:'2026',topic:'science',text:'A biome with very little rainfall, extreme temperatures, and sparse plants is called:',opts:['A) Rainforest','B) Desert','C) Tundra','D) Savanna'],ans:1,expl:'Deserts receive less than 250mm of rain per year and have extreme temperature swings.'},
+  {id:'s_n18',year:'2026',topic:'science',text:'An organism that eats both plants and animals is called:',opts:['A) Herbivore','B) Carnivore','C) Omnivore','D) Decomposer'],ans:2,expl:'Omnivores eat both plants and animals — examples include bears, humans, and pigs.'},
+  {id:'s_n19',year:'2026',topic:'science',text:'What is the main source of energy for almost all food chains on Earth?',opts:['A) The Moon','B) Wind','C) The Sun','D) Heat from inside the Earth'],ans:2,expl:'The Sun provides the energy that plants capture through photosynthesis, powering nearly all food chains.'},
+  {id:'s_n20',year:'2026',topic:'science',text:'Which of these is an example of a decomposer?',opts:['A) Grass','B) Lion','C) Mushroom','D) Grasshopper'],ans:2,expl:'Mushrooms (fungi) are decomposers that break down dead organic material.'},
+  {id:'s_n21',year:'2026',topic:'science',text:'Which organ pumps blood around the body?',opts:['A) Lungs','B) Brain','C) Kidney','D) Heart'],ans:3,expl:'The heart is a muscular organ that pumps blood through the circulatory system to all parts of the body.'},
+  {id:'s_n22',year:'2026',topic:'science',text:'What is the main function of the lungs?',opts:['A) Filter blood','B) Exchange oxygen and carbon dioxide','C) Digest food','D) Produce hormones'],ans:1,expl:'The lungs absorb oxygen from air into the blood and release carbon dioxide out of the body.'},
+  {id:'s_n23',year:'2026',topic:'science',text:'How many bones are in the adult human body?',opts:['A) 106','B) 206','C) 306','D) 406'],ans:1,expl:'An adult human has 206 bones. Babies are born with about 270, which fuse together over time.'},
+  {id:'s_n24',year:'2026',topic:'science',text:'Which part of the eye controls how much light enters?',opts:['A) Retina','B) Cornea','C) Pupil','D) Lens'],ans:2,expl:'The pupil (a hole in the iris) expands in dim light and contracts in bright light to control light entry.'},
+  {id:'s_n25',year:'2026',topic:'science',text:'What is the role of white blood cells?',opts:['A) Carry oxygen','B) Fight infections and disease','C) Transport nutrients','D) Regulate temperature'],ans:1,expl:'White blood cells are part of the immune system — they identify and destroy bacteria, viruses, and other pathogens.'},
+  {id:'s_n26',year:'2026',topic:'science',text:'Food is broken down in the digestive system. What is the correct order?',opts:['A) Stomach → Mouth → Small intestine','B) Mouth → Stomach → Small intestine','C) Small intestine → Stomach → Mouth','D) Mouth → Small intestine → Stomach'],ans:1,expl:'Digestion begins in the mouth, continues in the stomach, and nutrients are absorbed in the small intestine.'},
+  {id:'s_n27',year:'2026',topic:'science',text:'Which organ filters waste products from the blood and produces urine?',opts:['A) Liver','B) Stomach','C) Pancreas','D) Kidney'],ans:3,expl:'The kidneys filter blood, remove waste and excess water, and produce urine.'},
+  {id:'s_n28',year:'2026',topic:'science',text:'The brain and spinal cord together form:',opts:['A) The circulatory system','B) The central nervous system','C) The endocrine system','D) The respiratory system'],ans:1,expl:'The brain and spinal cord make up the central nervous system (CNS), controlling body functions and processing information.'},
+  {id:'s_n29',year:'2026',topic:'science',text:'Which nutrient is the body\'s main source of energy?',opts:['A) Protein','B) Fat','C) Carbohydrate','D) Vitamins'],ans:2,expl:'Carbohydrates are broken down into glucose, the body\'s primary fuel source for energy.'},
+  {id:'s_n30',year:'2026',topic:'science',text:'What connects muscles to bones?',opts:['A) Ligaments','B) Tendons','C) Cartilage','D) Nerves'],ans:1,expl:'Tendons are tough fibrous tissues that connect muscles to bones, allowing movement.'},
+  {id:'s_n31',year:'2026',topic:'science',text:'Which planet is closest to the Sun?',opts:['A) Venus','B) Earth','C) Mars','D) Mercury'],ans:3,expl:'Mercury is the innermost planet in our solar system, orbiting closest to the Sun.'},
+  {id:'s_n32',year:'2026',topic:'science',text:'What causes day and night on Earth?',opts:['A) Earth revolving around the Sun','B) The Moon blocking sunlight','C) Earth rotating on its axis','D) Clouds covering the Sun'],ans:2,expl:'Earth rotates (spins) on its axis once every 24 hours, causing the cycle of day and night.'},
+  {id:'s_n33',year:'2026',topic:'science',text:'Which is the largest planet in our solar system?',opts:['A) Saturn','B) Uranus','C) Jupiter','D) Neptune'],ans:2,expl:'Jupiter is the largest planet — more than 1,300 Earths could fit inside it.'},
+  {id:'s_n34',year:'2026',topic:'science',text:'What is a \'full moon\'?',opts:['A) When the Moon is between Earth and Sun','B) When Earth is between the Sun and Moon','C) When the Moon is farthest from Earth','D) When the Moon disappears'],ans:1,expl:'A full moon occurs when Earth is between the Sun and Moon, so we see the fully lit side of the Moon.'},
+  {id:'s_n35',year:'2026',topic:'science',text:'What do we call a rocky object orbiting the Sun, mainly found between Mars and Jupiter?',opts:['A) Comet','B) Meteor','C) Asteroid','D) Satellite'],ans:2,expl:'Asteroids are rocky bodies orbiting the Sun. Most are in the Asteroid Belt between Mars and Jupiter.'},
+  {id:'s_n36',year:'2026',topic:'science',text:'How long does it take Earth to orbit the Sun once?',opts:['A) 24 hours','B) 28 days','C) 365 days','D) 12 months'],ans:2,expl:'Earth takes approximately 365.25 days (one year) to complete one orbit around the Sun.'},
+  {id:'s_n37',year:'2026',topic:'science',text:'What is the center of our solar system?',opts:['A) Earth','B) The Moon','C) Jupiter','D) The Sun'],ans:3,expl:'The Sun is at the center of our solar system, and all planets orbit around it.'},
+  {id:'s_n38',year:'2026',topic:'science',text:'Which planet is known for its large ring system?',opts:['A) Jupiter','B) Saturn','C) Uranus','D) Neptune'],ans:1,expl:'Saturn is famous for its spectacular ring system made of ice and rock particles.'},
+  {id:'s_n39',year:'2026',topic:'science',text:'What is gravity?',opts:['A) A force that pushes objects apart','B) A force that pulls objects toward each other','C) The heat from the Sun','D) The spinning of Earth'],ans:1,expl:'Gravity is a force of attraction between objects with mass. Earth\'s gravity keeps us on the ground.'},
+  {id:'s_n40',year:'2026',topic:'science',text:'A meteor that reaches Earth\'s surface without burning up is called a:',opts:['A) Asteroid','B) Comet','C) Meteorite','D) Satellite'],ans:2,expl:'When a meteor survives the journey through the atmosphere and lands on Earth, it is called a meteorite.'},
+  {id:'s_n41',year:'2026',topic:'science',text:'What is the unit used to measure electric current?',opts:['A) Volt','B) Watt','C) Ampere','D) Ohm'],ans:2,expl:'Electric current is measured in Amperes (amps). Volts measure voltage, Watts measure power.'},
+  {id:'s_n42',year:'2026',topic:'science',text:'Which material is the BEST conductor of electricity?',opts:['A) Rubber','B) Plastic','C) Wood','D) Copper'],ans:3,expl:'Copper is an excellent conductor of electricity, which is why it is used in electrical wires.'},
+  {id:'s_n43',year:'2026',topic:'science',text:'What type of energy does a stretched rubber band have?',opts:['A) Kinetic energy','B) Thermal energy','C) Elastic potential energy','D) Chemical energy'],ans:2,expl:'A stretched rubber band stores elastic potential energy, which converts to kinetic energy when released.'},
+  {id:'s_n44',year:'2026',topic:'science',text:'Which of these is a renewable energy source?',opts:['A) Coal','B) Natural gas','C) Petroleum','D) Solar power'],ans:3,expl:'Solar power is renewable because sunlight is continuously available. Coal, gas, and petroleum are fossil fuels that will run out.'},
+  {id:'s_n45',year:'2026',topic:'science',text:'What happens when you bring two north poles of magnets together?',opts:['A) They attract each other','B) They repel each other','C) One magnet loses its magnetism','D) Nothing happens'],ans:1,expl:'Like poles (N-N or S-S) repel each other. Opposite poles (N-S) attract.'},
+  {id:'s_n46',year:'2026',topic:'science',text:'A ball sitting at the top of a hill has:',opts:['A) Kinetic energy only','B) Thermal energy','C) Gravitational potential energy','D) No energy'],ans:2,expl:'Objects at height have gravitational potential energy due to their position. It converts to kinetic energy as they fall.'},
+  {id:'s_n47',year:'2026',topic:'science',text:'What is the function of a switch in an electrical circuit?',opts:['A) Generates electricity','B) Stores electricity','C) Opens or closes the circuit to control current flow','D) Converts electricity to light'],ans:2,expl:'A switch opens (breaks) or closes (completes) a circuit, turning devices off or on.'},
+  {id:'s_n48',year:'2026',topic:'science',text:'Sound travels FASTEST through which medium?',opts:['A) Air','B) Water','C) Vacuum','D) Solids'],ans:3,expl:'Sound travels fastest through solids because the particles are tightly packed, transmitting vibrations quickly.'},
+  {id:'s_n49',year:'2026',topic:'science',text:'What type of simple machine is a ramp used to load heavy boxes onto a truck?',opts:['A) Lever','B) Pulley','C) Wedge','D) Inclined plane'],ans:3,expl:'A ramp is an inclined plane — it allows you to move heavy objects using less force over a longer distance.'},
+  {id:'s_n50',year:'2026',topic:'science',text:'When light hits a mirror, it:',opts:['A) Is absorbed','B) Passes through','C) Is reflected','D) Changes color'],ans:2,expl:'Mirrors have smooth, shiny surfaces that reflect light. The angle of reflection equals the angle of incidence.'},
+  {id:'m_n01',year:'2026',topic:'math',text:'Tìm UCLN của 36 và 48.',opts:['A) 6','B) 12','C) 18','D) 24'],ans:1,expl:'36 = 4×9 = 2²×3², 48 = 2⁴×3. UCLN = 2²×3 = 12.'},
+  {id:'m_n02',year:'2026',topic:'math',text:'Dãy số: 2, 5, 10, 17, 26, ... Số tiếp theo là:',opts:['A) 35','B) 37','C) 39','D) 41'],ans:1,expl:'Hiệu liên tiếp: 3,5,7,9,... (tăng 2). Hiệu tiếp là 11 → 26+11=37.'},
+  {id:'m_n03',year:'2026',topic:'math',text:'Số nào sau đây là số nguyên tố?',opts:['A) 51','B) 57','C) 61','D) 63'],ans:2,expl:'61 chỉ chia hết cho 1 và 61. 51=3×17, 57=3×19, 63=9×7.'},
+  {id:'m_n04',year:'2026',topic:'math',text:'BCNN của 12 và 18 là:',opts:['A) 6','B) 24','C) 36','D) 72'],ans:2,expl:'12=2²×3, 18=2×3². BCNN=2²×3²=36.'},
+  {id:'m_n05',year:'2026',topic:'math',text:'Tìm x biết: 3x – 7 = 20',opts:['A) 7','B) 8','C) 9','D) 13'],ans:2,expl:'3x = 20+7 = 27, x = 27÷3 = 9.'},
+  {id:'m_n06',year:'2026',topic:'math',text:'Tổng tất cả các số lẻ từ 1 đến 19 là:',opts:['A) 81','B) 100','C) 90','D) 95'],ans:1,expl:'Các số lẻ: 1,3,5,7,9,11,13,15,17,19 — có 10 số, tổng = 10² = 100.'},
+  {id:'m_n07',year:'2026',topic:'math',text:'Một số tự nhiên chia cho 7 được thương là 12 dư 5. Số đó là:',opts:['A) 84','B) 89','C) 91','D) 96'],ans:1,expl:'Số = 7×12 + 5 = 84+5 = 89.'},
+  {id:'m_n08',year:'2026',topic:'math',text:'Dãy số: 1, 1, 2, 3, 5, 8, 13, ... Số tiếp theo là:',opts:['A) 18','B) 20','C) 21','D) 24'],ans:2,expl:'Đây là dãy Fibonacci: mỗi số = tổng 2 số liền trước. 8+13=21.'},
+  {id:'m_n09',year:'2026',topic:'math',text:'Có bao nhiêu số tự nhiên có 2 chữ số chia hết cho cả 3 và 5?',opts:['A) 5','B) 6','C) 7','D) 8'],ans:1,expl:'Chia hết cho cả 3 và 5 → chia hết cho 15. Số 2 chữ số chia hết cho 15: 15,30,45,60,75,90 → 6 số.'},
+  {id:'m_n10',year:'2026',topic:'math',text:'Kết quả của 125 × 8 là:',opts:['A) 900','B) 950','C) 1000','D) 1050'],ans:2,expl:'125 × 8 = 1000. (125 × 8 = 1000 là phép nhân cơ bản thường gặp)'},
+  {id:'m_n11',year:'2026',topic:'math',text:'Diện tích hình chữ nhật có chiều dài 12cm và chiều rộng 7cm là:',opts:['A) 38 cm²','B) 74 cm²','C) 84 cm²','D) 96 cm²'],ans:2,expl:'S = dài × rộng = 12 × 7 = 84 cm².'},
+  {id:'m_n12',year:'2026',topic:'math',text:'Một hình vuông có chu vi 36cm. Diện tích của nó là:',opts:['A) 64 cm²','B) 81 cm²','C) 100 cm²','D) 121 cm²'],ans:1,expl:'Cạnh = 36÷4 = 9cm. Diện tích = 9² = 81 cm².'},
+  {id:'m_n13',year:'2026',topic:'math',text:'Diện tích tam giác có đáy 10cm và chiều cao 6cm là:',opts:['A) 30 cm²','B) 60 cm²','C) 16 cm²','D) 32 cm²'],ans:0,expl:'S = (đáy × chiều cao) ÷ 2 = (10 × 6) ÷ 2 = 30 cm².'},
+  {id:'m_n14',year:'2026',topic:'math',text:'Chu vi hình tròn bán kính 7cm là (lấy π ≈ 3,14):',opts:['A) 21,98 cm','B) 43,96 cm','C) 49 cm','D) 153,86 cm'],ans:1,expl:'C = 2πr = 2 × 3,14 × 7 = 43,96 cm.'},
+  {id:'m_n15',year:'2026',topic:'math',text:'Một hộp hình hộp chữ nhật dài 8cm, rộng 5cm, cao 4cm. Thể tích của hộp là:',opts:['A) 120 cm³','B) 160 cm³','C) 180 cm³','D) 200 cm³'],ans:1,expl:'V = dài × rộng × cao = 8 × 5 × 4 = 160 cm³.'},
+  {id:'m_n16',year:'2026',topic:'math',text:'Tổng ba góc trong một tam giác bằng:',opts:['A) 90°','B) 180°','C) 270°','D) 360°'],ans:1,expl:'Tổng ba góc trong của bất kỳ tam giác nào đều bằng 180°.'},
+  {id:'m_n17',year:'2026',topic:'math',text:'Tam giác có ba cạnh bằng nhau được gọi là:',opts:['A) Tam giác vuông','B) Tam giác cân','C) Tam giác đều','D) Tam giác tù'],ans:2,expl:'Tam giác đều có ba cạnh và ba góc bằng nhau (mỗi góc 60°).'},
+  {id:'m_n18',year:'2026',topic:'math',text:'Diện tích hình thang có đáy lớn 10cm, đáy nhỏ 6cm và chiều cao 5cm là:',opts:['A) 30 cm²','B) 40 cm²','C) 50 cm²','D) 80 cm²'],ans:1,expl:'S = (đáy lớn + đáy nhỏ) × chiều cao ÷ 2 = (10+6)×5÷2 = 40 cm².'},
+  {id:'m_n19',year:'2026',topic:'math',text:'Một căn phòng hình chữ nhật dài 6m rộng 4m. Cần bao nhiêu gạch 40cm×40cm để lát sàn?',opts:['A) 100 viên','B) 150 viên','C) 200 viên','D) 250 viên'],ans:1,expl:'Diện tích phòng: 6×4=24m². Mỗi viên: 0,4×0,4=0,16m². Số viên: 24÷0,16=150.'},
+  {id:'m_n20',year:'2026',topic:'math',text:'Góc nào lớn hơn góc vuông và nhỏ hơn góc bẹt?',opts:['A) Góc nhọn','B) Góc tù','C) Góc bẹt','D) Góc phản'],ans:1,expl:'Góc nhọn < 90°, góc vuông = 90°, góc tù: 90°<góc<180°, góc bẹt = 180°.'},
+  {id:'m_n21',year:'2026',topic:'math',text:'Một xe đạp đi với vận tốc 15 km/h. Sau 2 giờ 30 phút, xe đó đi được bao xa?',opts:['A) 30 km','B) 35 km','C) 37,5 km','D) 45 km'],ans:2,expl:'2h30\' = 2,5h. Quãng đường = 15 × 2,5 = 37,5 km.'},
+  {id:'m_n22',year:'2026',topic:'math',text:'Một lớp có 40 học sinh, trong đó 55% là nữ. Số học sinh nam là:',opts:['A) 16','B) 18','C) 20','D) 22'],ans:1,expl:'Nữ: 40×55%=22 em. Nam: 40−22=18 em.'},
+  {id:'m_n23',year:'2026',topic:'math',text:'Bình có 120.000 đồng. Bình mua một cuốn sách giá 35.000 đồng và một bút giá 12.000 đồng. Bình còn lại bao nhiêu?',opts:['A) 63.000đ','B) 71.000đ','C) 73.000đ','D) 83.000đ'],ans:2,expl:'120.000 − 35.000 − 12.000 = 73.000 đồng.'},
+  {id:'m_n24',year:'2026',topic:'math',text:'Hai thùng đựng 150 lít dầu. Thùng thứ nhất nhiều hơn thùng thứ hai 20 lít. Thùng thứ hai chứa bao nhiêu lít?',opts:['A) 55 lít','B) 60 lít','C) 65 lít','D) 70 lít'],ans:2,expl:'Thùng 2 = (150−20)÷2 = 130÷2 = 65 lít.'},
+  {id:'m_n25',year:'2026',topic:'math',text:'Một tàu lửa đi từ A đến B mất 4 giờ với vận tốc 90 km/h. Quãng đường AB là:',opts:['A) 270 km','B) 320 km','C) 360 km','D) 400 km'],ans:2,expl:'S = v × t = 90 × 4 = 360 km.'},
+  {id:'m_n26',year:'2026',topic:'math',text:'Giảm một số đi 3 lần rồi cộng thêm 12 được 20. Số đó là:',opts:['A) 18','B) 24','C) 27','D) 36'],ans:1,expl:'(số÷3)+12=20 → số÷3=8 → số=24.'},
+  {id:'m_n27',year:'2026',topic:'math',text:'Năm nay bố 40 tuổi, con 10 tuổi. Bao nhiêu năm nữa tuổi bố gấp đôi tuổi con?',opts:['A) 15 năm','B) 20 năm','C) 25 năm','D) 30 năm'],ans:1,expl:'Sau x năm: 40+x = 2×(10+x) → 40+x=20+2x → x=20.'},
+  {id:'m_n28',year:'2026',topic:'math',text:'Một cửa hàng bán áo với giá 180.000đ sau khi đã giảm 10%. Giá gốc của áo là:',opts:['A) 190.000đ','B) 198.000đ','C) 200.000đ','D) 210.000đ'],ans:2,expl:'Giá bán = 90% giá gốc. Giá gốc = 180.000÷0,9 = 200.000đ.'},
+  {id:'m_n29',year:'2026',topic:'math',text:'Trên bản đồ tỉ lệ 1:500.000, đoạn đường dài 3cm tương ứng với thực tế là:',opts:['A) 1,5 km','B) 10 km','C) 15 km','D) 150 km'],ans:2,expl:'Thực tế = 3 × 500.000 cm = 1.500.000 cm = 15 km.'},
+  {id:'m_n30',year:'2026',topic:'math',text:'Một bể nước có thể tích 2.400 lít. Vòi A chảy vào 120 lít/phút, vòi B tháo ra 40 lít/phút. Sau bao lâu bể đầy (bể ban đầu rỗng)?',opts:['A) 15 phút','B) 20 phút','C) 30 phút','D) 40 phút'],ans:2,expl:'Mỗi phút bể tăng 120−40=80 lít. Thời gian = 2.400÷80 = 30 phút.'},
+  {id:'m_n31',year:'2026',topic:'math',text:'Điền số vào chỗ trống: 3, 6, 12, 24, __, 96',opts:['A) 36','B) 42','C) 48','D) 56'],ans:2,expl:'Mỗi số nhân 2: 24×2=48.'},
+  {id:'m_n32',year:'2026',topic:'math',text:'Có 5 người bắt tay nhau một lần. Tổng số cái bắt tay là:',opts:['A) 8','B) 10','C) 12','D) 15'],ans:1,expl:'C(5,2) = 5×4÷2 = 10 cái bắt tay.'},
+  {id:'m_n33',year:'2026',topic:'math',text:'An, Bình, Chi, Dũng xếp hàng. An không đứng đầu, Bình đứng sau Chi, Dũng đứng cuối. Chi đứng vị trí mấy?',opts:['A) 1','B) 2','C) 3','D) 4'],ans:0,expl:'Dũng đứng cuối (4). Bình sau Chi. An không đứng đầu → Chi đứng đầu (1), Bình đứng 2 hoặc 3, An đứng còn lại.'},
+  {id:'m_n34',year:'2026',topic:'math',text:'Một con ốc sên mỗi ngày leo lên 3m nhưng đêm trụt xuống 1m. Ốc sên cần bao nhiêu ngày để leo lên đỉnh tường cao 10m?',opts:['A) 4 ngày','B) 5 ngày','C) 6 ngày','D) 7 ngày'],ans:1,expl:'Mỗi ngày thực tế lên 2m. Sau 4 ngày lên 8m. Ngày 5: leo thêm 3m = 11m ≥ 10m → đến đỉnh ngày 5.'},
+  {id:'m_n35',year:'2026',topic:'math',text:'Hình vuông ABCD, E là trung điểm AB. Diện tích tam giác AED bằng bao nhiêu phần diện tích hình vuông?',opts:['A) 1/4','B) 1/3','C) 3/8','D) 1/2'],ans:0,expl:'AE = AB/2, AD = AB. S△AED = (AE×AD)/2 = (AB/2×AB)/2 = AB²/4 = 1/4 diện tích hình vuông.'},
+  {id:'m_n36',year:'2026',topic:'math',text:'Tìm số x: x + x/2 + x/4 = 56',opts:['A) 28','B) 32','C) 36','D) 42'],ans:1,expl:'x(1+1/2+1/4) = x×7/4 = 56 → x = 56×4/7 = 32.'},
+  {id:'m_n37',year:'2026',topic:'math',text:'Ba số liên tiếp có tổng là 57. Số lớn nhất là:',opts:['A) 17','B) 18','C) 19','D) 20'],ans:2,expl:'Ba số liên tiếp: n, n+1, n+2. Tổng = 3n+3 = 57 → n=18. Số lớn nhất: 20.'},
+  {id:'m_n38',year:'2026',topic:'math',text:'Có 100 học sinh, 70 em thích Toán, 60 em thích Văn, 45 em thích cả hai. Số em không thích môn nào là:',opts:['A) 10','B) 15','C) 20','D) 25'],ans:1,expl:'Thích ít nhất 1 môn = 70+60−45 = 85. Không thích môn nào = 100−85 = 15.'},
+  {id:'m_n39',year:'2026',topic:'math',text:'Một cây nến dài 20cm cháy hết trong 5 giờ. Sau 2 giờ cây nến còn dài bao nhiêu?',opts:['A) 10 cm','B) 12 cm','C) 14 cm','D) 16 cm'],ans:1,expl:'Tốc độ cháy: 20÷5 = 4 cm/giờ. Sau 2h cháy 8cm. Còn lại: 20−8=12 cm.'},
+  {id:'m_n40',year:'2026',topic:'math',text:'Trong hộp có 4 bi đỏ và 6 bi xanh. Lấy ngẫu nhiên 1 bi. Xác suất lấy được bi đỏ là:',opts:['A) 2/5','B) 1/3','C) 3/5','D) 1/2'],ans:0,expl:'Tổng 10 bi. Xác suất = 4/10 = 2/5.'},
+  {id:'m_n41',year:'2026',topic:'math',text:'Mai mua 3 cuốn vở và 2 cái bút. Mỗi cuốn vở giá 8.000đ, mỗi bút giá 5.000đ. Mai phải trả bao nhiêu?',opts:['A) 30.000đ','B) 32.000đ','C) 34.000đ','D) 36.000đ'],ans:2,expl:'3×8.000 + 2×5.000 = 24.000 + 10.000 = 34.000đ.'},
+  {id:'m_n42',year:'2026',topic:'math',text:'Một ô tô đi 180km hết 15 lít xăng. Để đi 300km cần bao nhiêu lít xăng?',opts:['A) 20 lít','B) 22 lít','C) 25 lít','D) 28 lít'],ans:2,expl:'180km → 15L. 300km → 300×15÷180 = 25 lít.'},
+  {id:'m_n43',year:'2026',topic:'math',text:'Bé Lan sinh năm 2015. Năm 2026, bé Lan bao nhiêu tuổi?',opts:['A) 10','B) 11','C) 12','D) 13'],ans:1,expl:'2026 − 2015 = 11 tuổi.'},
+  {id:'m_n44',year:'2026',topic:'math',text:'Một hộp kẹo có 60 viên. An ăn 1/4 số kẹo, Bình ăn 1/3 số kẹo còn lại. Hộp còn mấy viên?',opts:['A) 25','B) 28','C) 30','D) 32'],ans:2,expl:'An ăn 15. Còn 45. Bình ăn 45÷3=15. Còn lại: 45−15=30.'},
+  {id:'m_n45',year:'2026',topic:'math',text:'Giá một chiếc xe đạp là 2.400.000đ. Cửa hàng giảm 15%. Giá sau giảm là:',opts:['A) 1.960.000đ','B) 2.000.000đ','C) 2.040.000đ','D) 2.160.000đ'],ans:2,expl:'Giảm = 2.400.000×15%=360.000đ. Giá mới = 2.400.000−360.000=2.040.000đ.'},
+  {id:'m_n46',year:'2026',topic:'math',text:'Một mảnh vườn hình chữ nhật dài 25m rộng 16m. Người ta rào hàng rào xung quanh. Cần bao nhiêu mét rào?',opts:['A) 66 m','B) 80 m','C) 82 m','D) 84 m'],ans:2,expl:'Chu vi = 2×(25+16) = 2×41 = 82m.'},
+  {id:'m_n47',year:'2026',topic:'math',text:'Có 240 học sinh, số HS nữ nhiều hơn HS nam 40 em. Số học sinh nam là:',opts:['A) 90','B) 100','C) 110','D) 120'],ans:1,expl:'Nam = (240−40)÷2 = 200÷2 = 100 em.'},
+  {id:'m_n48',year:'2026',topic:'math',text:'Một cửa hàng bán được 150 sản phẩm/ngày trong tháng đầu (30 ngày) và 180 sản phẩm/ngày trong tháng 2 (28 ngày). Tổng số sản phẩm bán được là:',opts:['A) 9.420','B) 9.540','C) 9.720','D) 10.020'],ans:1,expl:'150×30 + 180×28 = 4.500 + 5.040 = 9.540.'},
+  {id:'m_n49',year:'2026',topic:'math',text:'Tìm phân số lớn nhất trong các phân số sau:',opts:['A) 3/7','B) 5/11','C) 7/15','D) 2/5'],ans:1,expl:'Quy đồng: 3/7≈0,429; 5/11≈0,455; 7/15≈0,467; 2/5=0,4. Lớn nhất là 7/15.'},
+  {id:'m_n50',year:'2026',topic:'math',text:'Số học sinh trong trường tăng từ 800 lên 920. Phần trăm tăng là:',opts:['A) 12%','B) 15%','C) 18%','D) 20%'],ans:1,expl:'Tăng: 920−800=120. Phần trăm = 120÷800×100% = 15%.'},
+  {id:'e_n01',year:'2026',topic:'english',text:'She _____ to school every day.',opts:['A) go','B) goes','C) going','D) is go'],ans:1,expl:'Third person singular (she) takes -s: \'goes\'.'},
+  {id:'e_n02',year:'2026',topic:'english',text:'They _____ football right now.',opts:['A) play','B) plays','C) are playing','D) is playing'],ans:2,expl:'\'Right now\' signals present continuous: are + verb-ing.'},
+  {id:'e_n03',year:'2026',topic:'english',text:'He _____ his homework yesterday.',opts:['A) do','B) does','C) did','D) done'],ans:2,expl:'\'Yesterday\' signals simple past. The past form of \'do\' is \'did\'.'},
+  {id:'e_n04',year:'2026',topic:'english',text:'We _____ in this city for five years.',opts:['A) live','B) lived','C) have lived','D) are living'],ans:2,expl:'\'For five years\' with a continuing situation uses present perfect: have lived.'},
+  {id:'e_n05',year:'2026',topic:'english',text:'The children _____ very tired after the long trip.',opts:['A) is','B) are','C) was','D) has'],ans:1,expl:'\'Children\' is plural, so use \'are\' (present tense).'},
+  {id:'e_n06',year:'2026',topic:'english',text:'I saw _____ elephant at the zoo yesterday.',opts:['A) a','B) an','C) the','D) –'],ans:1,expl:'Use \'an\' before vowel sounds. \'Elephant\' starts with the vowel sound /e/.'},
+  {id:'e_n07',year:'2026',topic:'english',text:'_____ Sun rises in the east.',opts:['A) A','B) An','C) The','D) –'],ans:2,expl:'Use \'the\' for unique things (the Sun, the Moon, the Earth).'},
+  {id:'e_n08',year:'2026',topic:'english',text:'She plays _____ piano beautifully.',opts:['A) a','B) an','C) the','D) –'],ans:2,expl:'Use \'the\' with musical instruments: play the piano, play the guitar.'},
+  {id:'e_n09',year:'2026',topic:'english',text:'This box is _____ than that one.',opts:['A) heavy','B) more heavy','C) heavier','D) heaviest'],ans:2,expl:'One-syllable adjectives form comparatives with -er: heavy → heavier.'},
+  {id:'e_n10',year:'2026',topic:'english',text:'Mount Everest is _____ mountain in the world.',opts:['A) high','B) higher','C) highest','D) the highest'],ans:3,expl:'Superlatives use \'the + -est\': the highest.'},
+  {id:'e_n11',year:'2026',topic:'english',text:'The cat is sitting _____ the table.',opts:['A) in','B) on','C) at','D) under'],ans:1,expl:'\'On\' describes position on a surface.'},
+  {id:'e_n12',year:'2026',topic:'english',text:'The meeting starts _____ 9 o\'clock.',opts:['A) in','B) on','C) at','D) by'],ans:2,expl:'Use \'at\' for specific times: at 9 o\'clock, at noon.'},
+  {id:'e_n13',year:'2026',topic:'english',text:'She was born _____ July.',opts:['A) at','B) in','C) on','D) by'],ans:1,expl:'Use \'in\' for months and years: in July, in 2010.'},
+  {id:'e_n14',year:'2026',topic:'english',text:'_____ did you go last weekend?',opts:['A) What','B) Who','C) Where','D) When'],ans:2,expl:'\'Where\' asks about place/location.'},
+  {id:'e_n15',year:'2026',topic:'english',text:'_____ is your favourite subject at school?',opts:['A) Who','B) Where','C) When','D) What'],ans:3,expl:'\'What\' asks about things or preferences.'},
+  {id:'e_n16',year:'2026',topic:'english',text:'The opposite of \'ancient\' is:',opts:['A) old','B) modern','C) heavy','D) small'],ans:1,expl:'\'Ancient\' means very old. Its opposite is \'modern\' (new/contemporary).'},
+  {id:'e_n17',year:'2026',topic:'english',text:'Which word means \'to make something clean by rubbing\'?',opts:['A) pour','B) sprinkle','C) scrub','D) splash'],ans:2,expl:'\'Scrub\' means to clean by rubbing hard with a brush or cloth.'},
+  {id:'e_n18',year:'2026',topic:'english',text:'Choose the word that does NOT belong: rose, daisy, oak, tulip',opts:['A) rose','B) daisy','C) oak','D) tulip'],ans:2,expl:'Oak is a tree; rose, daisy, and tulip are all flowers.'},
+  {id:'e_n19',year:'2026',topic:'english',text:'She felt very _____ after winning the competition.',opts:['A) confidence','B) confidently','C) confident','D) confide'],ans:2,expl:'After a linking verb (felt), we use an adjective: confident.'},
+  {id:'e_n20',year:'2026',topic:'english',text:'The _____ of the Amazon River is over 6,000 km.',opts:['A) long','B) length','C) longer','D) lengthen'],ans:1,expl:'A noun is needed here: \'length\' (measurement noun form of \'long\').'},
+  {id:'e_n21',year:'2026',topic:'english',text:'I wanted to go out _____ it was raining heavily.',opts:['A) because','B) so','C) but','D) and'],ans:2,expl:'\'But\' shows contrast: wanted to go out (positive) vs. raining (negative).'},
+  {id:'e_n22',year:'2026',topic:'english',text:'_____ you study hard, you will pass the exam.',opts:['A) Although','B) If','C) Because','D) When'],ans:1,expl:'\'If\' introduces a condition: If you study hard → result.'},
+  {id:'e_n23',year:'2026',topic:'english',text:'She is not only kind _____ also very smart.',opts:['A) but','B) and','C) or','D) so'],ans:0,expl:'The phrase \'not only... but also\' is a fixed expression.'},
+  {id:'e_n24',year:'2026',topic:'english',text:'The word \'enormous\' is closest in meaning to:',opts:['A) tiny','B) beautiful','C) very large','D) colourful'],ans:2,expl:'\'Enormous\' means extremely large or huge.'},
+  {id:'e_n25',year:'2026',topic:'english',text:'We should _____ electricity to protect the environment.',opts:['A) waste','B) consume','C) conserve','D) produce'],ans:2,expl:'\'Conserve\' means to save and use carefully. This is the appropriate word here.'},
+  {id:'e_n26',year:'2026',topic:'english',text:'The prefix \'un-\' in \'unhappy\' means:',opts:['A) very','B) not','C) again','D) before'],ans:1,expl:'The prefix \'un-\' means \'not\': unhappy = not happy, unkind = not kind.'},
+  {id:'e_n27',year:'2026',topic:'english',text:'Choose the correct sentence:',opts:['A) She don\'t like vegetables.','B) She doesn\'t likes vegetables.','C) She doesn\'t like vegetables.','D) She not like vegetables.'],ans:2,expl:'Third person singular negative: doesn\'t + base verb (no -s).'},
+  {id:'e_n28',year:'2026',topic:'english',text:'Which word is a synonym for \'intelligent\'?',opts:['A) lazy','B) clever','C) kind','D) tall'],ans:1,expl:'\'Clever\' and \'intelligent\' both mean having a high ability to learn and understand.'},
+  {id:'e_n29',year:'2026',topic:'english',text:'The children played _____ in the park all afternoon.',opts:['A) happy','B) happier','C) happiness','D) happily'],ans:3,expl:'We need an adverb to modify the verb \'played\': happily.'},
+  {id:'e_n30',year:'2026',topic:'english',text:'My father works in a hospital. He is a _____.',opts:['A) teacher','B) engineer','C) doctor','D) chef'],ans:2,expl:'People who work in hospitals and treat patients are doctors (or nurses, etc.).'},
+  {id:'e_n31',year:'2026',topic:'english',text:'What is the main role of bees described in the passage?',passageId:'pnew_the_amazing_world',opts:['A) Making honey for humans','B) Pollinating plants to help them reproduce','C) Building large colonies','D) Collecting pollen for their queen'],ans:1,expl:'The passage states bees play a vital role by pollinating plants, which helps plants reproduce.'},
+  {id:'e_n32',year:'2026',topic:'english',text:'According to the passage, approximately what fraction of our food depends on bees?',passageId:'pnew_the_amazing_world',opts:['A) One half','B) One quarter','C) One third','D) Two thirds'],ans:2,expl:'The passage states \'About one third of the food we eat depends on bee pollination.\''},
+  {id:'e_n33',year:'2026',topic:'english',text:'The word \'vital\' in paragraph 2 is closest in meaning to:',passageId:'pnew_the_amazing_world',opts:['A) small','B) very important','C) surprising','D) common'],ans:1,expl:'\'Vital\' means absolutely necessary or extremely important.'},
+  {id:'e_n34',year:'2026',topic:'english',text:'Why are bee populations declining?',passageId:'pnew_the_amazing_world',opts:['A) They make too much honey','B) They are being eaten by other insects','C) Due to pesticides, habitat loss, and disease','D) They cannot find enough flowers'],ans:2,expl:'The passage lists \'pesticides, habitat loss, and disease\' as reasons for declining bee populations.'},
+  {id:'e_n35',year:'2026',topic:'english',text:'What is the best title for this passage?',passageId:'pnew_the_amazing_world',opts:['A) How to Make Honey','B) The Life of Worker Bees','C) Why Bees Are Essential to Our World','D) Bee Colonies and Their Queen'],ans:2,expl:'The passage covers bees\' importance to nature (pollination, food supply) and the concern about their decline.'},
+  {id:'e_n36',year:'2026',topic:'english',text:'Where was Marie Curie born?',passageId:'pnew_marie_curie__a_pio',opts:['A) Paris, France','B) London, England','C) Warsaw, Poland','D) Vienna, Austria'],ans:2,expl:'The passage clearly states she was \'Born in Warsaw, Poland.\''},
+  {id:'e_n37',year:'2026',topic:'english',text:'Why was Marie Curie\'s achievement in university especially remarkable?',passageId:'pnew_marie_curie__a_pio',opts:['A) She was very young','B) Women were not usually allowed to study at universities then','C) She had no money for education','D) She did not speak French'],ans:1,expl:'The passage mentions she \'overcame great obstacles\' because women were not usually allowed to study at universities.'},
+  {id:'e_n38',year:'2026',topic:'english',text:'The element \'polonium\' was named after:',passageId:'pnew_marie_curie__a_pio',opts:['A) Marie Curie herself','B) Her husband Pierre','C) Her homeland Poland','D) A famous scientist'],ans:2,expl:'The passage states polonium was \'named after her homeland Poland.\''},
+  {id:'e_n39',year:'2026',topic:'english',text:'The word \'tirelessly\' in paragraph 2 suggests Marie Curie worked:',passageId:'pnew_marie_curie__a_pio',opts:['A) Slowly and carefully','B) Without stopping or resting','C) With a large team','D) Only during the day'],ans:1,expl:'\'Tirelessly\' means without getting tired — working continuously without rest.'},
+  {id:'e_n40',year:'2026',topic:'english',text:'What made Marie Curie\'s Nobel Prize wins historically unique?',passageId:'pnew_marie_curie__a_pio',opts:['A) She was the youngest winner','B) She won the prize alone','C) She was the first person to win Nobel Prizes in two different sciences','D) She discovered three new elements'],ans:2,expl:'The passage says she was \'the first person ever to win Nobel Prizes in two different sciences.\''},
+  {id:'e_n41',year:'2026',topic:'english',text:'According to the passage, how do plastic bags harm sea turtles?',passageId:'pnew_plastic_pollution',opts:['A) The bags block their swimming','B) Turtles mistake bags for jellyfish and swallow them','C) Bags get caught in their flippers','D) Turtles are scared of the colour of bags'],ans:1,expl:'The passage states \'Sea turtles often mistake plastic bags for jellyfish and swallow them.\''},
+  {id:'e_n42',year:'2026',topic:'english',text:'What are microplastics?',passageId:'pnew_plastic_pollution',opts:['A) Special types of eco-friendly plastic','B) Tiny pieces formed when plastic breaks down','C) Plastic used in medical equipment','D) A new type of recyclable material'],ans:1,expl:'The passage explains: \'it breaks into tiny pieces called microplastics.\''},
+  {id:'e_n43',year:'2026',topic:'english',text:'The word \'devastating\' in paragraph 1 is closest in meaning to:',passageId:'pnew_plastic_pollution',opts:['A) slightly harmful','B) completely destroying','C) temporarily affecting','D) slowly changing'],ans:1,expl:'\'Devastating\' means causing very severe damage or destruction.'},
+  {id:'e_n44',year:'2026',topic:'english',text:'Which solution to plastic pollution is NOT mentioned in the passage?',passageId:'pnew_plastic_pollution',opts:['A) Banning single-use plastic bags','B) Developing biodegradable materials','C) Recycling plastic at home','D) Organising beach clean-ups'],ans:2,expl:'Recycling plastic at home is not mentioned. The passage mentions bans, new materials, and clean-ups.'},
+  {id:'e_n45',year:'2026',topic:'english',text:'What does the passage suggest is needed to truly solve plastic pollution?',passageId:'pnew_plastic_pollution',opts:['A) More beach clean-up volunteers','B) Teaching children about recycling','C) Large-scale industrial change','D) Banning all plastic globally'],ans:2,expl:'The passage states \'large-scale industrial change is needed to solve this global crisis.\''},
+  {id:'e_n46',year:'2026',topic:'english',type:'writing',text:'Build a sentence from the word prompt:',opts:['A) Tom and his sister walk to school every day.','B) Tom and his sister walks to school every day.','C) Tom and his sister walking to school every day.','D) Tom with his sister walk school every day.'],ans:0,expl:'Plural subject (Tom and his sister) → base verb \'walk\'. \'To school\' needs preposition \'to\'.',cue:'Tom / his sister / walk / school / every day //',models:['Tom and his sister walk to school every day.']},
+  {id:'e_n47',year:'2026',topic:'english',type:'writing',text:'Build a sentence from the word prompt:',opts:['A) My mother cooked delicious food last night.','B) My mother cooks delicious food last night.','C) My mother cooking delicious food last night.','D) My mother is cook delicious food last night.'],ans:0,expl:'\'Last night\' signals simple past: cook → cooked.',cue:'my mother / cook / delicious food / last night //',models:['My mother cooked delicious food last night.']},
+  {id:'e_n48',year:'2026',topic:'english',type:'writing',text:'Build a sentence from the word prompt:',opts:['A) The children plays in the park now.','B) The children are playing in the park now.','C) The children playing in the park now.','D) The children play in the park now.'],ans:1,expl:'\'Now\' signals present continuous: are + playing. \'In the park\' needs preposition \'in\'.',cue:'the children / play / park / now //',models:['The children are playing in the park now.']},
+  {id:'e_n49',year:'2026',topic:'english',type:'writing',text:'Build a sentence from the word prompt:',opts:['A) Lan and her friends visited the museum last Sunday.','B) Lan and her friends visit the museum last Sunday.','C) Lan with her friends visited museum last Sunday.','D) Lan and her friends visiting the museum last Sunday.'],ans:0,expl:'\'Last Sunday\' = past tense. \'visit → visited\'. Article \'the\' before \'museum\'.',cue:'Lan / her friends / visit / museum / last Sunday //',models:['Lan and her friends visited the museum last Sunday.']},
+  {id:'e_n50',year:'2026',topic:'english',type:'writing',text:'Build a sentence from the word prompt:',opts:['A) The dog is bigger than the cat.','B) The dog is more big than the cat.','C) The dog bigger than the cat.','D) The dog is biggest than the cat.'],ans:0,expl:'Comparative of one-syllable adjective: big → bigger + than.',cue:'The dog / big / the cat //',models:['The dog is bigger than the cat.']},
+  {id:'e_n51',year:'2026',topic:'english',type:'writing',text:'Build a sentence from the word prompt:',opts:['A) Minh reads books in the library every weekend.','B) Minh read books in the library every weekend.','C) Minh is reading books in library every weekend.','D) Minh reads books on the library every weekend.'],ans:0,expl:'Habitual action: reads (3rd person singular). Location: \'in the library\'.',cue:'Minh / read / books / library / every weekend //',models:['Minh reads books in the library every weekend.']},
+  {id:'e_n52',year:'2026',topic:'english',type:'writing',text:'Build a sentence from the word prompt:',opts:['A) It rained heavily yesterday afternoon.','B) It rains heavily yesterday afternoon.','C) It is raining heavily yesterday afternoon.','D) It rain heavily yesterday afternoon.'],ans:0,expl:'Past action: rain → rained. Adverb \'heavily\' after the verb.',cue:'It / rain / heavily / yesterday afternoon //',models:['It rained heavily yesterday afternoon.']},
+  {id:'e_n53',year:'2026',topic:'english',type:'writing',text:'Build a sentence from the word prompt:',opts:['A) My school has 1,200 students.','B) My school have 1,200 students.','C) My school is having 1,200 students.','D) My school had 1,200 students now.'],ans:0,expl:'Third person singular: school → has. States of being don\'t use continuous form.',cue:'My school / have / 1,200 students //',models:['My school has 1,200 students.']},
+  {id:'e_n54',year:'2026',topic:'english',type:'writing',text:'Build a sentence from the word prompt:',opts:['A) Hoa is taller than her brother.','B) Hoa is more tall than her brother.','C) Hoa taller than her brother.','D) Hoa is the tallest than her brother.'],ans:0,expl:'Comparative with \'is + adjective-er + than\': taller than.',cue:'Hoa / taller / her brother //',models:['Hoa is taller than her brother.']},
+  {id:'e_n55',year:'2026',topic:'english',type:'writing',text:'Build a sentence from the word prompt:',opts:['A) We will not go to the beach tomorrow because it will rain.','B) We not go to the beach tomorrow because it rain.','C) We don\'t go to the beach tomorrow because it rains.','D) We won\'t going to the beach tomorrow because rain.'],ans:0,expl:'Future: will not go. Reason clause: because it will rain. \'To the beach\' needs \'to\'.',cue:'We / not / go / beach / tomorrow / because / rain //',models:['We will not go to the beach tomorrow because it will rain.']},
+  {id:'v_n01',year:'2026',topic:'viet',text:'Vịnh Hạ Long nằm ở tỉnh nào của Việt Nam?',passageId:'pnew_v_nh_h__long___k',opts:['A) Hà Nội','B) Quảng Ninh','C) Hải Phòng','D) Thừa Thiên Huế'],ans:1,expl:'Đoạn văn nêu rõ: \'Vịnh Hạ Long nằm ở tỉnh Quảng Ninh\'.'},
+  {id:'v_n02',year:'2026',topic:'viet',text:'UNESCO công nhận Vịnh Hạ Long là Di sản Thiên nhiên Thế giới vào những năm nào?',passageId:'pnew_v_nh_h__long___k',opts:['A) 1990 và 1995','B) 1992 và 1998','C) 1994 và 2000','D) 1996 và 2002'],ans:2,expl:'Đoạn văn nêu: \'vào năm 1994 và 2000\'.'},
+  {id:'v_n03',year:'2026',topic:'viet',text:'Từ \'bào mòn\' trong đoạn văn có nghĩa là:',passageId:'pnew_v_nh_h__long___k',opts:['A) xây dựng thêm','B) làm mòn đi dần dần','C) tô màu thêm','D) làm cứng hơn'],ans:1,expl:'\'Bào mòn\' nghĩa là làm mòn đi, bị ăn mòn dần dần theo thời gian.'},
+  {id:'v_n04',year:'2026',topic:'viet',text:'Những hòn đảo trong vịnh Hạ Long được tạo thành từ:',passageId:'pnew_v_nh_h__long___k',opts:['A) Đá granit','B) Cát và san hô','C) Đá vôi','D) Đất sét và bùn'],ans:2,expl:'Đoạn văn nêu: \'Những hòn đảo này được tạo thành từ đá vôi\'.'},
+  {id:'v_n05',year:'2026',topic:'viet',text:'Ý chính của đoạn văn là gì?',passageId:'pnew_v_nh_h__long___k',opts:['A) Hướng dẫn du lịch vịnh Hạ Long','B) Giới thiệu vẻ đẹp và giá trị của vịnh Hạ Long','C) Lịch sử hình thành đảo đá vôi','D) Đời sống người dân trên đảo'],ans:1,expl:'Đoạn văn giới thiệu tổng quan về vịnh Hạ Long: vị trí, giá trị, đặc điểm và tầm quan trọng.'},
+  {id:'v_n06',year:'2026',topic:'viet',text:'Theo đoạn văn, vịnh Hạ Long có khoảng bao nhiêu hòn đảo?',passageId:'pnew_v_nh_h__long___k',opts:['A) Hơn 1.000','B) Hơn 1.600','C) Hơn 2.000','D) Hơn 2.500'],ans:1,expl:'Đoạn văn nêu: \'với hơn 1.600 hòn đảo lớn nhỏ\'.'},
+  {id:'v_n07',year:'2026',topic:'viet',text:'Câu nào thể hiện đúng thông tin trong đoạn văn?',passageId:'pnew_v_nh_h__long___k',opts:['A) Tất cả các đảo trong vịnh đều có người ở','B) Vịnh Hạ Long chỉ được UNESCO công nhận một lần','C) Hòn Gà Chọi được đặt tên theo hình dáng của đảo','D) Vịnh Hạ Long nằm ở miền Nam Việt Nam'],ans:2,expl:'Đoạn văn nêu \'nhiều đảo có tên gọi dựa trên hình dáng\' và ví dụ là Hòn Gà Chọi.'},
+  {id:'v_n08',year:'2026',topic:'viet',text:'Tên thật của Trần Hưng Đạo là gì?',passageId:'pnew_anh_h_ng_tr_n_h_ng',opts:['A) Trần Thái Tông','B) Trần Quốc Tuấn','C) Trần Nhân Tông','D) Trần Anh Tông'],ans:1,expl:'Đoạn văn nêu: \'tên thật là Trần Quốc Tuấn\'.'},
+  {id:'v_n09',year:'2026',topic:'viet',text:'Quân Mông Nguyên đã xâm lược Việt Nam bao nhiêu lần?',passageId:'pnew_anh_h_ng_tr_n_h_ng',opts:['A) Một lần','B) Hai lần','C) Ba lần','D) Bốn lần'],ans:2,expl:'Đoạn văn nêu: \'quân Mông Nguyên đã ba lần xâm lược\'.'},
+  {id:'v_n10',year:'2026',topic:'viet',text:'Trong trận Bạch Đằng 1288, Trần Hưng Đạo dùng kế gì?',passageId:'pnew_anh_h_ng_tr_n_h_ng',opts:['A) Dùng lửa đốt thuyền giặc','B) Cho quân phục kích trên bờ','C) Cắm cọc gỗ dưới lòng sông để đánh chìm thuyền giặc','D) Dẫn thuyền giặc vào đầm lầy'],ans:2,expl:'Đoạn văn nêu: \'dùng kế cắm cọc gỗ dưới lòng sông để đánh chìm thuyền giặc\'.'},
+  {id:'v_n11',year:'2026',topic:'viet',text:'Từ \'kiên cường\' trong đoạn văn có nghĩa gần nhất với:',passageId:'pnew_anh_h_ng_tr_n_h_ng',opts:['A) mềm yếu, dễ bị khuất phục','B) bền bỉ, không chịu từ bỏ','C) nhanh nhẹn, lanh lợi','D) thông minh, mưu lược'],ans:1,expl:'\'Kiên cường\' có nghĩa là vững vàng, bền bỉ, không chùn bước trước khó khăn.'},
+  {id:'v_n12',year:'2026',topic:'viet',text:'\'Hịch tướng sĩ\' là tác phẩm của ai?',passageId:'pnew_anh_h_ng_tr_n_h_ng',opts:['A) Vua Trần Thái Tông','B) Lý Thường Kiệt','C) Nguyễn Trãi','D) Trần Hưng Đạo'],ans:3,expl:'Đoạn văn nêu: \'Ông còn là tác giả của Hịch tướng sĩ\'.'},
+  {id:'v_n13',year:'2026',topic:'viet',text:'Ý chính của đoạn văn là:',passageId:'pnew_anh_h_ng_tr_n_h_ng',opts:['A) Kể về các trận đánh của nhà Trần','B) Ca ngợi công lao và tài năng của Trần Hưng Đạo','C) Giới thiệu lịch sử nhà Trần','D) Mô tả quân đội Mông Nguyên'],ans:1,expl:'Toàn bộ đoạn văn tập trung ca ngợi tài năng, công lao của Trần Hưng Đạo với đất nước.'},
+  {id:'v_n14',year:'2026',topic:'viet',text:'Rừng ngập mặn Cần Giờ được UNESCO công nhận là khu dự trữ sinh quyển năm nào?',passageId:'pnew_r_ng_ng_p_m_n_c_n',opts:['A) 1990','B) 1995','C) 2000','D) 2005'],ans:2,expl:'Đoạn văn nêu: \'UNESCO công nhận vào năm 2000\'.'},
+  {id:'v_n15',year:'2026',topic:'viet',text:'Vì sao rừng ngập mặn Cần Giờ được gọi là \'lá phổi xanh\' của thành phố?',passageId:'pnew_r_ng_ng_p_m_n_c_n',opts:['A) Vì rừng có màu xanh lá cây','B) Vì rừng hấp thụ CO₂ và cung cấp oxy cho thành phố','C) Vì rừng nằm bên bờ biển','D) Vì rừng có nhiều loài chim'],ans:1,expl:'\'Lá phổi xanh\' là hình ảnh ẩn dụ — như phổi của con người, rừng hấp thụ CO₂ và thải oxy ra môi trường.'},
+  {id:'v_n16',year:'2026',topic:'viet',text:'Từ \'đặc biệt\' trong đoạn văn có thể thay bằng từ nào mà nghĩa không thay đổi?',passageId:'pnew_r_ng_ng_p_m_n_c_n',opts:['A) bình thường','B) độc đáo','C) nhỏ bé','D) xa lạ'],ans:1,expl:'\'Đặc biệt\' và \'độc đáo\' đều chỉ sự khác biệt, nổi bật so với cái thông thường.'},
+  {id:'v_n17',year:'2026',topic:'viet',text:'Rừng ngập mặn bảo vệ bờ biển bằng cách nào?',passageId:'pnew_r_ng_ng_p_m_n_c_n',opts:['A) Hấp thụ ánh nắng mặt trời','B) Tạo ra mưa','C) Hệ rễ giữ đất, chống xói mòn và giảm tác hại bão','D) Cung cấp gỗ xây đê'],ans:2,expl:'Đoạn văn nêu: \'bảo vệ bờ biển khỏi xói mòn và giảm thiểu tác hại của bão\'.'},
+  {id:'v_n18',year:'2026',topic:'viet',text:'Điều nào sau đây KHÔNG được đề cập trong đoạn văn?',passageId:'pnew_r_ng_ng_p_m_n_c_n',opts:['A) Diện tích của rừng Cần Giờ','B) Các loài thú quý hiếm sống trong rừng','C) Phương pháp trồng rừng ngập mặn','D) Vai trò của rừng với biến đổi khí hậu'],ans:2,expl:'Đoạn văn không đề cập đến phương pháp trồng rừng. Ba thông tin còn lại đều có trong bài.'},
+  {id:'v_n19',year:'2026',topic:'viet',text:'Câu văn nào thể hiện ý chính của đoạn 3?',passageId:'pnew_r_ng_ng_p_m_n_c_n',opts:['A) Rừng có nhiều loài chim quý','B) Rừng ngập mặn có vai trò quan trọng với môi trường và con người','C) Du khách thích tham quan rừng','D) Cây đước sống được trong nước mặn'],ans:1,expl:'Đoạn 3 nói về các vai trò: bảo vệ bờ biển, hấp thụ CO₂, phục vụ học tập và du lịch.'},
+  {id:'v_n20',year:'2026',topic:'viet',text:'Chiến thắng Bạch Đằng nổi tiếng năm 938 gắn liền với tên tuổi của ai?',opts:['A) Lý Thường Kiệt','B) Ngô Quyền','C) Đinh Bộ Lĩnh','D) Trần Hưng Đạo'],ans:1,expl:'Ngô Quyền đánh tan quân Nam Hán trên sông Bạch Đằng năm 938, kết thúc 1.000 năm Bắc thuộc.'},
+  {id:'v_n21',year:'2026',topic:'viet',text:'Kinh đô Thăng Long (Hà Nội ngày nay) được vua nào dời đô đến?',opts:['A) Lê Lợi','B) Đinh Tiên Hoàng','C) Lý Thái Tổ','D) Trần Thái Tông'],ans:2,expl:'Năm 1010, vua Lý Thái Tổ dời đô từ Hoa Lư về Thăng Long và đổi tên thành phố thành Đại Cồ Việt.'},
+  {id:'v_n22',year:'2026',topic:'viet',text:'Hai Bà Trưng khởi nghĩa chống lại ách đô hộ của:',opts:['A) Quân Mông Cổ','B) Quân nhà Hán (phương Bắc)','C) Quân Chăm Pa','D) Quân nhà Minh'],ans:1,expl:'Hai Bà Trưng (Trưng Trắc và Trưng Nhị) nổi dậy năm 40 SCN chống lại sự đô hộ của nhà Hán.'},
+  {id:'v_n23',year:'2026',topic:'viet',text:'Bác Hồ đọc bản Tuyên ngôn Độc lập tại Hà Nội vào ngày tháng năm nào?',opts:['A) 30/4/1975','B) 19/8/1945','C) 2/9/1945','D) 7/5/1954'],ans:2,expl:'Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập tại Quảng trường Ba Đình.'},
+  {id:'v_n24',year:'2026',topic:'viet',text:'Nguyễn Trãi là tác giả của tác phẩm nổi tiếng nào?',opts:['A) Truyện Kiều','B) Hịch tướng sĩ','C) Bình Ngô đại cáo','D) Nam quốc sơn hà'],ans:2,expl:'Nguyễn Trãi viết \'Bình Ngô đại cáo\' sau khi giúp Lê Lợi đánh đuổi quân Minh năm 1428.'},
+  {id:'v_n25',year:'2026',topic:'viet',text:'Triều đại phong kiến tồn tại lâu nhất trong lịch sử Việt Nam là:',opts:['A) Nhà Lý','B) Nhà Trần','C) Nhà Lê','D) Nhà Nguyễn'],ans:2,expl:'Nhà Lê tồn tại khoảng 360 năm (1428–1789), là triều đại lâu nhất trong lịch sử Việt Nam.'},
+  {id:'v_n26',year:'2026',topic:'viet',text:'Chiến thắng Điện Biên Phủ năm 1954 kết thúc cuộc kháng chiến chống:',opts:['A) Quân Mỹ','B) Quân Trung Quốc','C) Quân Pháp','D) Quân Nhật'],ans:2,expl:'Chiến thắng Điện Biên Phủ (7/5/1954) dưới sự chỉ huy của Đại tướng Võ Nguyên Giáp đã kết thúc cuộc kháng chiến chống Pháp.'},
+  {id:'v_n27',year:'2026',topic:'viet',text:'Vua Lê Lợi lập nên triều đại nào sau khi đánh đuổi quân Minh?',opts:['A) Nhà Lý','B) Nhà Trần','C) Nhà Hậu Lê','D) Nhà Nguyễn'],ans:2,expl:'Lê Lợi đánh đuổi quân Minh năm 1428 và lên ngôi vua, lập ra nhà Lê (Hậu Lê).'},
+  {id:'v_n28',year:'2026',topic:'viet',text:'Ngày 30/4/1975 đánh dấu sự kiện lịch sử gì của Việt Nam?',opts:['A) Cách mạng tháng Tám thành công','B) Giải phóng miền Nam, thống nhất đất nước','C) Chiến thắng Điện Biên Phủ','D) Quốc khánh nước Cộng hòa Xã hội Chủ nghĩa Việt Nam'],ans:1,expl:'Ngày 30/4/1975, quân giải phóng tiến vào Sài Gòn, miền Nam được giải phóng, đất nước thống nhất.'},
+  {id:'v_n29',year:'2026',topic:'viet',text:'Nhà khoa học nào được mệnh danh là \'Ông tổ nghề in\' của Việt Nam và có công lớn với chữ Nôm?',opts:['A) Lê Quý Đôn','B) Nguyễn Du','C) Chu Văn An','D) Lương Thế Vinh'],ans:0,expl:'Lê Quý Đôn (1726-1784) là nhà bác học lớn của Việt Nam, có nhiều đóng góp về văn hóa, khoa học.'},
+  {id:'v_n30',year:'2026',topic:'viet',text:'Việt Nam có bao nhiêu tỉnh và thành phố trực thuộc Trung ương?',opts:['A) 58','B) 61','C) 63','D) 65'],ans:2,expl:'Việt Nam có 63 đơn vị hành chính cấp tỉnh (58 tỉnh và 5 thành phố trực thuộc TW).'},
+  {id:'v_n31',year:'2026',topic:'viet',text:'Sông dài nhất chảy qua lãnh thổ Việt Nam là:',opts:['A) Sông Hồng','B) Sông Cửu Long (Mekong)','C) Sông Đà','D) Sông Đồng Nai'],ans:1,expl:'Sông Mekong (Cửu Long) là sông dài nhất chảy qua Việt Nam, dài khoảng 4.909 km tổng thể.'},
+  {id:'v_n32',year:'2026',topic:'viet',text:'Thủ đô của Việt Nam là:',opts:['A) Thành phố Hồ Chí Minh','B) Đà Nẵng','C) Huế','D) Hà Nội'],ans:3,expl:'Hà Nội là thủ đô của nước Cộng hòa Xã hội Chủ nghĩa Việt Nam.'},
+  {id:'v_n33',year:'2026',topic:'viet',text:'Đồng bằng sông Cửu Long còn được gọi là gì?',opts:['A) Vựa lúa miền Bắc','B) Vựa lúa của cả nước','C) Đồng bằng Bắc Bộ','D) Cao nguyên miền Trung'],ans:1,expl:'Đồng bằng sông Cửu Long là vùng đất phì nhiêu, được gọi là \'vựa lúa\' của Việt Nam.'},
+  {id:'v_n34',year:'2026',topic:'viet',text:'Núi nào là đỉnh núi cao nhất Việt Nam?',opts:['A) Núi Bà Đen','B) Núi Langbiang','C) Phan Xi Păng','D) Núi Ngọc Linh'],ans:2,expl:'Phan Xi Păng (Fansipan) ở tỉnh Lào Cai cao 3.143m, là đỉnh núi cao nhất Việt Nam và Đông Dương.'},
+  {id:'v_n35',year:'2026',topic:'viet',text:'Thành phố Hồ Chí Minh nằm ở vùng nào của Việt Nam?',opts:['A) Miền Bắc','B) Miền Trung','C) Tây Nguyên','D) Miền Nam'],ans:3,expl:'TP. Hồ Chí Minh là thành phố lớn nhất Việt Nam, nằm ở vùng Đông Nam Bộ, miền Nam.'},
+  {id:'v_n36',year:'2026',topic:'viet',text:'Đặc sản nổi tiếng của vùng Tây Nguyên là:',opts:['A) Bún bò Huế','B) Phở Hà Nội','C) Cà phê','D) Bánh xèo'],ans:2,expl:'Tây Nguyên là vùng trồng cà phê lớn nhất Việt Nam và là một trong những vùng sản xuất cà phê lớn nhất thế giới.'},
+  {id:'v_n37',year:'2026',topic:'viet',text:'Biển nào nằm phía Đông của Việt Nam?',opts:['A) Biển Ả Rập','B) Biển Đông','C) Biển Thái Bình','D) Biển Hoa Đông'],ans:1,expl:'Biển Đông (South China Sea) nằm phía Đông và Đông Nam Việt Nam, trải dài từ Bắc xuống Nam.'},
+  {id:'v_n38',year:'2026',topic:'viet',text:'Thành phố nào được gọi là \'thành phố đáng sống\' và \'thành phố du lịch\' nổi tiếng miền Trung?',opts:['A) Vinh','B) Huế','C) Đà Nẵng','D) Nha Trang'],ans:2,expl:'Đà Nẵng nổi tiếng với Cầu Rồng, bãi biển Mỹ Khê và nhiều lần được bình chọn là thành phố đáng sống.'},
+  {id:'v_n39',year:'2026',topic:'viet',text:'Vườn quốc gia Phong Nha - Kẻ Bàng nổi tiếng với hệ thống gì?',opts:['A) Rừng ngập mặn','B) Hang động và sông ngầm','C) Hồ nước ngọt','D) Thác nước'],ans:1,expl:'Phong Nha - Kẻ Bàng (Quảng Bình) có hệ thống hang động lớn nhất thế giới, trong đó có hang Sơn Đoòng.'},
+  {id:'v_n40',year:'2026',topic:'viet',text:'Câu \'Mặt trời mọc ở phía đông.\' là kiểu câu gì?',opts:['A) Câu hỏi','B) Câu cầu khiến','C) Câu kể (trần thuật)','D) Câu cảm thán'],ans:2,expl:'Câu kể (trần thuật) dùng để thông báo, miêu tả, kể sự việc. Không phải câu hỏi, mệnh lệnh hay cảm thán.'},
+  {id:'v_n41',year:'2026',topic:'viet',text:'Từ nào sau đây là từ láy?',opts:['A) Sách vở','B) Học hành','C) Long lanh','D) Xe máy'],ans:2,expl:'\'Long lanh\' là từ láy (lặp âm đầu \'l\'). Các từ còn lại là từ ghép.'},
+  {id:'v_n42',year:'2026',topic:'viet',text:'Dấu phẩy trong câu \'Trên bầu trời, những đám mây trắng bồng bềnh trôi.\' dùng để:',opts:['A) Ngăn cách các vế trong câu ghép','B) Ngăn cách thành phần trạng ngữ với chủ ngữ','C) Kết thúc câu','D) Liệt kê các sự vật'],ans:1,expl:'Dấu phẩy sau \'trên bầu trời\' dùng để ngăn cách thành phần trạng ngữ chỉ nơi chốn với phần còn lại.'},
+  {id:'v_n43',year:'2026',topic:'viet',text:'Câu tục ngữ \'Có công mài sắt, có ngày nên kim\' khuyên chúng ta điều gì?',opts:['A) Không nên làm việc quá sức','B) Kiên trì, nhẫn nại sẽ đạt kết quả','C) Nên học nghề rèn kim khí','D) Tiết kiệm tiền bạc'],ans:1,expl:'Câu tục ngữ khuyên: kiên trì làm việc (mài sắt) thì sẽ thành công (nên kim).'},
+  {id:'v_n44',year:'2026',topic:'viet',text:'Từ \'xanh\' trong câu nào được dùng theo nghĩa bóng?',opts:['A) Bầu trời xanh','B) Lá cây xanh tươi','C) Tuổi xanh đầy ước mơ','D) Nước biển xanh thẳm'],ans:2,expl:'\'Tuổi xanh\' nghĩa bóng chỉ tuổi trẻ, thanh xuân. Các câu còn lại dùng \'xanh\' theo nghĩa gốc (màu sắc).'},
+  {id:'v_n45',year:'2026',topic:'viet',text:'Chủ ngữ trong câu \'Những bông hoa hồng nở rộ trong vườn.\' là:',opts:['A) Những bông hoa','B) Những bông hoa hồng','C) Nở rộ trong vườn','D) Trong vườn'],ans:1,expl:'Chủ ngữ là \'Những bông hoa hồng\' — đây là cụm danh từ trả lời câu hỏi \'Cái gì nở rộ?\''},
+  {id:'v_n46',year:'2026',topic:'viet',text:'Từ nào sau đây là từ Hán Việt?',opts:['A) Trường học','B) Núi non','C) Quốc gia','D) Bàn ghế'],ans:2,expl:'\'Quốc gia\' (quốc = nước, gia = nhà) là từ Hán Việt. Các từ còn lại là từ thuần Việt.'},
+  {id:'v_n47',year:'2026',topic:'viet',text:'Điền từ thích hợp: \'Chúng ta cần bảo vệ môi trường để _____ cho các thế hệ mai sau.\'',opts:['A) tiêu thụ','B) lãng phí','C) khai thác','D) gìn giữ'],ans:3,expl:'\'Gìn giữ\' phù hợp nhất trong ngữ cảnh bảo vệ môi trường để lại cho thế hệ sau.'}];
+let topic='all',cnt=20,eqs=[],ans={},iv,t0,el=0;
+document.querySelectorAll('#tb .cb').forEach(b=>{b.onclick=()=>{document.querySelectorAll('#tb .cb').forEach(x=>x.classList.remove('on'));b.classList.add('on');topic=b.dataset.t;}});
+document.querySelectorAll('#nb .cb').forEach(b=>{b.onclick=()=>{document.querySelectorAll('#nb .cb').forEach(x=>x.classList.remove('on'));b.classList.add('on');cnt=b.dataset.n==='all'?9999:+b.dataset.n;}});
+function go(){
+  let pool=topic==='all'?QB:QB.filter(q=>q.topic===topic);
+  eqs=[...pool].sort(()=>Math.random()-.5).slice(0,Math.min(cnt,pool.length));
+  ans={};
+  document.getElementById('ss').style.display='none';
+  document.getElementById('es').style.display='block';
+  document.getElementById('esub').textContent=eqs.length+' câu';
+  render();
+  t0=Date.now();
+  let s=90*60;
+  iv=setInterval(()=>{s--;el=90*60-s;if(s<=0){clearInterval(iv);submit();}const m=Math.floor(s/60);document.getElementById('tmr').textContent=m+':'+String(s%60).padStart(2,'0');document.getElementById('tmr').style.color=s<300?'#ef4444':'#1e293b';upd();},1000);
+}
+function upd(){const a=Object.keys(ans).length;document.getElementById('pf').style.width=(a/eqs.length*100)+'%';document.getElementById('ac').textContent='Đã trả lời: '+a+' / '+eqs.length;}
+function grp(){
+  const g=[],seen={};
+  eqs.forEach(q=>{
+    if(q.passageId){if(!seen[q.passageId]){seen[q.passageId]=1;g.push({t:'g',pid:q.passageId,items:[q]});}else g[g.length-1].items.push(q);}
+    else g.push({t:'s',items:[q]});
+  });
+  return g;
+}
+function mkCard(q,i){
+  const c=document.createElement('div');c.className='qc';
+  const bc={science:'bs',math:'bm',english:'be',viet:'bv'}[q.topic]||'';
+  c.innerHTML='<div class="qn">Câu '+(i+1)+' <span class="badge '+bc+'">'+q.topic+'</span></div>'+(q.cue?'<div class="wcue">'+q.cue+'</div>':'')+'<div class="qt">'+q.text+'</div><div class="ops" id="op_'+q.id+'"></div>'+(q.type==='writing'?'<input class="wi" id="wi_'+q.id+'" placeholder="Nhập câu trả lời...">'  :'');
+  const oe=c.querySelector('#op_'+q.id);
+  if(q.type!=='writing'){
+    q.opts.forEach((o,j)=>{const b=document.createElement('button');b.className='ob';b.textContent=o;b.onclick=()=>{oe.querySelectorAll('.ob').forEach(x=>x.classList.remove('on'));b.classList.add('on');ans[q.id]=j;upd();};oe.appendChild(b);});
+  } else {
+    const wi=c.querySelector('#wi_'+q.id);
+    if(wi)wi.oninput=()=>{ans[q.id]=wi.value;upd();};
+  }
+  return c;
+}
+function render(){
+  const co=document.getElementById('ec');co.innerHTML='';
+  let i=0;
+  grp().forEach(g=>{
+    if(g.t==='g'){
+      const w=document.createElement('div');w.className='rg';
+      const p=PASSAGES[g.pid];
+      if(p){const pb=document.createElement('div');pb.className='pb';pb.innerHTML='<div class="plbl">'+p.label+'</div>'+p.text.replace(/\n/g,'<br>');w.appendChild(pb);}
+      g.items.forEach(q=>{w.appendChild(mkCard(q,i));i++;});
+      co.appendChild(w);
+    } else {
+      const c=mkCard(g.items[0],i);c.className='qcs';co.appendChild(c);i++;
+    }
+  });
+  upd();
+}
+function submit(){
+  clearInterval(iv);el=Math.floor((Date.now()-t0)/1000);
+  document.getElementById('es').style.display='none';
+  document.getElementById('rs').style.display='block';
+  let ok=0;
+  eqs.forEach(q=>{
+    if(q.type==='writing'){if(typeof ans[q.id]==='string'&&ans[q.id].trim())ok+=.5;}
+    else if(ans[q.id]===q.ans)ok++;
+  });
+  const pct=Math.round(ok/eqs.length*100);
+  document.getElementById('rsc').textContent=ok+'/'+eqs.length;
+  document.getElementById('rco').textContent=ok;
+  document.getElementById('rwr').textContent=eqs.length-ok;
+  document.getElementById('rpc').textContent=pct+'%';
+  document.getElementById('rtm').textContent=Math.floor(el/60)+':'+String(el%60).padStart(2,'0');
+}
+function review(){
+  const co=document.getElementById('rc2');co.innerHTML='';
+  let i=0;
+  grp().forEach(g=>{
+    if(g.t==='g'){
+      const w=document.createElement('div');w.className='rvs';
+      const p=PASSAGES[g.pid];
+      if(p)w.innerHTML='<div class="plbl" style="margin-bottom:.4rem">'+p.label+'</div><div style="font-size:.78rem;line-height:1.7;color:#475569;margin-bottom:.65rem">'+p.text.replace(/\n/g,'<br>')+'</div>';
+      g.items.forEach(q=>{w.appendChild(mkRev(q,i));i++;});
+      co.appendChild(w);
+    } else {
+      const w=document.createElement('div');w.className='rvs';
+      w.appendChild(mkRev(g.items[0],i));i++;co.appendChild(w);
+    }
+  });
+}
+function mkRev(q,i){
+  const d=document.createElement('div');const ua=ans[q.id];
+  d.innerHTML='<div class="rvq">Câu '+(i+1)+': '+q.text+'</div><div class="rvo" id="rv_'+q.id+'"></div>'+(q.expl?'<div class="expl">💡 '+q.expl+'</div>':'');
+  const oe=d.querySelector('#rv_'+q.id);
+  if(q.type==='writing'){
+    const e1=document.createElement('div');e1.className='ropt nt';e1.textContent='Bạn viết: '+(ua||'(chưa trả lời)');oe.appendChild(e1);
+    const e2=document.createElement('div');e2.className='ropt ok';e2.textContent='Mẫu: '+(q.models&&q.models[0]||q.opts[q.ans]);oe.appendChild(e2);
+  } else {
+    q.opts.forEach((o,j)=>{const e=document.createElement('div');e.className='ropt '+(j===q.ans&&j===ua?'ok':j===ua?'ng':j===q.ans?'ok':'nt');e.textContent=o;oe.appendChild(e);});
+  }
+  return d;
+}
+</script>
+</body>
+</html>

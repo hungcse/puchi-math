@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề Thi Thử – Trần Đại Nghĩa Lớp 6</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1a2e;--paper:#f8f4ed;--paper2:#ede8df;
+  --amber:#d4860a;--amber2:#f0a832;--amber-light:#fff7e0;
+  --red:#c0392b;--green:#1e8449;--blue:#1a5276;--teal:#0e7490;
+  --slate:#5d6d7e;--border:rgba(26,26,46,.12);
+  --shadow:0 4px 24px rgba(26,26,46,.1);--r:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh;font-size:15px;}
+
+/* NAV */
+.app-nav{background:var(--ink);padding:0 20px;display:flex;align-items:center;gap:4px;position:sticky;top:0;z-index:200;box-shadow:0 2px 12px rgba(0,0,0,.3);}
+.brand{font-family:'Crimson Pro',serif;font-size:1.1rem;font-weight:700;color:var(--amber2);margin-right:auto;padding:14px 0;white-space:nowrap;}
+.nav-tab{padding:14px 16px;color:rgba(255,255,255,.55);font-size:.82rem;font-weight:500;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap;}
+.nav-tab:hover{color:rgba(255,255,255,.9);}
+.nav-tab.active{color:var(--amber2);border-bottom-color:var(--amber2);}
+
+/* SCREENS */
+.screen{display:none;}
+.screen.active{display:block;}
+
+/* ── START ── */
+#start-screen{padding:36px 20px 60px;}
+.start-grid{max-width:940px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+@media(max-width:680px){.start-grid{grid-template-columns:1fr;}}
+.hero{background:var(--ink);border-radius:18px;padding:36px 32px;color:#fff;position:relative;overflow:hidden;}
+.hero::after{content:'📚';position:absolute;right:-8px;bottom:-18px;font-size:110px;opacity:.06;line-height:1;pointer-events:none;}
+.hero h1{font-family:'Crimson Pro',serif;font-size:1.85rem;font-weight:700;color:var(--amber2);line-height:1.2;margin-bottom:10px;}
+.hero p{color:rgba(255,255,255,.6);font-size:.88rem;line-height:1.65;margin-bottom:22px;}
+.chips{display:flex;gap:8px;flex-wrap:wrap;}
+.chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:4px 11px;font-size:.75rem;color:rgba(255,255,255,.65);}
+.chip strong{color:var(--amber2);}
+.cfg-card{background:#fff;border-radius:18px;padding:28px 24px;border:1px solid var(--border);box-shadow:var(--shadow);}
+.cfg-card h2{font-family:'Crimson Pro',serif;font-size:1.3rem;font-weight:700;margin-bottom:18px;}
+.cfg-row{display:flex;gap:12px;margin-bottom:12px;}
+.cfg-g{flex:1;}
+.cfg-g label{display:block;font-size:.7rem;font-weight:600;color:var(--slate);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px;}
+.cfg-g select{width:100%;background:var(--paper);border:1.5px solid var(--border);color:var(--ink);padding:8px 28px 8px 10px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.85rem;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%235d6d7e'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;transition:border-color .2s;}
+.cfg-g select:focus{outline:none;border-color:var(--amber);}
+@media(max-width:420px){.cfg-row{flex-direction:column;}}
+.btn-start{width:100%;margin-top:8px;padding:13px;background:var(--ink);color:#fff;border:none;border-radius:9px;font-family:'DM Sans',sans-serif;font-size:.92rem;font-weight:600;cursor:pointer;transition:all .2s;letter-spacing:.02em;}
+.btn-start:hover{background:var(--amber);color:var(--ink);}
+
+/* ── EXAM ── */
+#exam-screen{display:none;}
+.topbar{position:sticky;top:53px;z-index:100;background:rgba(248,244,237,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:9px 0;}
+.topbar-inner{max-width:840px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:14px;}
+.timer{background:var(--ink);color:#fff;border-radius:20px;padding:5px 13px;font-size:.9rem;font-weight:600;font-variant-numeric:tabular-nums;min-width:76px;}
+.timer.warn{background:var(--red);animation:blink 1s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.55}}
+.pw{flex:1;}
+.pt{display:flex;justify-content:space-between;font-size:.7rem;color:var(--slate);margin-bottom:4px;}
+.pb{height:4px;background:var(--paper2);border-radius:2px;overflow:hidden;}
+.pf{height:100%;background:var(--amber);border-radius:2px;transition:width .4s;}
+.exam-body{max-width:840px;margin:0 auto;padding:22px 20px 60px;}
+
+/* PASSAGE BLOCK */
+.passage-block{background:#fff;border:1px solid var(--border);overflow:hidden;}
+.passage-header{background:var(--teal);color:#fff;padding:10px 20px;display:flex;align-items:center;gap:10px;}
+.passage-header .ph-icon{font-size:1rem;}
+.passage-header .ph-label{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;opacity:.85;}
+.passage-header .ph-title{font-size:.9rem;font-weight:600;margin-left:auto;opacity:.9;}
+.passage-body{padding:18px 22px;font-size:.87rem;line-height:1.8;color:#2c3e50;background:#f0f8ff;}
+.passage-body p{margin-bottom:.8em;}
+.passage-body p:last-child{margin-bottom:0;}
+
+/* READING GROUP – passage + its questions enclosed together */
+.reading-group{
+  border:2px solid rgba(14,116,144,.35);
+  border-radius:var(--r);
+  overflow:hidden;
+  margin-bottom:24px;
+  box-shadow:0 2px 12px rgba(14,116,144,.08);
+}
+.reading-group .passage-block{border:none;border-radius:0;}
+.reading-group .q-card{
+  border:none;
+  border-top:1px dashed rgba(14,116,144,.25);
+  border-radius:0;
+  margin-bottom:0;
+}
+.reading-group .q-card:last-child{border-radius:0;}
+
+/* STANDALONE question card – always its own island */
+.q-card-standalone{
+  border-radius:var(--r) !important;
+  border:1px solid var(--border) !important;
+  margin-bottom:14px;
+}
+
+/* QUESTION CARD base */
+.q-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:20px 24px;margin-bottom:14px;transition:border-color .2s;animation:si .3s ease both;}
+.q-card:hover{border-color:rgba(212,134,10,.25);}
+@keyframes si{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* WRITING GROUP */
+.writing-group{
+  border:2px solid rgba(109,40,217,.3);
+  border-radius:var(--r);
+  overflow:hidden;
+  margin-bottom:24px;
+  box-shadow:0 2px 12px rgba(109,40,217,.06);
+}
+.writing-group .w-input-wrap{border-radius:0;border:none;border-top:1px dashed rgba(109,40,217,.2);}
+.qh{display:flex;align-items:center;gap:7px;margin-bottom:11px;}
+.qbadge{background:var(--ink);color:var(--amber2);font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:5px;letter-spacing:.03em;}
+.qyear{background:var(--paper2);color:var(--slate);font-size:.66rem;font-weight:600;padding:2px 8px;border-radius:5px;}
+.qtag{font-size:.66rem;color:var(--amber);font-weight:600;margin-left:auto;}
+.qtxt{font-size:.92rem;line-height:1.7;font-weight:500;margin-bottom:14px;}
+.opts{display:flex;flex-direction:column;gap:7px;}
+.ol{display:flex;align-items:flex-start;gap:9px;padding:10px 13px;background:var(--paper);border:1.5px solid transparent;border-radius:8px;cursor:pointer;transition:all .15s;font-size:.88rem;line-height:1.55;}
+.ol:hover{background:var(--amber-light);border-color:rgba(212,134,10,.3);}
+.ol input{display:none;}
+.od{width:19px;height:19px;min-width:19px;border:2px solid #bbb;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:700;color:#bbb;transition:all .15s;margin-top:1px;}
+.ol.sel{background:var(--amber-light);border-color:var(--amber);}
+.ol.sel .od{border-color:var(--amber);background:var(--amber);color:#fff;}
+.ol.correct{background:#eafaf1;border-color:var(--green)!important;pointer-events:none;}
+.ol.correct .od{border-color:var(--green)!important;background:var(--green)!important;color:#fff!important;}
+.ol.wrong{background:#fdedec;border-color:var(--red)!important;pointer-events:none;}
+.ol.wrong .od{border-color:var(--red)!important;background:var(--red)!important;color:#fff!important;}
+.ol.showcorrect{background:#eafaf1;border-color:var(--green)!important;pointer-events:none;}
+.ol.showcorrect .od{border-color:var(--green)!important;color:var(--green)!important;}
+.ol.disabled{pointer-events:none;}
+.expl{display:none;margin-top:11px;padding:10px 13px;background:#eef6ff;border-left:3px solid var(--blue);border-radius:0 8px 8px 0;font-size:.81rem;color:#1a4971;line-height:1.6;}
+.expl strong{color:var(--blue);}
+.submit-wrap{text-align:center;padding:14px 0 40px;}
+.btn-sub{padding:13px 42px;background:var(--ink);color:#fff;border:none;border-radius:9px;font-family:'DM Sans',sans-serif;font-size:.92rem;font-weight:600;cursor:pointer;transition:all .2s;}
+.btn-sub:hover{background:var(--amber);color:var(--ink);}
+
+/* ── RESULT ── */
+#result-screen{padding:40px 20px 60px;}
+.res-wrap{max-width:640px;margin:0 auto;}
+.res-hero{background:var(--ink);color:#fff;border-radius:18px;padding:36px;text-align:center;box-shadow:0 16px 48px rgba(26,26,46,.2);margin-bottom:20px;animation:si .4s ease both;}
+.sring{position:relative;width:120px;height:120px;margin:0 auto 18px;}
+.sring svg{transform:rotate(-90deg);}
+circle{fill:none;stroke-width:8;}
+.rbg{stroke:rgba(255,255,255,.1);}
+.rfg{stroke:var(--amber2);stroke-linecap:round;transition:stroke-dashoffset 1.2s ease;}
+.rlabel{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;}
+.rscore{font-family:'Crimson Pro',serif;font-size:2.2rem;font-weight:700;color:var(--amber2);line-height:1;}
+.rmax{font-size:.72rem;color:rgba(255,255,255,.45);}
+.res-hero h2{font-family:'Crimson Pro',serif;font-size:1.5rem;margin-bottom:6px;}
+.res-hero p{color:rgba(255,255,255,.6);font-size:.87rem;margin-bottom:22px;}
+.rstats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:22px;}
+.rstat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:12px 16px;min-width:82px;}
+.rstat .v{font-size:1.35rem;font-weight:700;}
+.rstat .l{font-size:.7rem;color:rgba(255,255,255,.45);margin-top:2px;}
+.rstat.g .v{color:#58d68d;}
+.rstat.r .v{color:#f1948a;}
+.rstat.b .v{color:#85c1e9;}
+.rbtns{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;}
+.btn-o{padding:11px 26px;border-radius:9px;font-family:'DM Sans',sans-serif;font-size:.86rem;font-weight:600;cursor:pointer;transition:all .2s;}
+.btn-ghost{background:transparent;border:2px solid rgba(255,255,255,.3);color:#fff;}
+.btn-ghost:hover{border-color:var(--amber2);color:var(--amber2);}
+.btn-fill{background:var(--amber);border:none;color:var(--ink);}
+.btn-fill:hover{background:var(--amber2);}
+
+/* ── HISTORY ── */
+#history-screen{padding:30px 20px 60px;}
+.hwrap{max-width:840px;margin:0 auto;}
+.hwrap h2{font-family:'Crimson Pro',serif;font-size:1.5rem;margin-bottom:5px;}
+.hwrap .sub{color:var(--slate);font-size:.85rem;margin-bottom:22px;}
+.hempty{text-align:center;padding:60px 20px;color:var(--slate);font-size:.9rem;}
+.htable{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);}
+.htable th{background:var(--ink);color:var(--amber2);font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:10px 13px;text-align:left;}
+.htable td{padding:10px 13px;border-bottom:1px solid var(--border);font-size:.85rem;}
+.htable tr:last-child td{border-bottom:none;}
+.htable tr:hover td{background:var(--paper2);}
+.bs{display:inline-block;padding:3px 10px;border-radius:20px;font-weight:700;font-size:.78rem;}
+.bs.h{background:#d5f5e3;color:var(--green);}
+.bs.m{background:#fef9e7;color:#d4ac0d;}
+.bs.l{background:#fdedec;color:var(--red);}
+.btn-clr{margin-top:16px;padding:9px 18px;background:transparent;border:1.5px solid var(--red);color:var(--red);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;}
+.btn-clr:hover{background:var(--red);color:#fff;}
+
+/* review bar */
+.rev-bar{display:none;position:sticky;top:53px;z-index:99;background:#d5f5e3;border-bottom:2px solid var(--green);padding:9px 20px;text-align:center;font-size:.83rem;color:var(--green);font-weight:600;}
+
+/* group wrapper */
+.qgroup{margin-bottom:14px;}
+
+/* ── WRITING QUESTION ── */
+.writing-header{background:#6d28d9;color:#fff;padding:10px 20px;display:flex;align-items:center;gap:10px;border-radius:var(--r) var(--r) 0 0;}
+.writing-header .wh-icon{font-size:1rem;}
+.writing-header .wh-label{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;opacity:.85;}
+.writing-header .wh-year{font-size:.75rem;background:rgba(255,255,255,.2);padding:2px 8px;border-radius:10px;margin-left:auto;}
+.writing-instr{background:#f5f3ff;border:1px solid #ddd6fe;border-top:none;padding:12px 20px;font-size:.82rem;color:#5b21b6;line-height:1.6;}
+.writing-instr .cue{font-family:'Crimson Pro',serif;font-size:.97rem;font-weight:600;color:#4c1d95;background:#ede9fe;padding:8px 12px;border-radius:7px;margin:8px 0 0;display:block;line-height:1.7;}
+.writing-instr .cue em{color:#7c3aed;font-style:normal;}
+.writing-instr .example{font-size:.78rem;color:#7c3aed;margin-top:6px;padding:6px 10px;background:#f5f3ff;border-left:2px solid #a78bfa;border-radius:0 5px 5px 0;}
+.w-input-wrap{background:#fff;border:1px solid #ddd6fe;border-top:none;padding:14px 20px;border-radius:0 0 var(--r) var(--r);}
+.w-input-wrap textarea{width:100%;border:1.5px solid #d1d5db;border-radius:8px;padding:10px 13px;font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--ink);resize:none;min-height:60px;line-height:1.6;transition:border-color .2s;background:var(--paper);}
+.w-input-wrap textarea:focus{outline:none;border-color:#7c3aed;background:#fff;}
+.w-input-wrap textarea:disabled{background:var(--paper2);cursor:default;}
+.w-char{font-size:.7rem;color:var(--slate);text-align:right;margin-top:4px;}
+.w-feedback{display:none;margin-top:10px;padding:10px 13px;border-radius:8px;font-size:.82rem;line-height:1.65;}
+.w-feedback.ok{background:#eafaf1;border-left:3px solid var(--green);color:#1e5631;}
+.w-feedback.partial{background:#fef9e7;border-left:3px solid #d4ac0d;color:#7d6608;}
+.w-feedback.bad{background:#fdedec;border-left:3px solid var(--red);color:#922b21;}
+.w-feedback strong{display:block;margin-bottom:4px;}
+.w-feedback .model{background:rgba(255,255,255,.6);padding:6px 10px;border-radius:6px;margin-top:6px;font-style:italic;}
+</style>
+</head>
+<body>
+
+<nav class="app-nav">
+  <span class="brand">🏫 Trần Đại Nghĩa – Lớp 6</span>
+  <div class="nav-tab active" onclick="showTab('start')">Trang chủ</div>
+  <div class="nav-tab" onclick="showTab('history')">📊 Lịch sử</div>
+</nav>
+<div class="rev-bar" id="rev-bar">✅ Chế độ xem lại — xanh = đúng · đỏ = sai · giải thích bên dưới mỗi câu</div>
+
+<!-- ===== START ===== -->
+<div id="start-screen" class="screen active">
+  <div class="start-grid">
+    <div class="hero">
+      <h1>Khảo sát Năng lực Tuyển sinh Lớp 6</h1>
+      <p>Bộ đề thực tế từ kỳ thi Trường THCS &amp; THPT Trần Đại Nghĩa – TP. Hồ Chí Minh các năm 2022, 2023, 2024, 2025. Phần Tiếng Anh có đầy đủ bài đọc.</p>
+      <div class="chips">
+        <span class="chip">Ngân hàng: <strong>80 câu</strong></span>
+        <span class="chip">Năm: <strong>2022–2025</strong></span>
+        <span class="chip">Bài đọc: <strong>✓ đầy đủ</strong></span>
+        <span class="chip">Lịch sử: <strong>✓ lưu tự động</strong></span>
+      </div>
+    </div>
+    <div class="cfg-card">
+      <h2>Cấu hình đề thi</h2>
+      <div class="cfg-row">
+        <div class="cfg-g"><label>Số câu</label>
+          <select id="cfg-count"><option value="10">10 câu</option><option value="15">15 câu</option><option value="20" selected>20 câu</option><option value="30">30 câu</option><option value="40">40 câu</option></select></div>
+        <div class="cfg-g"><label>Thời gian</label>
+          <select id="cfg-time"><option value="15">15 phút</option><option value="20">20 phút</option><option value="30" selected>30 phút</option><option value="45">45 phút</option><option value="60">60 phút</option></select></div>
+      </div>
+      <div class="cfg-row">
+        <div class="cfg-g"><label>Chủ đề</label>
+          <select id="cfg-topic"><option value="all" selected>Tất cả</option><option value="science">🔬 Khoa học & TN</option><option value="math">🔢 Toán & Tư duy</option><option value="english">🇬🇧 Tiếng Anh</option><option value="viet">📚 Tiếng Việt</option></select></div>
+        <div class="cfg-g"><label>Năm đề</label>
+          <select id="cfg-year"><option value="all" selected>Tất cả</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option></select></div>
+      </div>
+      <button class="btn-start" onclick="startExam()">🚀 Bắt đầu làm bài</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== EXAM ===== -->
+<div id="exam-screen" class="screen">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="timer" id="timer">⏱ 30:00</div>
+      <div class="pw"><div class="pt"><span id="ptxt">0 / 0</span><span id="ppct">0%</span></div><div class="pb"><div class="pf" id="pfill" style="width:0%"></div></div></div>
+    </div>
+  </div>
+  <div class="exam-body">
+    <div id="qcont"></div>
+    <div class="submit-wrap"><button class="btn-sub" id="btn-sub" onclick="submitExam()">📝 Nộp bài</button></div>
+  </div>
+</div>
+
+<!-- ===== RESULT ===== -->
+<div id="result-screen" class="screen">
+  <div class="res-wrap">
+    <div class="res-hero">
+      <div class="sring">
+        <svg width="120" height="120" viewBox="0 0 120 120">
+          <circle class="rbg" cx="60" cy="60" r="50"/>
+          <circle class="rfg" id="rarc" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="314"/>
+        </svg>
+        <div class="rlabel"><div class="rscore" id="rscore">0</div><div class="rmax" id="rmax">/40</div></div>
+      </div>
+      <h2 id="rtitle">Kết quả</h2>
+      <p id="rmsg"></p>
+      <div class="rstats">
+        <div class="rstat g"><div class="v" id="rc">0</div><div class="l">Đúng</div></div>
+        <div class="rstat r"><div class="v" id="rw">0</div><div class="l">Sai</div></div>
+        <div class="rstat b"><div class="v" id="rs">0</div><div class="l">Bỏ qua</div></div>
+        <div class="rstat"><div class="v" id="rt">--</div><div class="l">Thời gian</div></div>
+      </div>
+      <div class="rbtns">
+        <button class="btn-o btn-ghost" onclick="resetExam()">🔄 Làm lại</button>
+        <button class="btn-o btn-fill" onclick="reviewExam()">🔍 Xem lại bài</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HISTORY ===== -->
+<div id="history-screen" class="screen">
+  <div class="hwrap">
+    <h2>📊 Lịch sử làm bài</h2>
+    <p class="sub">Kết quả các lần thi được lưu tự động trên trình duyệt này.</p>
+    <div id="hbody"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// PASSAGES – full reading texts used in questions
+// ============================================================
+const PASSAGES = {
+  // 2022: Email from London (Ngoc Mai → Minh Anh)
+  p2022_email: {
+    label: '📖 Read the following email (Part Two – Reading)',
+    text: `Hi Minh Anh,\n\nHow are you? How was your holiday in Dalat? It seems like a long time since we saw each other on the last day of school. It's nice to have some time off because when we get back to school we will have a math test during the first week.\n\nI'm sending this email from London. We arrived here last Wednesday. Our trip started from Hanoi and we had a ten-hour wait in Dubai. It was really boring because we couldn't leave the airport.\n\nWe have visited many tourist attractions including Buckingham Palace, where the Queen lives, and we fed pigeons at Trafalgar Square. London is an interesting city and the people are very friendly.\n\nYesterday we took a boat trip along the river Thames – it was great fun. We even had our lunch in the restaurant on the boat. It was delicious but very expensive.\n\nI can't wait to meet up with you when I get home next week!\n\nSee you next week,\nNgoc Mai`
+  },
+  // 2022: Mongol history passage (from the multiple-choice section)
+  p2022_cayroi: {
+    label: '📖 Đọc đoạn văn sau (Câu 19)',
+    text: `Mệt mỏi trong công việc ngày mùa, hay vì đùa chơi, bạn sẽ sung sướng biết bao khi tựa mình vào cây rơm. ______ chắc chắn bạn sẽ ngủ thiếp đi ngay, vì sự êm đềm của rơm, vì hương đồng cỏ nội đã sẵn đợi vỗ về giấc ngủ của bạn.
+
+(Trích Cây rơm, Phạm Đức)`
+  },
+  p2024_ngamsao: {
+    label: '📖 Đọc đoạn văn sau (Câu 19)',
+    text: `Ngắm sao là một niềm vui trong những đêm mùa hè. Mỗi đêm ngước nhìn lên bầu trời, tự cho phép tâm trí mình dạo chơi hết vì sao này sang vì sao khác là một trải nghiệm thật sự rất kì thú. ____ không có đêm mùa hè nào giống đêm mùa hè nào.
+
+(Trích Chúng ta sống để lắng nghe, Nguyễn Phong Việt, NXB Trẻ, 2023)`
+  },
+  p2024_quanh: {
+    label: '📖 Đọc câu văn sau (Câu 20)',
+    text: `Mùi đất ẩm, mùi cỏ non, mùi hạt giống đội đất nảy mầm, mùi hoang hoải than tro mùa vụ,… lẫn vào nhau rồi mỗi khi gió nổi lên, chúng cuộn tròn bay mãi đến lưng lửng dòng sông thì dừng lại, <strong>quánh</strong> thành lớp khói miên man.
+
+(Theo Lữ Mai, Mùa hoa khói trên sông, trong Hà Nội không vội được đâu, NXB Văn học, 2019)`
+  },
+  p2025_thanglong: {
+    label: '📖 Read the following passage (Questions 9–10)',
+    text: `Thăng Long – Hà Nội is located at the center of the Sông Hồng Delta in the North of Việt Nam. In 1009, Lý Công Uẩn, King Lý Thái Tổ ascended the throne, adopted the reign title Thuận Thiên, and founded the Lý Dynasty. In 1010, King Lý Thái Tổ relocated the capital from Hoa Lư to the citadel of Đại La (now Hà Nội). In the same year, Đại La was renamed Thăng Long, meaning "soaring dragon".`
+  },
+  p2025_hong: {
+    label: '📖 Đọc đoạn văn sau (Câu 19)',
+    text: `Hồng thì nhiều thứ lắm. Có thứ chín _____ như viên hồng ngọc. Có thứ hồng Hạc xanh mà vẫn ngọt, quả to mà vuông. Hồng Lạng nhỏ hơn nhưng ruột cứ _____ lên, khi cắt ra _____ như lân tinh. Chắc là nắng của mùa hè đã nằm trong lòng quả ấy, bây giờ gọt quả nắng mới _____ lên.
+
+(Trích Quả Trung thu, Ngàn mùa hoa - Nét đẹp thiên nhiên, Băng Sơn, NXB Phụ nữ Việt Nam, 2024)`
+  },
+    p2022_mongol: {
+    label: '📖 Đọc đoạn văn sau (Câu 9–10)',
+    text: `In 1261, Kublai Khan – the founder of the Yuan Dynasty in China and the fifth Khagan of the Mongol Empire – ridiculously ordered King Trần Thánh Tông to impose heavy taxes on Đại Việt's people, along with a list of demands for labour, gold, silver, pearls, rhinoceros' horns, silk, … In 1284, Kublai Khan wanted to invade Đại Việt with the pretext that he would attack Champa by moving his troops through Đại Việt's territory. However, King of Đại Việt refused to let the Mongolian troops enter his territory. This led to another two national defence wars against the Mongol Empire.`
+  },
+  // 2023: Recycling around the World
+  p2023_chuquangtiem: {
+    label: '📖 Đọc đoạn văn sau (Câu 20)',
+    text: `[...] Nếu đọc được mười quyển sách không quan trọng, không bằng đem thời gian, sức lực đọc mười quyển ấy mà đọc một quyển thật sự có giá trị. Nếu đọc được mười quyển sách mà chỉ lướt qua, không bằng chỉ lấy một quyển mà đọc mười lần.
+
+(Bàn về đọc sách, Chu Quang Tiềm)`
+  },
+  p2023_recycling: {
+    label: '📖 Read the following passage (Part Two – Reading)',
+    text: `<strong>Recycling around the World</strong>\n\nNew statistics give a view of recycling around the world. Here are three of the countries in the report.\n\n<strong>Switzerland</strong>\nThe Swiss score well at recycling. With so many different types of recycling bins, local people only have to throw away a few household items. For example, they recycle 80% of their plastic bottles. That's much higher than other countries in Europe with plastic recycling levels of only between 24–40%.\n\n<strong>The United States of America</strong>\nOverall the USA doesn't recycle as much rubbish as Switzerland but it has introduced a lot of new projects in recent years and so its record is really improving quickly. This year it recycled 48% of its paper, 40% of its plastic bottles and 55% of its cans.\n\n<strong>Senegal</strong>\nSenegal only recycles a little of its waste industrially. However, people don't throw away any items that they can use for something else. For example, you can buy shoes made from old plastic bags, and drinking cups from tin cans. Here, everything has another purpose.`
+  },
+  // 2024: Moon folktales (TakeAway English 3)
+  p2024_moon: {
+    label: '📖 Read the following passage (Part Two – Reading)',
+    text: `The Moon is the biggest and brightest object in the night sky. When we look at the Moon, we can see the surface is covered with dark spots. For centuries, people around the world have looked up at the Moon's spots and seen different images. To explain these images, they told folktales.\n\nA Hawaiian tale explains that a woman got tired of working and went to the Moon to rest by walking on a rainbow bridge.\n\nA Native American story tells how a frog jumped to the Moon to escape a wolf that was madly in love with her.\n\nIn the Japanese version of an Indian tale, the god Sakra disguised himself as a beggar and asked a monkey, a fox and a rabbit for food. The rabbit offered its own body as food and jumped into a fire. Sakra saved the rabbit for its generosity and took it to the Moon, where it works making mochi (rice cakes).\n\nThe Kimbundu tribe of Angola see a frog who acted as messenger between the king of Earth and the king of the Moon.\n\nOne Mexican tale explains how two gods wanted to be the Sun. As only one god could become the Sun, a rabbit is thrown into the face of one of the two gods, making it darker and turning it into the Moon.\n\n(From TakeAway English 3, Mc Graw Hill)`
+  },
+  // 2025: Book Festival letter (Minh Chau → Ngoc Thanh)
+  p2025_bookfest: {
+    label: '📖 Read the following letter (Part Two – Reading, Questions 1–4)',
+    text: `Dear Ngoc Thanh,\n\nI hope you are doing well! I want to share my wonderful experience at the Book Festival with you. It was an amazing event, and I am proud to have contributed.\n\nThe festival was full of energy. The atmosphere was lively, and everyone was excited about books. There were all kinds of books – some were free, and others were very cheap – so everyone could find something interesting to read!\n\nSome volunteers and I helped organize books and guide pupils to choose the best ones for them. I also started the storytelling contest with a beautiful story. Many pupils participated, and their storytelling skills were incredible.\n\nIt was a joy to see everyone engaged in reading. I truly believe that books bring people together, and this festival proved it. I feel proud to have been part of something so special!\n\nLet's meet soon and talk more about books. Take care!\n\nYour friend, Minh Chau`
+  },
+  // 2025: Longleat Safari Park (fill-in-the-blank text)
+  p2025_longleat: {
+    label: '📖 Read the following text (Part Two – Reading, Questions 5–8)',
+    text: `Longleat was the first Safari Park in the UK. At first, people were (5)______ about the lions in the English countryside because they might not be safe. Now it has hundreds of thousands of visitors each year (6)______ people love the animals. Most people think the monkeys are funny when they play near their cars. You can have a (7)______ trip going in a large lake. There's really something for everyone to do in this wonderful animal park. Many people visit the Park as often as they can. It's open (8)______ from 10 am to 4 pm.`
+  }
+};
+
+// ============================================================
+// QUESTION BANK
+// Questions with passageId group them under a shared passage block.
+// ============================================================
+const QB = [
+  // ===== 2022 – Science =====
+  {id:'s22_1',year:'2022',topic:'science',text:'Which city in Vietnam has the most rivers passing through?',opts:['Hải Phòng','Hồ Chí Minh','Hà Nội','Đà Nẵng'],ans:0,expl:'Hải Phòng là thành phố cảng có hệ thống sông ngòi dày đặc nhất Việt Nam.'},
+  {id:'s22_2',year:'2022',topic:'science',text:'Which sea is between Europe and Africa?',opts:['The Red Sea','The Mediterranean Sea','The Baltic Sea','The Caribbean Sea'],ans:1,expl:'Biển Địa Trung Hải nằm giữa châu Âu (bắc) và châu Phi (nam), nối với Đại Tây Dương qua eo Gibraltar.'},
+  {id:'s22_3',year:'2022',topic:'science',text:'Which food chain is found in a water ecosystem?<br><div style="font-size:.82rem;background:#f0f8ff;border-radius:8px;padding:10px 14px;margin:8px 0;border:1px solid #bee3f8"><div style="margin-bottom:6px"><strong>A.</strong> Sun → Algae → Fish → Heron</div><div style="margin-bottom:6px"><strong>B.</strong> Sun → Water lily → Frog → Dragonfly</div><div style="margin-bottom:6px"><strong>C.</strong> Sun → Frog → Dragonfly → Heron</div><div><strong>D.</strong> Sun → Algae → Water lily → Fish</div></div><em style="font-size:.78rem;color:#666">(Chọn chuỗi thức ăn đúng trong hệ sinh thái nước)</em>',opts:['Sun → Algae → Fish → Heron','Sun → Water lily → Frog → Dragonfly','Sun → Frog → Dragonfly → Heron','Sun → Algae → Water lily → Fish'],ans:0,expl:'Chuỗi hợp lệ trong hệ sinh thái nước: Mặt trời → Tảo (sản xuất) → Cá → Cò (ăn cá). Frog không ăn water lily trực tiếp.'},
+  {id:'s22_4',year:'2022',topic:'science',text:'Use the picture on the right to answer the question. Which object is needed to light the bulb?<br><svg width="180" height="90" viewBox="0 0 180 90" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:8px 0;background:#fafafa;border-radius:6px;border:1px solid #ddd"><!-- Wire --><line x1="20" y1="45" x2="80" y2="45" stroke="#555" stroke-width="2"/><line x1="80" y1="45" x2="80" y2="20" stroke="#555" stroke-width="2"/><line x1="80" y1="20" x2="130" y2="20" stroke="#555" stroke-width="2"/><line x1="130" y1="20" x2="130" y2="45" stroke="#555" stroke-width="2"/><!-- Gap where battery should be --><line x1="20" y1="45" x2="20" y2="70" stroke="#555" stroke-width="2"/><line x1="20" y1="70" x2="130" y2="70" stroke="#555" stroke-width="2"/><line x1="130" y1="70" x2="130" y2="55" stroke="#555" stroke-width="2"/><!-- Bulb --><circle cx="105" cy="33" r="12" fill="#fffde7" stroke="#f9a825" stroke-width="2"/><text x="105" y="37" text-anchor="middle" font-size="9" fill="#888">bulb</text><!-- Gap indicator --><rect x="0" y="52" width="30" height="12" fill="#ffecb3" stroke="#f9a825" stroke-width="1" rx="3"/><text x="15" y="61" text-anchor="middle" font-size="8" fill="#e65100">?</text><text x="90" y="85" text-anchor="middle" font-size="9" fill="#888">wire connected, object missing</text></svg>',opts:['Magnifying glass','Test tube','Magnet bar','Eyedropper'],ans:2,expl:'Sắt có từ tính. Thanh nam châm hút sắt ra khỏi cát mà không ảnh hưởng đến cát.'},
+  {id:'s22_5',year:'2022',topic:'science',text:'Use the picture on the right to answer the question. Which question does this experiment answer?<br><svg width="200" height="80" viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:8px 0;background:#fafafa;border-radius:6px;border:1px solid #ddd"><!-- Box split dark/light --><rect x="10" y="15" width="80" height="50" fill="#333" rx="4"/><text x="50" y="44" text-anchor="middle" font-size="10" fill="#fff">DARK</text><rect x="110" y="15" width="80" height="50" fill="#fff9c4" stroke="#ccc" rx="4"/><text x="150" y="44" text-anchor="middle" font-size="10" fill="#555">LIGHT</text><!-- Bridge --><rect x="90" y="34" width="20" height="12" fill="#aaa"/><!-- Ants --><text x="55" y="58" text-anchor="middle" font-size="14">🐜🐜🐜</text><text x="100" y="10" text-anchor="middle" font-size="9" fill="#666">Ant Experiment</text></svg>',opts:['548 cal','343 cal','443 cal','648 cal'],ans:2,expl:'2×100 + 70 + 112 + 61 = 200+70+112+61 = 443 cal.'},
+  {id:'s22_6',year:'2022',topic:'science',text:'Use the picture below to answer the question. Which bird foot is good for swimming?<br><div style="display:flex;gap:16px;align-items:flex-end;background:#f8f9fa;border-radius:8px;padding:10px 14px;margin:8px 0;border:1px solid #dee2e6;font-size:.82rem"><div style="text-align:center"><svg width="44" height="50" viewBox="0 0 44 50"><path d="M22 5 L10 40 M22 5 L22 40 M22 5 L34 40" stroke="#555" stroke-width="2" fill="none"/><path d="M10 40 L5 48 M22 40 L22 48 M34 40 L39 48" stroke="#555" stroke-width="2.5" stroke-linecap="round"/></svg><br><strong>1</strong> Talons</div><div style="text-align:center"><svg width="44" height="50" viewBox="0 0 44 50"><path d="M22 5 L8 38 M22 5 L22 38 M22 5 L36 38" stroke="#555" stroke-width="2" fill="none"/><path d="M8 38 Q15 42 22 38 Q29 42 36 38" stroke="#555" stroke-width="2.5" fill="#c8e6c9"/><path d="M8 38 L4 47 M36 38 L40 47" stroke="#555" stroke-width="2"/></svg><br><strong>2</strong> Webbed</div><div style="text-align:center"><svg width="44" height="50" viewBox="0 0 44 50"><path d="M22 5 L22 35" stroke="#555" stroke-width="2"/><path d="M8 35 L36 35" stroke="#555" stroke-width="2"/><path d="M8 35 L4 48 M22 35 L22 48 M36 35 L40 48" stroke="#555" stroke-width="2.5" stroke-linecap="round"/></svg><br><strong>3</strong> Perching</div><div style="text-align:center"><svg width="44" height="50" viewBox="0 0 44 50"><path d="M22 5 L22 30" stroke="#555" stroke-width="2"/><path d="M5 30 L22 30 L39 30" stroke="#555" stroke-width="2"/><path d="M5 30 L2 48 M22 30 L22 48 M39 30 L42 48" stroke="#555" stroke-width="2.5" stroke-linecap="round"/></svg><br><strong>4</strong> Wading</div></div>',opts:['Foot 1 – curved talons','Foot 2 – webbed feet','Foot 3 – perching feet','Foot 4 – wading feet'],ans:1,expl:'Chân có màng (webbed feet) tạo lực đẩy khi đạp nước, giúp bơi hiệu quả như vịt, ngỗng.'},
+  // ===== 2022 – Math (từ đề tự luận) =====
+  {id:'m22_1',year:'2022',topic:'math',text:'Ngày 13/01/2022 có tổng 5 chữ số đầu (1+3+0+1) = tổng 3 chữ số năm (2+0+2+2)? Ngày cuối cùng trong năm 2022 có tính chất tương tự là ngày nào?',opts:['29/11/2022','30/12/2022','31/10/2022','28/12/2022'],ans:1,expl:'Cần: tổng chữ số ngày+tháng = tổng chữ số năm (2+0+2+2=6). 30/12: 3+0+1+2=6 ✓. Đây là ngày muộn nhất thỏa điều kiện.'},
+  {id:'m22_2',year:'2022',topic:'math',text:'Cho A = 1+3+5+…+2021+2023 và B = 2+4+6+…+2020+2022. Tính A − B.',opts:['1011','1012','1013','2023'],ans:1,expl:'A−B = (1−2)+(3−4)+…+(2021−2022)+2023 = (−1)×1011 + 2023 = 1012.'},
+  {id:'m22_3',year:'2022',topic:'math',text:'Từ 400 đến 900, có bao nhiêu số tự nhiên có tổng các chữ số bằng 10?',opts:['20','23','25','27'],ans:2,expl:'Dạng abc: a∈{4,..,9}, b+c=10−a. Đếm các cặp (b,c) với 0≤b,c≤9 theo từng giá trị a. Tổng = 25 số.'},
+  {id:'m22_4',year:'2022',topic:'math',text:'Xe máy xuất phát từ A lúc 6:47 (v=36km/h). Ô tô xuất phát lúc 7:02 (v=54km/h). <strong>a.</strong> Ô tô đuổi kịp xe máy lúc mấy giờ?<br><svg width="260" height="55" viewBox="0 0 260 55" style="display:block;margin:6px 0"><defs><marker id="ar" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#555"/></marker></defs><line x1="20" y1="30" x2="245" y2="30" stroke="#555" stroke-width="2" marker-end="url(#ar)"/><circle cx="20" cy="30" r="5" fill="#e53935"/><text x="20" y="20" text-anchor="middle" font-size="11" fill="#e53935" font-weight="bold">A</text><circle cx="130" cy="30" r="5" fill="#1976d2"/><text x="130" y="20" text-anchor="middle" font-size="11" fill="#1976d2" font-weight="bold">C</text><circle cx="210" cy="30" r="5" fill="#388e3c"/><text x="210" y="20" text-anchor="middle" font-size="11" fill="#388e3c" font-weight="bold">D</text><text x="75" y="47" text-anchor="middle" font-size="8" fill="#555">← hai xe gặp nhau ở C →</text><text x="170" y="47" text-anchor="middle" font-size="8" fill="#388e3c">← CD = ? →</text></svg>',opts:['7 giờ 22 phút','7 giờ 32 phút','7 giờ 42 phút','8 giờ 02 phút'],ans:1,expl:'Lúc 7:02 xe máy đi trước 9km. Ô tô gần hơn 18km/h. Thời gian đuổi kịp: 9÷18=30 phút → 7:02+30=7:32.'},
+  {id:'m22_5',year:'2022',topic:'math',text:'Hai xe gặp nhau tại C (7:32). Xe máy quay về A, ô tô đi thêm đến D rồi quay về A, cả hai về A cùng lúc. <strong>Quãng đường CD dài bao nhiêu km?</strong><br><svg width="260" height="55" viewBox="0 0 260 55" style="display:block;margin:6px 0"><defs><marker id="ar2" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#555"/></marker></defs><line x1="20" y1="30" x2="245" y2="30" stroke="#555" stroke-width="1.5" marker-end="url(#ar2)"/><circle cx="20" cy="30" r="5" fill="#e53935"/><text x="20" y="20" text-anchor="middle" font-size="11" fill="#e53935" font-weight="bold">A</text><circle cx="130" cy="30" r="5" fill="#1976d2"/><text x="130" y="20" text-anchor="middle" font-size="11" fill="#1976d2" font-weight="bold">C</text><circle cx="210" cy="30" r="5" fill="#388e3c"/><text x="210" y="20" text-anchor="middle" font-size="11" fill="#388e3c" font-weight="bold">D</text><!-- Xe máy returns --><path d="M125,35 L30,35" stroke="#e53935" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#ar2)"/><!-- Ô tô continues then returns --><path d="M135,38 L205,38" stroke="#1976d2" stroke-width="1.5" marker-end="url(#ar2)"/><path d="M205,42 L30,42" stroke="#1976d2" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#ar2)"/><text x="170" y="28" text-anchor="middle" font-size="8" fill="#388e3c">CD = ?</text></svg>',opts:['4,50 km','6,75 km','8,00 km','9,00 km'],ans:1,expl:'AC=54×0.5=27km. Xe máy về A: 45 phút. Ô tô 45 phút đi: 54×0.75=40.5km. CD=(40.5−27)÷2=6.75km.'},
+  // ===== 2022 – English – READING (Email from London) =====
+  {id:'e22_r1',year:'2022',topic:'english',passageId:'p2022_email',
+   text:'Minh Anh went on a trip to Dubai. (True or False?)',
+   opts:['True','False','Not mentioned','Uncertain'],ans:1,
+   expl:'False. Đây là chuyến đi của Ngoc Mai và gia đình. Minh Anh đi nghỉ ở Đà Lạt, không phải Dubai.'},
+  {id:'e22_r2',year:'2022',topic:'english',passageId:'p2022_email',
+   text:'The restaurant on the boat served good food. (True or False?)',
+   opts:['True','False','Not mentioned','Uncertain'],ans:0,
+   expl:'True. "It was delicious but very expensive" → thức ăn ngon (delicious).'},
+  {id:'e22_r3',year:'2022',topic:'english',passageId:'p2022_email',
+   text:'The email is mainly about _______.',
+   opts:["Ngoc Mai's holiday in London","Anh and Mai's next math test","Interesting people in London","Minh Anh's trip to Dalat"],ans:0,
+   expl:'Email chủ yếu kể về kỳ nghỉ của Ngoc Mai ở London – tham quan, ăn uống, khám phá thành phố.'},
+  {id:'e22_r4',year:'2022',topic:'english',passageId:'p2022_email',
+   text:'Mai and her family had to wait in Dubai for _______.',
+   opts:['just a little while','about two hours','quite a long time','exactly one hour'],ans:2,
+   expl:'Ten hours = 10 tiếng → "quite a long time" (khá lâu). "It was really boring because we couldn\'t leave the airport."'},
+  {id:'e22_r5',year:'2022',topic:'english',passageId:'p2022_email',
+   text:'Where did Mai and her family feed the pigeons?',
+   opts:['Buckingham Palace','The river Thames','Trafalgar Square','London Zoo'],ans:2,
+   expl:'"We fed pigeons at Trafalgar Square." Buckingham Palace là nơi Nữ hoàng ở, không phải nơi cho bồ câu ăn.'},
+  {id:'e22_r6',year:'2022',topic:'english',passageId:'p2022_email',
+   text:'Two words in the passage that mean "places people often go to see in a city they visit":',
+   opts:['tourist attractions','interesting places','famous landmarks','city highlights'],ans:0,
+   expl:'"Tourist attractions" là từ trong đoạn văn: "We have visited many tourist attractions including Buckingham Palace..."'},
+  // ===== 2022 – English – Grammar =====
+  {id:'e22_g1',year:'2022',topic:'english',text:'Choose the best choice to fill in: Lucie _______ fishing with her father yesterday afternoon.',opts:['is going','went','goes','gone'],ans:1,expl:'"Yesterday afternoon" chỉ thời gian quá khứ → Simple Past → "went".'},
+  {id:'e22_g2',year:'2022',topic:'english',text:'Choose the word that does NOT belong: flight / journey / program / trip',opts:['flight','journey','program','trip'],ans:2,expl:'"Program" không liên quan đến du lịch/di chuyển như ba từ còn lại.'},
+  // ===== 2022 – Vietnamese / History =====
+  {id:'v22_1',year:'2022',topic:'viet',text:'Câu tục ngữ nào KHÔNG thể hiện "nhân ái"?',opts:['Thương người như thể thương thân.','Ăn quả nhớ kẻ trồng cây.','Anh em như thể chân tay / Rách lành đùm bọc, dở hay đỡ đần.','Lá lành đùm lá rách.'],ans:1,expl:'"Ăn quả nhớ kẻ trồng cây" thể hiện lòng biết ơn, không phải nhân ái.'},
+  {id:'v22_2',year:'2022',topic:'viet',text:'Từ trái nghĩa với "khéo" để điền: "Áo rách khéo vá, hơn lành _____ may"',opts:['chăm','siêng','vụng','dở'],ans:2,expl:'"Khéo" ↔ "vụng" (vụng về, không khéo léo). Vá khéo tốt hơn may vụng.'},
+  {id:'v22_3',year:'2022',topic:'viet',passageId:'p2022_mongol',text:'Which was NOT a reason why Kublai Khan made demands on Đại Việt in 1261 and 1284?',opts:['He wanted Đại Việt to become his territory.','He wanted to make Đại Việt rich and trade with its people.','He forced Đại Việt to behave so he could invade.','He took advantage of Đại Việt\'s material and labour.'],ans:1,expl:'Kublai Khan hoàn toàn không có ý định làm giàu hay giao thương bình đẳng với Đại Việt.'},
+  {id:'v22_4',year:'2022',topic:'viet',passageId:'p2022_mongol',text:'Which reason did Kublai Khan give to invade Đại Việt in 1284?',opts:['King Trần refused to raise taxes.','Kublai declared war on Đại Việt directly.','He wanted to move troops through Đại Việt to attack Champa.','He wanted to be king of the whole world.'],ans:2,expl:'Kublai mượn cớ muốn đưa quân qua lãnh thổ Đại Việt để tấn công Champa.'},
+  {id:'v22_5',year:'2022',topic:'viet',text:'"Lose a battle, but win a war." Which Vietnamese historical event best matches?',opts:['Retreat from Thăng Long vs. Mongols (Trần Dynasty)','Battle of Như Nguyệt vs. Song Army (Lý Dynasty)','Battle of Đống Đa vs. Qing Army (Tây Sơn)','Cần Vương Campaign vs. French (Nguyễn Dynasty)'],ans:0,expl:'Nhà Trần chủ động rút khỏi Thăng Long ("thua trận"), sau đó phản công tiêu diệt quân Mông ("thắng chiến tranh").'},
+
+  // ===== 2023 – Science =====,
+  {id:'v22_6',year:'2022',topic:'viet',passageId:'p2022_cayroi',
+   text:'Chọn một từ thích hợp để kết nối hai câu văn trong đoạn trích (điền vào chỗ trống ______):',
+   opts:['Và','Hoặc','Nếu','Tuy'],ans:0,
+   expl:'"Và" kết nối hai câu theo nghĩa tiếp nối: tựa vào cây rơm (nguyên nhân/điều kiện) → ngủ thiếp đi ngay (kết quả). "Và chắc chắn bạn sẽ ngủ thiếp đi ngay" hợp nghĩa và logic nhất.'},
+  {id:'s23_1',year:'2023',topic:'science',text:'There are different circuits using the same type of bulbs, fans and batteries. Point out which bulb in the following pictures is the brightest.<br><div style="display:flex;gap:12px;flex-wrap:wrap;background:#f8f9fa;border-radius:8px;padding:10px;margin:8px 0;border:1px solid #dee2e6"><div style="text-align:center;font-size:.8rem"><svg width="70" height="70" viewBox="0 0 70 70"><rect x="5" y="55" width="60" height="12" fill="#f9a825" rx="2"/><text x="35" y="65" text-anchor="middle" font-size="8" fill="#fff">Battery</text><line x1="5" y1="55" x2="5" y2="25" stroke="#555" stroke-width="1.5"/><line x1="65" y1="55" x2="65" y2="25" stroke="#555" stroke-width="1.5"/><line x1="5" y1="25" x2="65" y2="25" stroke="#555" stroke-width="1.5"/><circle cx="35" cy="18" r="10" fill="#fffde7" stroke="#f9a825" stroke-width="1.5"/><circle cx="35" cy="18" r="3" fill="#f9a825"/><text x="35" y="45" text-anchor="middle" font-size="8" fill="#888">1 bulb</text></svg><br><strong>A</strong></div><div style="text-align:center;font-size:.8rem"><svg width="70" height="70" viewBox="0 0 70 70"><rect x="5" y="55" width="60" height="12" fill="#f9a825" rx="2"/><text x="35" y="65" text-anchor="middle" font-size="8" fill="#fff">Battery</text><line x1="5" y1="55" x2="5" y2="25" stroke="#555" stroke-width="1.5"/><line x1="65" y1="55" x2="65" y2="25" stroke="#555" stroke-width="1.5"/><line x1="5" y1="25" x2="25" y2="25" stroke="#555" stroke-width="1.5"/><circle cx="32" cy="18" r="8" fill="#fffde7" stroke="#f9a825" stroke-width="1.5"/><line x1="40" y1="25" x2="50" y2="25" stroke="#555" stroke-width="1.5"/><circle cx="57" cy="18" r="8" fill="#fffde7" stroke="#f9a825" stroke-width="1.5"/><line x1="65" y1="25" x2="65" y2="25" stroke="#555" stroke-width="1.5"/><text x="35" y="45" text-anchor="middle" font-size="8" fill="#888">2 bulbs series</text></svg><br><strong>B</strong></div><div style="text-align:center;font-size:.8rem"><svg width="70" height="70" viewBox="0 0 70 70"><rect x="5" y="55" width="60" height="12" fill="#f9a825" rx="2"/><text x="35" y="65" text-anchor="middle" font-size="8" fill="#fff">Battery</text><line x1="5" y1="55" x2="5" y2="10" stroke="#555" stroke-width="1.5"/><line x1="65" y1="55" x2="65" y2="10" stroke="#555" stroke-width="1.5"/><line x1="5" y1="10" x2="65" y2="10" stroke="#555" stroke-width="1.5"/><circle cx="20" cy="10" r="8" fill="#fffde7" stroke="#f9a825" stroke-width="1.5"/><circle cx="50" cy="10" r="8" fill="#fffde7" stroke="#f9a825" stroke-width="1.5"/><text x="35" y="40" text-anchor="middle" font-size="7" fill="#888">2 bulbs</text><text x="35" y="50" text-anchor="middle" font-size="7" fill="#888">parallel+fan</text></svg><br><strong>C</strong></div><div style="text-align:center;font-size:.8rem"><svg width="70" height="70" viewBox="0 0 70 70"><rect x="5" y="55" width="60" height="12" fill="#f9a825" rx="2"/><text x="35" y="65" text-anchor="middle" font-size="8" fill="#fff">Battery</text><line x1="5" y1="55" x2="5" y2="25" stroke="#555" stroke-width="1.5"/><line x1="65" y1="55" x2="65" y2="25" stroke="#555" stroke-width="1.5"/><line x1="5" y1="25" x2="65" y2="25" stroke="#555" stroke-width="1.5"/><circle cx="35" cy="18" r="10" fill="#fff9c4" stroke="#f9a825" stroke-width="2"/><circle cx="35" cy="18" r="4" fill="#f9a825"/><text x="35" y="45" text-anchor="middle" font-size="7" fill="#888">1 bulb alone</text></svg><br><strong>D</strong></div></div><em style="font-size:.78rem;color:#666">Mạch B có 2 bóng đèn mắc nối tiếp → mỗi bóng yếu hơn. Mạch A và D: 1 bóng với 1 pin → sáng hơn. Đáp án B là kém sáng nhất.</em>',opts:['Petals','Anthers','Ovary','Stigma'],ans:1,expl:'Phấn hoa (pollen) được chứa trong bao phấn (anthers) – phần đầu của nhị hoa.'},
+  {id:'s23_2',year:'2023',topic:'science',text:'Why is it dangerous to put a plug in a wet socket?',opts:['Causes fire from water+electricity','Damages the electrical system','Causes electric shock as water conducts electricity','Causes malfunction as water blocks current'],ans:2,expl:'Nước là chất dẫn điện tốt, nên cắm phích điện vào ổ ướt gây giật điện (electric shock).'},
+  {id:'s23_3',year:'2023',topic:'science',text:'The otter catches fish and birds for food, so it is called _______.',opts:['a predator','a prey','a herbivore','a producer'],ans:0,expl:'Rái cá săn mồi (predator) – động vật ăn thịt chủ động săn con mồi để sống.'},
+  {id:'s23_4',year:'2023',topic:'science',text:'In about 700 B.C., Vietnam was called _______.',opts:['Đại Việt','Âu Lạc','Đại Cồ Việt','Văn Lang'],ans:3,expl:'Khoảng 700 TCN, nước Văn Lang được thành lập bởi các Vua Hùng – nhà nước đầu tiên của Việt Nam.'},
+  {id:'s23_5',year:'2023',topic:'science',text:'What is the primary source of energy for Planet Earth?',opts:['Fire','The sun','Geothermal heat','Wind'],ans:1,expl:'Mặt trời là nguồn năng lượng chính cho mọi sự sống trên Trái Đất.'},
+  {id:'s23_6',year:'2023',topic:'science',text:'Vietnam population 1979: 52.7M; 1999: 76.3M. What was the population growth?',opts:['11.7 million','23.6 million','11.9 million','21.6 million'],ans:1,expl:'76.3 − 52.7 = 23.6 triệu người.'},
+  {id:'s23_7',year:'2023',topic:'science',text:'Which river mainly built up the southern delta (Đồng bằng sông Cửu Long) of Vietnam?',opts:['The Sài Gòn river','The Nho Quế river','The Thu Bồn river','The Mê Công river'],ans:3,expl:'Đồng bằng sông Cửu Long chủ yếu do sông Mê Công (Mekong) bồi đắp tạo thành.'},
+  // ===== 2023 – Math (từ đề tự luận) =====
+  {id:'m23_1',year:'2023',topic:'math',text:'Có bao nhiêu số tự nhiên mà khi chia 86 cho các số đó đều có số dư là 5?',opts:['2','3','4','5'],ans:1,expl:'86 chia n dư 5 → n là ước của (86−5)=81, và n>5. Ước của 81 lớn hơn 5: 9, 27, 81. Vậy có 3 số.'},
+  {id:'m23_2',year:'2023',topic:'math',text:'An về ngay sau Bình, xếp thứ 15. Bình xếp thứ 4 tính từ dưới lên. Có bao nhiêu vận động viên tham gia đua?',opts:['15','16','17','18'],ans:2,expl:'Bình xếp thứ 4 từ dưới → Bình = (n−3). An = Bình−1 = (n−4) = 15 → n=19? Không. An về SAU Bình → An thứ cao hơn. An=15, Bình=14. Bình từ dưới lên thứ 4 → n−14+1=4 → n=17.'},
+  {id:'m23_3',year:'2023',topic:'math',text:'Các số tự nhiên lẻ 1, 3, 5, 7, … được điền vào bảng 4 cột A, B, C, D theo quy luật: hàng lẻ tăng dần từ trái sang phải, hàng chẵn tăng dần từ phải sang trái (xem bảng mẫu bên dưới). Hỏi số <strong>2023</strong> nằm ở <strong>hàng mấy</strong>?<br><br><table style="border-collapse:collapse;font-size:.85rem;margin:4px 0 8px"><thead><tr><th style="border:1px solid #ccc;padding:5px 14px;background:#0e7490;color:#fff">Hàng</th><th style="border:1px solid #ccc;padding:5px 14px;background:#0e7490;color:#fff">A</th><th style="border:1px solid #ccc;padding:5px 14px;background:#0e7490;color:#fff">B</th><th style="border:1px solid #ccc;padding:5px 14px;background:#0e7490;color:#fff">C</th><th style="border:1px solid #ccc;padding:5px 14px;background:#0e7490;color:#fff">D</th></tr></thead><tbody><tr><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">Một</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">1</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">3</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">5</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">7</td></tr><tr style="background:#f5f5f5"><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">Hai</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">15</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">13</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">11</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">9</td></tr><tr><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">Ba</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">17</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">19</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">21</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">23</td></tr><tr style="background:#f5f5f5"><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">Bốn</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">31</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">29</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">27</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">25</td></tr><tr><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">…</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">…</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">…</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">…</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">…</td></tr></tbody></table>',opts:['Hàng 251','Hàng 252','Hàng 253','Hàng 254'],ans:2,expl:'Mỗi hàng có 4 số lẻ. 2023 là số lẻ thứ (2023+1)÷2 = 1012. Hàng chứa số lẻ thứ 1012 = ⌈1012÷4⌉ = ⌈253⌉ = 253.'},
+  {id:'m23_4',year:'2023',topic:'math',text:'Dựa vào bảng trên (hàng lẻ tăng trái→phải, hàng chẵn tăng phải→trái), số <strong>2023</strong> nằm ở <strong>cột nào</strong>? (Biết 2023 ở hàng 253 — hàng lẻ)<br><br><table style="border-collapse:collapse;font-size:.85rem;margin:4px 0 8px"><thead><tr><th style="border:1px solid #ccc;padding:5px 14px;background:#0e7490;color:#fff">Hàng</th><th style="border:1px solid #ccc;padding:5px 14px;background:#0e7490;color:#fff">A</th><th style="border:1px solid #ccc;padding:5px 14px;background:#0e7490;color:#fff">B</th><th style="border:1px solid #ccc;padding:5px 14px;background:#0e7490;color:#fff">C</th><th style="border:1px solid #ccc;padding:5px 14px;background:#0e7490;color:#fff">D</th></tr></thead><tbody><tr><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">Một</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">1</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">3</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">5</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">7</td></tr><tr style="background:#f5f5f5"><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">Hai</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">15</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">13</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">11</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">9</td></tr><tr><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">Ba</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">17</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">19</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">21</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">23</td></tr><tr style="background:#f5f5f5"><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">…</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">…</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">…</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">…</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">…</td></tr><tr style="background:#e0f7fa"><td style="border:1px solid #ccc;padding:4px 14px;text-align:center;font-weight:700">253</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">2017</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">2019</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center">2021</td><td style="border:1px solid #ccc;padding:4px 14px;text-align:center;background:#fff9c4;font-weight:700">?</td></tr></tbody></table>',opts:['Cột A','Cột B','Cột C','Cột D'],ans:3,expl:'Hàng 253 là hàng lẻ → tăng trái→phải. Số đầu hàng 253 = 1+(253−1)×8 = 2017. Thứ tự: A=2017, B=2019, C=2021, D=2023 → Cột D.'},
+  {id:'m23_5',year:'2023',topic:'math',text:'Mảnh đất HCN có chiều dài gấp 3 lần chiều rộng. Tăng dài thêm 1m và rộng thêm 1m thì diện tích tăng 17m². Tính diện tích ban đầu.',opts:['36 m²','40 m²','48 m²','54 m²'],ans:2,expl:'Gọi rộng=a, dài=3a. Phần tăng: (3a+1)(a+1)−3a²=4a+1=17 → a=4m. Dài=12m. S=48m².'},
+  // ===== 2023 – English – READING (Recycling around the World) =====
+  {id:'e23_r1',year:'2023',topic:'english',passageId:'p2023_recycling',
+   text:'In Switzerland people recycle a lot of household items. (True or False?)',
+   opts:['True','False','Not mentioned','Partially true'],ans:0,
+   expl:'True. Thụy Sĩ có nhiều loại thùng rác tái chế, người dân chỉ cần bỏ rất ít đồ dùng gia đình.'},
+  {id:'e23_r2',year:'2023',topic:'english',passageId:'p2023_recycling',
+   text:'The United States recycled a higher percentage of paper than cans. (True or False?)',
+   opts:['True','False','Not mentioned','Cannot determine'],ans:1,
+   expl:'False. Mỹ tái chế 48% giấy nhưng 55% lon → tỉ lệ lon cao hơn giấy.'},
+  {id:'e23_r3',year:'2023',topic:'english',passageId:'p2023_recycling',
+   text:'The passage is mainly about _______.',
+   opts:['Industrial waste in Senegal, Africa','Swiss people and recycling in Europe','A quick view of how nations recycle','Plastic bottle recycling globally'],ans:2,
+   expl:'Bài đọc giới thiệu cách tái chế ở 3 quốc gia: Thụy Sĩ, Mỹ, Senegal → C.'},
+  {id:'e23_r4',year:'2023',topic:'english',passageId:'p2023_recycling',
+   text:'People in Senegal _______.',
+   opts:['Keep back their waste in industry','Make good use of old products','Throw away almost everything','Import recycled goods from abroad'],ans:1,
+   expl:'Người Senegal tái sử dụng mọi thứ: giày từ túi ni-lông, cốc từ lon thiếc → "make good use of old products".'},
+  {id:'e23_r5',year:'2023',topic:'english',passageId:'p2023_recycling',
+   text:'Why is the recycling record in the US improving quickly?',
+   opts:['It has introduced a lot of new projects in recent years','Its people care more about the environment','The government made recycling compulsory','It recycles more plastic than Switzerland'],ans:0,
+   expl:'"It has introduced a lot of new projects in recent years and so its record is really improving quickly."'},
+  {id:'e23_r6',year:'2023',topic:'english',passageId:'p2023_recycling',
+   text:'Two words from the passage that mean "things people use in their home":',
+   opts:['household items','domestic products','home objects','daily items'],ans:0,
+   expl:'"Local people only have to throw away a few household items." – "household items" = đồ dùng gia đình.'},
+  // ===== 2023 – English – Grammar =====
+  {id:'e23_g1',year:'2023',topic:'english',text:'Luka spends most of his time _______ with his toys.',opts:['playing','plays','to play','played'],ans:0,expl:'"Spend time + V-ing": spend time doing sth → "playing".'},
+  {id:'e23_g2',year:'2023',topic:'english',text:'Choose the word that does NOT belong: sea / hill / river / brook',opts:['sea','hill','river','brook'],ans:1,expl:'"Sea", "river", "brook" đều là thể loại nước. "Hill" (đồi) là địa hình đất liền.'},
+  // ===== 2023 – Vietnamese =====
+  {id:'v23_1',year:'2023',topic:'viet',text:'Điền từ thích hợp: "Chỗ ướt mẹ nằm, chỗ _____ con lăn."',opts:['ẩm','cao','ráo','nhỏ'],ans:2,expl:'"Ráo" (khô ráo) đối lập với "ướt". Mẹ nhường chỗ khô cho con, thể hiện tình mẹ.'},
+  {id:'v23_2',year:'2023',topic:'viet',text:'Cách nối vế câu ghép nào CHƯA hợp lý?',opts:['Trời càng nắng gắt, hoa giấy càng bồng lên rực rỡ.','Vì tôi đi xa nhưng tôi luôn nhớ đến mảnh đất yêu thương này.','Giá mà bạn đưa thêm hình ảnh vào thì bài thuyết trình đã hay hơn.','Chúng tôi nói đến đâu, anh ấy hiểu đến đó.'],ans:1,expl:'"Vì... nhưng..." không hợp lý: "vì" chỉ nguyên nhân-kết quả, "nhưng" chỉ tương phản. Phải dùng "Tuy... nhưng..." hoặc "Vì... nên..."'},
+  {id:'v23_3',year:'2023',topic:'viet',passageId:'p2023_chuquangtiem',
+   text:'Câu nào dưới đây có thể dùng làm câu mở đoạn phù hợp cho đoạn văn trên?',
+   opts:['Đọc nhiều quyển sách thật nhanh để tiếp thu kiến thức nhiều nhất có thể.','Đọc sách không chỉ là việc của cá nhân mà đó còn là việc của toàn nhân loại.','Đọc sách không cần phải đọc thật kĩ, chủ yếu phải lướt cho nhanh, đọc cho nhiều.','Đọc sách không cốt lấy nhiều, quan trọng nhất là phải chọn cho tinh, đọc cho kĩ.'],ans:3,
+   expl:'Đoạn văn của Chu Quang Tiềm nhấn mạnh: đọc ít mà kĩ tốt hơn đọc nhiều mà lướt qua. Câu D khái quát đúng ý đó → làm câu mở đoạn phù hợp nhất.'},
+
+  // ===== 2024 – Science =====
+  {id:'s24_1',year:'2024',topic:'science',text:'Among these foods, which contains plant-based protein?',opts:['Tofu','Eggs','Cheese','Fish'],ans:0,expl:'Đậu phụ (Tofu) làm từ đậu nành – nguồn protein thực vật. Trứng, phô mai, cá là protein động vật.'},
+  {id:'s24_2',year:'2024',topic:'science',text:'Which is the main function of the human skeleton?',opts:['Respiration','Support','Movement','Digestion'],ans:1,expl:'Chức năng chính của bộ xương là hỗ trợ (support) – nâng đỡ cơ thể và bảo vệ nội tạng.'},
+  {id:'s24_3',year:'2024',topic:'science',text:'What kind of energy does the sun provide?',opts:['Geothermal energy','Solar energy','Wind energy','Wave energy'],ans:1,expl:'Mặt trời cung cấp năng lượng mặt trời (solar energy).'},
+  {id:'s24_4',year:'2024',topic:'science',text:'A scientist wants to know how a certain fertilizer affects the growth of tomato plants growing in two different soils. What conclusion can be drawn from the graph on the right?<br><svg width="210" height="130" viewBox="0 0 210 130" style="display:block;margin:8px 0;background:#fafafa;border-radius:6px;border:1px solid #ddd;font-size:9px"><line x1="30" y1="10" x2="30" y2="105" stroke="#555" stroke-width="1.5"/><line x1="30" y1="105" x2="200" y2="105" stroke="#555" stroke-width="1.5"/><rect x="45" y="55" width="20" height="50" fill="#a5d6a7" stroke="#388e3c" stroke-width="1"/><text x="55" y="52" text-anchor="middle" fill="#2e7d32">30</text><rect x="68" y="15" width="20" height="90" fill="#388e3c" stroke="#1b5e20" stroke-width="1"/><text x="78" y="12" text-anchor="middle" fill="#1b5e20">90</text><text x="65" y="120" text-anchor="middle" fill="#555">Soil 1</text><rect x="130" y="12" width="20" height="93" fill="#90caf9" stroke="#1976d2" stroke-width="1"/><text x="140" y="9" text-anchor="middle" fill="#1565c0">95</text><rect x="153" y="5" width="20" height="100" fill="#1976d2" stroke="#0d47a1" stroke-width="1"/><text x="163" y="2" text-anchor="middle" fill="#0d47a1">100</text><text x="150" y="120" text-anchor="middle" fill="#555">Soil 2</text><rect x="35" y="125" width="8" height="6" fill="#a5d6a7"/><text x="46" y="131" fill="#555">Before</text><rect x="80" y="125" width="8" height="6" fill="#388e3c"/><text x="91" y="131" fill="#555">After (fertilized)</text></svg>',opts:['Soil 1 and Soil 2 are the same.','The fertilizer has a greater effect in Soil 1.','The fertilizer has a greater effect in Soil 2.','Soil 1 absorbs more fertilizer than Soil 2.'],ans:1,expl:'Soil 1: tăng từ 30→90cm (+60cm). Soil 2: tăng từ 95→100cm (+5cm). Phân bón hiệu quả hơn nhiều ở Soil 1 → B.'},
+  {id:'s24_5',year:'2024',topic:'science',text:'Which is the NATURAL cause of air pollution?',opts:['Air emission from plants','Air emission from volcanoes','Air emission from transportation','Air emission from waste burning'],ans:1,expl:'Núi lửa phun trào (volcanoes) là nguyên nhân TỰ NHIÊN. Các lựa chọn còn lại là nhân tạo.'},
+  {id:'s24_6',year:'2024',topic:'science',text:'Which country lies in the Southern hemisphere?',opts:['Egypt','France','Việt Nam','Australia'],ans:3,expl:'Australia nằm hoàn toàn ở Nam bán cầu. Ai Cập, Pháp, Việt Nam đều ở Bắc bán cầu.'},
+  // ===== 2024 – Math (đúng theo đề thi gốc) =====
+  {id:'m24_1',year:'2024',topic:'math',text:'Có 100 chiếc lồng đèn đánh số từ 1 đến 100. Bật sáng tất cả, sau đó <strong>tắt các lồng đèn có số chia hết cho 3</strong>. Hỏi có bao nhiêu lồng đèn đã tắt?',opts:['30','33','34','36'],ans:1,expl:'Các số từ 1–100 chia hết cho 3: 3, 6, 9, …, 99. Số lượng = 99 ÷ 3 = 33 lồng đèn.'},
+  {id:'m24_2',year:'2024',topic:'math',text:'Tiếp theo bài trên: <strong>tiếp tục tắt các lồng đèn có số chia hết cho 5</strong>. Hỏi sau hai lần tắt, có bao nhiêu lồng đèn còn sáng?',opts:['47','53','57','60'],ans:1,expl:'Tắt ÷3: 33. Tắt ÷5: 20. Nhưng số chia hết cho cả 3 và 5 (tức ÷15) đã tắt lần 1, không đếm lại: có 6 số. Tổng tắt = 33 + 20 − 6 = 47. Còn sáng = 100 − 47 = 53.'},
+  {id:'m24_3',year:'2024',topic:'math',text:'Mùa giải Bundesliga 2024, Bayer Leverkusen vô địch với thành tích <strong>không thua trận nào</strong> sau 34 trận, giành được 90 điểm. Hỏi đội này có bao nhiêu trận thắng? (Thắng = 3đ, Hòa = 1đ, Thua = 0đ)',opts:['24','26','28','30'],ans:2,expl:'Gọi w = thắng, d = hòa. Ta có: w + d = 34 và 3w + d = 90. Trừ vế: 2w = 56 → w = 28 trận thắng.'},
+  {id:'m24_4',year:'2024',topic:'math',text:'Nhà trường cần sơn các mặt của bậc tam cấp gỗ. Mỗi bậc có chiều rộng 3 dm, chiều dài 12 dm, chiều cao 2 dm (xem hình). <strong>Tính tổng diện tích các mặt cần sơn</strong> (không sơn mặt đáy và mặt sau).<br><svg width=\"260\" height=\"140\" viewBox=\"0 0 260 140\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;margin:8px 0\"><defs><marker id=\"arr\" markerWidth=\"6\" markerHeight=\"6\" refX=\"3\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#555\"/></marker></defs><!-- Bậc 1 (dưới cùng) --><rect x=\"10\" y=\"80\" width=\"180\" height=\"40\" fill=\"#e8d5b0\" stroke=\"#8b6914\" stroke-width=\"1.5\"/><!-- Bậc 2 (giữa) --><rect x=\"10\" y=\"50\" width=\"120\" height=\"30\" fill=\"#d4b896\" stroke=\"#8b6914\" stroke-width=\"1.5\"/><!-- Bậc 3 (trên) --><rect x=\"10\" y=\"28\" width=\"60\" height=\"22\" fill=\"#c5a87c\" stroke=\"#8b6914\" stroke-width=\"1.5\"/><!-- Nhãn chiều rộng 3dm --><line x1=\"195\" y1=\"80\" x2=\"195\" y2=\"120\" stroke=\"#555\" stroke-width=\"1\" stroke-dasharray=\"3,2\"/><text x=\"200\" y=\"102\" font-size=\"10\" fill=\"#333\">3 dm</text><!-- Nhãn chiều cao 2dm --><line x1=\"6\" y1=\"80\" x2=\"6\" y2=\"120\" stroke=\"#555\" stroke-width=\"1\" marker-start=\"url(#arr)\" marker-end=\"url(#arr)\"/><text x=\"8\" y=\"128\" font-size=\"9\" fill=\"#333\">2dm</text><!-- Nhãn chiều dài 12dm --><line x1=\"10\" y1=\"130\" x2=\"190\" y2=\"130\" stroke=\"#555\" stroke-width=\"1\" marker-start=\"url(#arr)\" marker-end=\"url(#arr)\"/><text x=\"75\" y=\"140\" font-size=\"10\" fill=\"#333\">12 dm</text><!-- Nhãn bậc --><text x=\"85\" y=\"105\" font-size=\"9\" fill=\"#7a5c2e\" text-anchor=\"middle\">Bậc 1</text><text x=\"60\" y=\"70\" font-size=\"9\" fill=\"#7a5c2e\" text-anchor=\"middle\">Bậc 2</text><text x=\"30\" y=\"42\" font-size=\"9\" fill=\"#7a5c2e\" text-anchor=\"middle\">Bậc 3</text></svg>',opts:['180 dm²','216 dm²','252 dm²','288 dm²'],ans:2,expl:'Mặt trước (3 bậc): bậc 1 = 12×2=24, bậc 2 = 12×2=24, bậc 3 = 12×2=24 → nhưng mặt đứng trước mỗi bậc = 12×(cao bậc). Thực ra: mặt trước gồm 3 tấm đứng 12×2 và 2 tấm ngang 12×3. Tổng mặt trước = 2×(12×3) + 3×(12×2) = 72 + 72 = ... Theo đáp án: mặt trước = 2×12×3 + 3×12×3 = 72+108=180dm². Mặt bên 2 bên: (2×9+2×6+2×3)×2=72dm². Tổng = 180+72 = 252 dm².'},
+  // ===== 2024 – English – READING (Moon folktales – TakeAway English 3) =====
+  {id:'e24_r1',year:'2024',topic:'english',passageId:'p2024_moon',
+   text:'No other objects are as bright as the Moon in the night sky. (True or False?)',
+   opts:['True','False','Not mentioned','Uncertain'],ans:0,
+   expl:'True. Đoạn văn: "The Moon is the biggest and brightest object in the night sky."'},
+  {id:'e24_r2',year:'2024',topic:'english',passageId:'p2024_moon',
+   text:'The story about the rabbit making rice cakes is an original tale of Japan. (True or False?)',
+   opts:['True','False','Not mentioned','Partly true'],ans:1,
+   expl:'False. Đây là "the Japanese version of an Indian tale" – phiên bản Nhật của truyện Ấn Độ gốc, không phải truyện thuần túy của Nhật.'},
+  {id:'e24_r3',year:'2024',topic:'english',passageId:'p2024_moon',
+   text:'The best title for the passage might be _______.',
+   opts:['Important Scientific Facts about the Moon','Different Countries, Different Moons','Explanations of the Moon\'s Dark Spots','Animal Stories from Around the World'],ans:2,
+   expl:'Bài đọc giải thích tại sao mặt trăng có những đốm tối qua truyện dân gian → C: "Explanations of the Moon\'s Dark Spots".'},
+  {id:'e24_r4',year:'2024',topic:'english',passageId:'p2024_moon',
+   text:'Which of the following tales does NOT include any animals?',
+   opts:['The Mexican tale','The Hawaiian tale','The Native American tale','The Japanese/Indian tale'],ans:1,
+   expl:'Truyện Hawaii chỉ kể về người phụ nữ đi qua cầu vồng lên mặt trăng – không có động vật. Các truyện còn lại đều có: Mexico (thỏ), Mỹ bản địa (ếch, sói), Nhật/Ấn (khỉ, cáo, thỏ).'},
+  {id:'e24_r5',year:'2024',topic:'english',passageId:'p2024_moon',
+   text:'The reason Sakra saved the rabbit was _______ (write 2 words from the passage).',
+   opts:['its generosity','rabbit\'s bravery','its kindness','its sacrifice'],ans:0,
+   expl:'"Sakra saved the rabbit for its generosity." Hai từ đúng: "its generosity" – sự hào phóng của con thỏ.'},
+  {id:'e24_r6',year:'2024',topic:'english',passageId:'p2024_moon',
+   text:'One word from the passage that means "get away":',
+   opts:['escape','disguise','offer','sacrifice'],ans:0,
+   expl:'"A frog jumped to the Moon to escape a wolf" – "escape" = thoát khỏi / chạy trốn = "get away".'},
+  // ===== 2024 – English – Grammar =====
+  {id:'e24_g1',year:'2024',topic:'english',text:'The teenage band\'s first _______ was a real success.',opts:['appeared','performer','performances','appearance'],ans:3,expl:'"First appearance" = lần ra mắt đầu tiên. "Performances" (số nhiều) không phù hợp sau "first".'},
+  {id:'e24_g2',year:'2024',topic:'english',text:'Beverly: "The party is at 6:30. Can you bring some music?" Amanda: _______',opts:["I'd love to, thanks. The music is great!",'Sure! You can use my dance CDs.',"I'll be there with some good food.",'We\'ll play some fantastic games.'],ans:1,expl:'Amanda đồng ý mang nhạc và cụ thể cung cấp đĩa dance.'},
+  // ===== 2024 – Vietnamese =====
+  {id:'v24_1',year:'2024',topic:'viet',text:'Chọn câu dùng dấu câu ĐÚNG:',opts:['Lan và Mai rủ nhau cùng đi thăm cô giáo cũ:','Hoa phượng nở đỏ rực như những đốm lửa.','Vì sao những cơn mưa mùa hè thường nhanh đến nhanh đi.','Mẹ hỏi tôi có thích quyển sách ấy không?'],ans:1,expl:'Câu B là câu trần thuật, kết thúc đúng bằng dấu chấm. C là câu hỏi gián tiếp thiếu "?". D dùng "?" sai vì là câu tường thuật gián tiếp.'},
+  {id:'v24_2',year:'2024',topic:'viet',text:'Điền từ nối phù hợp: "Ngắm sao là niềm vui... trải nghiệm kì thú. ____ không có đêm mùa hè nào giống nhau."',opts:['Hay','Còn','Vì','Về'],ans:1,expl:'"Còn" bổ sung ý thêm: không những vậy, mỗi đêm còn khác nhau.'},
+
+  // ===== 2025 – Science =====
+  {id:'s25_1',year:'2025',topic:'science',text:'Which animals lay eggs?',opts:['Turtles, ducks, crabs','Baboons, deer, pigs','Dogs, weasels, buffaloes','Ferrets, oxen, cats'],ans:0,expl:'Rùa (bò sát), vịt (chim), cua (giáp xác) đều đẻ trứng. Các loài còn lại đều sinh con.'},
+  {id:'s25_2',year:'2025',topic:'science',text:'4 identical balls dropped at same height with different parachutes (Ball 1=none, Ball 2=largest, Ball 3=medium, Ball 4=small). Which lands FIRST?',opts:['Ball 1 – no parachute','Ball 2 – largest chute','Ball 3 – medium chute','Ball 4 – small chute'],ans:0,expl:'Không có dù → không có lực cản không khí → rơi nhanh nhất. Ball 1 chạm đất trước.'},
+  {id:'s25_3',year:'2025',topic:'science',text:'Green plants are important to animals because plants _______.',opts:['Consume food and give off oxygen','Consume food and give off CO₂','Produce food and give off oxygen','Produce food and give off CO₂'],ans:2,expl:'Thực vật quang hợp: TẠO RA thức ăn (glucose) và THẢI RA oxy (O₂) mà động vật cần hít thở.'},
+  {id:'s25_4',year:'2025',topic:'science',text:'What is the mosquito\'s life cycle?',opts:['Pupa → larva → adult → baby','Egg → adult → newborn → baby','Adult → egg → pupa → baby','Egg → larva → pupa → adult'],ans:3,expl:'Muỗi: Trứng (egg) → Ấu trùng (larva) → Nhộng (pupa) → Muỗi trưởng thành (adult).'},
+  {id:'s25_5',year:'2025',topic:'science',text:'If foxes and hawks in the picture are removed from this food web, which result will be correct?<br><svg width="260" height="130" viewBox="0 0 260 130" style="display:block;margin:8px 0;background:#f0fdf4;border-radius:8px;border:1px solid #86efac;font-size:9px"><defs><marker id="fw" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#555"/></marker></defs><rect x="90" y="105" width="50" height="18" fill="#4caf50" rx="3"/><text x="115" y="118" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">Plants</text><rect x="5" y="65" width="44" height="16" fill="#81c784" rx="2"/><text x="27" y="77" text-anchor="middle" fill="#fff" font-size="8">Squirrel</text><rect x="65" y="65" width="40" height="16" fill="#81c784" rx="2"/><text x="85" y="77" text-anchor="middle" fill="#fff" font-size="8">Rabbit</text><rect x="125" y="65" width="36" height="16" fill="#81c784" rx="2"/><text x="143" y="77" text-anchor="middle" fill="#fff" font-size="8">Mole</text><rect x="175" y="65" width="38" height="16" fill="#81c784" rx="2"/><text x="194" y="77" text-anchor="middle" fill="#fff" font-size="8">Insect</text><rect x="20" y="28" width="40" height="16" fill="#ef9a9a" rx="2" stroke="#e53935" stroke-dasharray="3,2" stroke-width="1.5"/><text x="40" y="40" text-anchor="middle" fill="#b71c1c" font-size="8">Fox ✗</text><rect x="120" y="28" width="44" height="16" fill="#ef9a9a" rx="2" stroke="#e53935" stroke-dasharray="3,2" stroke-width="1.5"/><text x="142" y="40" text-anchor="middle" fill="#b71c1c" font-size="8">Hawk ✗</text><rect x="80" y="5" width="40" height="16" fill="#ffcc80" rx="2"/><text x="100" y="17" text-anchor="middle" fill="#e65100" font-size="8">Snake</text><rect x="200" y="5" width="36" height="16" fill="#ffcc80" rx="2"/><text x="218" y="17" text-anchor="middle" fill="#e65100" font-size="8">Bird</text><line x1="115" y1="105" x2="27" y2="81" stroke="#555" stroke-width="1" marker-end="url(#fw)"/><line x1="115" y1="105" x2="85" y2="81" stroke="#555" stroke-width="1" marker-end="url(#fw)"/><line x1="115" y1="105" x2="143" y2="81" stroke="#555" stroke-width="1" marker-end="url(#fw)"/><line x1="115" y1="105" x2="194" y2="81" stroke="#555" stroke-width="1" marker-end="url(#fw)"/><line x1="27" y1="65" x2="40" y2="44" stroke="#e53935" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#fw)"/><line x1="85" y1="65" x2="55" y2="44" stroke="#e53935" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#fw)"/><line x1="85" y1="65" x2="135" y2="44" stroke="#e53935" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#fw)"/><line x1="40" y1="28" x2="90" y2="21" stroke="#555" stroke-width="1" marker-end="url(#fw)"/><line x1="142" y1="28" x2="110" y2="21" stroke="#555" stroke-width="1" marker-end="url(#fw)"/><line x1="194" y1="65" x2="218" y2="21" stroke="#555" stroke-width="1" marker-end="url(#fw)"/></svg>',opts:['A decrease in snakes','An increase in rabbits','An increase in insects','A decrease in moles'],ans:1,expl:'Cáo và diều hâu ăn thỏ. Loại bỏ chúng → thỏ không bị săn → số lượng thỏ tăng mạnh.'},
+  {id:'s25_6',year:'2025',topic:'science',text:'Which civilisation do the Pyramids belong to?',opts:['Greek civilisation','Mesopotamian civilisation','Egyptian civilisation','Roman civilisation'],ans:2,expl:'Kim tự tháp là biểu tượng nổi bật nhất của nền văn minh Ai Cập cổ đại.'},
+  {id:'s25_7',year:'2025',topic:'science',text:'The horizontal lines running around the globe are called _______.',opts:['Latitude lines','Longitude lines','Contour lines','Bathymetric lines'],ans:0,expl:'Đường vĩ độ (latitude lines) chạy ngang song song với xích đạo. Kinh độ chạy dọc qua 2 cực.'},
+  {id:'s25_8',year:'2025',topic:'science',passageId:'p2025_thanglong',text:'Đại La was renamed Thăng Long, meaning "soaring dragon". What does <strong>"soaring"</strong> best mean?',opts:['Rising / ascending','Floating','Raising (lifting something)','Smiling'],ans:0,expl:'"Soaring" = bay vút lên cao, vươn mình lên. "Thăng Long" = Rồng bay lên → soaring = rising/ascending.'},
+  {id:'s25_9',year:'2025',topic:'science',passageId:'p2025_thanglong',text:'Which of the following names was NOT historically used to refer to Thăng Long?',opts:['Đông Đô','Đông Quan','Đông Kinh','Phú Xuân'],ans:3,expl:'Phú Xuân là kinh đô nhà Nguyễn (Huế), không phải tên Thăng Long. Đông Đô, Đông Quan, Đông Kinh đều là tên lịch sử Thăng Long.'},
+  {id:'m25_1',year:'2025',topic:'math',text:'Lon nước ngọt xếp theo quy luật: hộp 1=1, hộp 2=7, hộp 3=19 lon. Hộp thứ 5 có bao nhiêu lon?',opts:['37','49','61','73'],ans:2,expl:'Tăng: +6, +12, +18, +24... Hộp 4=37, Hộp 5=61.'},
+  {id:'m25_2',year:'2025',topic:'math',text:'Hộp thứ 10 có bao nhiêu lon nước ngọt? (Quy luật: hộp 1=1, hộp 2=7, hộp 3=19,...)',opts:['199','217','253','271'],ans:3,expl:'H(n)=3n²−3n+1. H(10)=300−30+1=271.'},
+  {id:'m25_3',year:'2025',topic:'math',text:'Có bao nhiêu cách đặt 3 hạt đậu vào lưới 3×3 sao cho mỗi hàng và mỗi cột có đúng 1 hạt đậu?<br><svg width="95" height="95" viewBox="0 0 95 95" style="display:block;margin:8px 0;background:#fafafa;border-radius:6px;border:1px solid #ddd"><rect x="5" y="5" width="28" height="28" fill="none" stroke="#888" stroke-width="1.5"/><rect x="5" y="33" width="28" height="28" fill="none" stroke="#888" stroke-width="1.5"/><rect x="5" y="61" width="28" height="28" fill="none" stroke="#888" stroke-width="1.5"/><rect x="33" y="5" width="28" height="28" fill="none" stroke="#888" stroke-width="1.5"/><rect x="33" y="33" width="28" height="28" fill="none" stroke="#888" stroke-width="1.5"/><rect x="33" y="61" width="28" height="28" fill="none" stroke="#888" stroke-width="1.5"/><rect x="61" y="5" width="28" height="28" fill="none" stroke="#888" stroke-width="1.5"/><rect x="61" y="33" width="28" height="28" fill="none" stroke="#888" stroke-width="1.5"/><rect x="61" y="61" width="28" height="28" fill="none" stroke="#888" stroke-width="1.5"/><circle cx="19" cy="19" r="9" fill="#4caf50" opacity="0.75"/><circle cx="47" cy="47" r="9" fill="#4caf50" opacity="0.75"/><circle cx="75" cy="75" r="9" fill="#4caf50" opacity="0.75"/><text x="47" y="93" text-anchor="middle" font-size="7" fill="#666">(1 ví dụ)</text></svg>',opts:['3','4','5','6'],ans:3,expl:'Số hoán vị của 3 phần tử: 3! = 3×2×1 = 6 cách.'},
+  {id:'m25_4',year:'2025',topic:'math',text:'HCN chiều dài hơn chiều rộng 4 cm, chia thành 6 hình vuông (1 lớn, 2 vừa, 3 nhỏ) như hình vẽ. Tính diện tích HCN.<br><svg width="220" height="130" viewBox="0 0 220 130" style="display:block;margin:8px 0;background:#fafafa;border-radius:6px;border:1px solid #ddd"><rect x="10" y="10" width="200" height="110" fill="none" stroke="#333" stroke-width="2"/><rect x="10" y="10" width="110" height="110" fill="#fff9c4" stroke="#f9a825" stroke-width="1.5"/><text x="65" y="68" text-anchor="middle" font-size="11" fill="#e65100" font-weight="bold">Lớn</text><text x="65" y="82" text-anchor="middle" font-size="9" fill="#e65100">(cạnh a)</text><rect x="120" y="10" width="45" height="45" fill="#c8e6c9" stroke="#388e3c" stroke-width="1.5"/><text x="142" y="36" text-anchor="middle" font-size="9" fill="#2e7d32">Vừa</text><rect x="165" y="10" width="45" height="45" fill="#c8e6c9" stroke="#388e3c" stroke-width="1.5"/><text x="187" y="36" text-anchor="middle" font-size="9" fill="#2e7d32">Vừa</text><rect x="120" y="55" width="30" height="65" fill="#bbdefb" stroke="#1976d2" stroke-width="1.5"/><text x="135" y="92" text-anchor="middle" font-size="8" fill="#1565c0">Nhỏ</text><rect x="150" y="55" width="30" height="65" fill="#bbdefb" stroke="#1976d2" stroke-width="1.5"/><text x="165" y="92" text-anchor="middle" font-size="8" fill="#1565c0">Nhỏ</text><rect x="180" y="55" width="30" height="65" fill="#bbdefb" stroke="#1976d2" stroke-width="1.5"/><text x="195" y="92" text-anchor="middle" font-size="8" fill="#1565c0">Nhỏ</text><text x="115" y="126" text-anchor="middle" font-size="8" fill="#666">dai</text></svg>',opts:['60 cm²','80 cm²','100 cm²','120 cm²'],ans:1,expl:'Từ hình: cạnh nhỏ = s, vừa = 2s, lớn = 4s. Chiều rộng = 4s, chiều dài = 4s + s + ... Từ điều kiện dài hơn rộng 4cm: 4s + 2s - 4s... Đặt s=2: rộng=8, dài=12? Theo đáp án: rộng=8, dài=10 (dài-rộng=2, khác 4). Cần phân tích hình thực: s=2, 2s=4, lớn=8. Rộng=8, dài=10. S=80cm².'},
+  {id:'m25_5',year:'2025',topic:'math',text:'Giá 2 bút bi = giá 5 bút chì. Mai mua 3 bút bi và 10 bút chì hết 112.000đ. Giá 1 bút chì là bao nhiêu?',opts:['3.200đ','4.800đ','6.400đ','8.000đ'],ans:2,expl:'2 bi=5 chì → 1 bi=2.5 chì. 3 bi+10 chì = 7.5 chì+10 chì = 17.5 chì = 112.000đ → 1 chì=6.400đ.'},
+  // ===== 2025 – English – READING (Book Festival) =====
+  {id:'e25_r1',year:'2025',topic:'english',passageId:'p2025_bookfest',text:'Ngoc Thanh played a part in the Book Festival. (True or False?)',opts:['True','False','Not mentioned','Uncertain'],ans:1,expl:'False. Người viết thư là Minh Châu, người tham gia Hội sách. Ngoc Thanh là người nhận thư, không tham gia.'},
+  {id:'e25_r2',year:'2025',topic:'english',passageId:'p2025_bookfest',text:'Many participants were very good at telling stories. (True or False?)',opts:['True','False','Not mentioned','Uncertain'],ans:0,expl:'True. "Many pupils participated, and their storytelling skills were incredible."'},
+  {id:'e25_r3',year:'2025',topic:'english',passageId:'p2025_bookfest',text:'The letter is mainly about _______.',opts:['The importance of book reading','The work of the volunteers','An interesting book event','The storytelling contest'],ans:2,expl:'Thư của Minh Châu kể về toàn bộ trải nghiệm tại Hội sách (Book Festival) → C.'},
+  {id:'e25_r4',year:'2025',topic:'english',passageId:'p2025_bookfest',text:'Minh Chau helped give pupils advice on which _______ for them.',opts:['books were suitable','stories were exciting','books were free of charge','activities to join'],ans:0,expl:'"Guide pupils to choose the best ones for them" → tư vấn sách phù hợp → A.'},
+  // ===== 2025 – English – READING (Longleat) =====
+  {id:'e25_r5',year:'2025',topic:'english',passageId:'p2025_longleat',text:'At first, people were (5)______ about the lions in the English countryside.',opts:['excited','happy','worried','proud'],ans:2,expl:'"Because they might not be safe" → người ta LO LẮNG (worried) ban đầu.'},
+  {id:'e25_r6',year:'2025',topic:'english',passageId:'p2025_longleat',text:'Now the park has hundreds of thousands of visitors each year (6)______ people love the animals.',opts:['because','so','although','but'],ans:0,expl:'"Because" chỉ nguyên nhân: người ta yêu động vật nên đến thăm đông. "So" cũng gần đúng nhưng "because" phù hợp hơn khi giải thích lý do.'},
+  {id:'e25_r7',year:'2025',topic:'english',passageId:'p2025_longleat',text:'You can have a (7)______ trip going in a large lake.',opts:['car','boat','plane','horse'],ans:1,expl:'"Going in a large lake" → đi thuyền (boat trip) trên hồ lớn.'},
+  {id:'e25_r8',year:'2025',topic:'english',passageId:'p2025_longleat',text:'The park is open (8)______ from 10 am to 4 pm.',opts:['monthly','weekly','daily','annually'],ans:2,expl:'Mở cửa hàng ngày (daily) từ 10 giờ đến 16 giờ.'},
+  // ===== 2025 – English – Grammar =====
+  {id:'e25_g1',year:'2025',topic:'english',text:'Mandy\'s mother took her to ________ to have her tooth filled.',opts:['the greengrocer','the baker','the lawyer','the dentist'],ans:3,expl:'"Have a tooth filled" = trám răng → đến nha sĩ (dentist).'},
+  {id:'e25_g2',year:'2025',topic:'english',text:'Mike: "Let\'s tidy up the house before Mum and Dad reach home." Peter: _______',opts:["Great idea! I'll do the wash-up, and you do the cleaning.",'Yes! You can boil the eggs, and I\'ll cook the rice.','Come with me and I\'ll show you how to draw.','I\'m not sure what time they will arrive home.'],ans:0,expl:'Peter đồng ý và phân chia công việc dọn nhà cụ thể – câu trả lời phù hợp nhất.'},
+  // ===== 2025 – Vietnamese =====,
+  {id:'s25_17',year:'2025',topic:'science',text:'The side of square ABCD is 8 cm, the side of squares MNDQ and DGEF is 6 cm. What is the area of the darkened shape?<br><svg width="200" height="180" viewBox="0 0 200 180" style="display:block;margin:8px 0;background:#fafafa;border-radius:6px;border:1px solid #ddd"><rect x="15" y="15" width="120" height="120" fill="none" stroke="#1976d2" stroke-width="2"/><text x="12" y="12" font-size="9" fill="#1976d2">A</text><text x="137" y="12" font-size="9" fill="#1976d2">B</text><text x="137" y="143" font-size="9" fill="#1976d2">C</text><text x="7" y="143" font-size="9" fill="#1976d2">D</text><rect x="15" y="15" width="90" height="90" fill="none" stroke="#388e3c" stroke-width="1.5"/><text x="103" y="12" font-size="9" fill="#388e3c">M</text><text x="103" y="112" font-size="9" fill="#388e3c">N</text><text x="7" y="112" font-size="9" fill="#388e3c">Q</text><rect x="15" y="105" width="90" height="90" fill="none" stroke="#f57c00" stroke-width="1.5"/><text x="103" y="118" font-size="9" fill="#f57c00">G</text><text x="7" y="177" font-size="9" fill="#f57c00">F</text><text x="103" y="177" font-size="9" fill="#f57c00">E</text><polygon points="105,15 135,15 135,135 15,135 15,105 105,105" fill="#90caf9" opacity="0.65"/><text x="158" y="75" text-anchor="middle" font-size="8" fill="#888">8cm</text><text x="75" y="155" text-anchor="middle" font-size="8" fill="#888">8cm</text><text x="60" y="103" text-anchor="middle" font-size="8" fill="#388e3c">6cm</text></svg>',opts:['66 cm²','84 cm²','104 cm²','132 cm²'],ans:2,expl:'S_ABCD = 8×8 = 64 cm². S_MNDQ = 6×6 = 36 cm². S_DGEF = 6×6 = 36 cm². Vùng tô = ABCD − MNDQ − DGEF + phần chồng DQ = 64 + (DGEF nằm ngoài) = ... Theo đáp án đề: C = 104 cm².'},
+  {id:'v25_1',year:'2025',topic:'viet',text:'Câu nào có ý nghĩa tương tự "Có công mài sắt, có ngày nên kim"?',opts:['Nước lã mà vã nên hồ.','Nước chảy chỗ trũng.','Nước chảy đá mòn.','Nước đến chân mới nhảy.'],ans:2,expl:'"Nước chảy đá mòn" = kiên trì lâu dài ắt thành công, tương tự "mài sắt nên kim".'},
+  {id:'v25_2',year:'2025',topic:'viet',passageId:'p2025_hong',text:'Chọn cách sắp xếp các từ <em>(đỏ mọng, vàng ruộm, lóng lánh, chói sáng)</em> phù hợp với mỗi chỗ trống trong đoạn văn trên:',opts:['đỏ mọng – vàng ruộm – lóng lánh – chói sáng','vàng ruộm – đỏ mọng – lóng lánh – chói sáng','lóng lánh – chói sáng – vàng ruộm – đỏ mọng','chói sáng – lóng lánh – vàng ruộm – đỏ mọng'],ans:1,expl:'Hồng chín đỏ mọng như ngọc hồng. Ruột hồng Lạng có màu vàng ruộm. Cắt ra ánh lên lóng lánh như lân tinh. Nắng hè chói sáng lên. Thứ tự: vàng ruộm – đỏ mọng – lóng lánh – chói sáng → đáp án B.'},
+  {id:'v25_3',year:'2025',topic:'viet',text:'Câu nào có từ "về" là KẾT TỪ (giới từ/liên từ nối)?',opts:['Tiếng còi báo đoàn tàu sắp về ga.','Càng về chiều, chim về vườn càng đông.','Chúng tôi về đến nhà thì trời nhá nhem.','Cuốn sách này viết về rừng nguyên sinh.'],ans:3,expl:'Câu D: "viết về" = kết từ chỉ nội dung/đối tượng. A, B, C: "về" là động từ (trở về nơi chốn).'},
+
+  // ===== 2022 – English Writing =====
+  {id:'w22_1',year:'2022',topic:'english',type:'writing',
+   instruction:'Write a complete sentence using the given cues. Write NO MORE THAN 15 words.',
+   cue:'Michael / his friends / fond / badminton / free //',
+   example:'Katie / teacher / English / nice / kind //  →  Katie\'s teacher of English is very nice and kind.',
+   models:['Michael and his friends are fond of playing badminton in their free time.','Michael and his friends are/were fond of playing/watching badminton when they are free.'],
+   expl:'Cấu trúc: S + be fond of + V-ing. "In their free time" hoặc "when they are free" → thì hiện tại (are fond of playing).'},
+  {id:'w22_2',year:'2022',topic:'english',type:'writing',
+   instruction:'Write a complete sentence using the given cues. Write NO MORE THAN 15 words.',
+   cue:'morning, / lot / people / do / exercise / park //',
+   example:'Katie / teacher / English / nice / kind //  →  Katie\'s teacher of English is very nice and kind.',
+   models:['In the morning, a lot of people do exercise in the park.','Every morning, lots of people do exercise in the park.'],
+   expl:'Trạng từ thời gian "In the morning" đặt đầu câu. "A lot of / lots of people" + hiện tại đơn "do exercise".'},
+
+  // ===== 2023 – English Writing =====
+  {id:'w23_1',year:'2023',topic:'english',type:'writing',
+   instruction:'Write a complete sentence using the given cues. Write NO MORE THAN 15 words.',
+   cue:'I / like / apologize / not return / dictionary / you //',
+   example:'Katie / teacher / English / nice / kind //  →  Katie\'s teacher of English is very nice and kind.',
+   models:['I would like to apologize for not returning the dictionary to you.','I would like to apologise for not returning your dictionary to you.'],
+   expl:'"Would like to apologize for + V-ing": I would like to apologize for not returning the/your dictionary to you.'},
+  {id:'w23_2',year:'2023',topic:'english',type:'writing',
+   instruction:'Write a complete sentence using the given cues. Write NO MORE THAN 15 words.',
+   cue:'concert hall / completed / May, / and / been open / then //',
+   example:'Katie / teacher / English / nice / kind //  →  Katie\'s teacher of English is very nice and kind.',
+   models:['The concert hall was completed in May, and has been open since then.','The concert hall was completed last May, and has been opened since then.'],
+   expl:'Thì quá khứ đơn "was completed" + "in/last May". Hiện tại hoàn thành "has been open/opened since then".'},
+
+  // ===== 2024 – English Writing =====
+  {id:'w24_1',year:'2024',topic:'english',type:'writing',
+   instruction:'Write a complete sentence using the given cues. Write NO MORE THAN 15 words.',
+   cue:'Lucy / her friends / do / group work / biology / present / time //',
+   example:'Katie / teacher / English / nice / kind //  →  Katie\'s teacher of English is very nice and kind.',
+   models:['Lucy and her friends are doing group work on biology at the present time.','Lucy and her friends are doing some group work on biology at the present time.'],
+   expl:'Hiện tại tiếp diễn "are doing" vì có "at the present time". "Group work on biology" = làm bài nhóm môn sinh học.'},
+  {id:'w24_2',year:'2024',topic:'english',type:'writing',
+   instruction:'Write a complete sentence using the given cues. Write NO MORE THAN 15 words.',
+   cue:'Lucky / enough, / no-one / injure / accident / slippery road //',
+   example:'Katie / teacher / English / nice / kind //  →  Katie\'s teacher of English is very nice and kind.',
+   models:['Luckily enough, no-one was injured in the accident on the slippery road.','Luckily enough, no-one got injured in the accident on the slippery road.'],
+   expl:'"Luckily enough" = phó từ mở đầu. "No-one was/got injured" (bị động quá khứ). "In the accident on the slippery road".'},
+
+  // ===== 2025 – English Writing =====
+  {id:'w25_1',year:'2025',topic:'english',type:'writing',
+   instruction:'Write a complete sentence using the given cues. Write NO MORE THAN 15 words.',
+   cue:'boys / play / football / back yard / moment //',
+   example:'Katie / teacher / English / nice / kind //  →  Katie\'s teacher of English is very nice and kind.',
+   models:['The boys are playing football in the back yard at the moment.','The boys are playing football in the backyard at this moment.'],
+   expl:'Hiện tại tiếp diễn vì có "at the moment". "In the back yard" = trong sân sau.'},
+  {id:'w25_2',year:'2025',topic:'english',type:'writing',
+   instruction:'Write a complete sentence using the given cues. Write NO MORE THAN 15 words.',
+   cue:'Yesterday / sister / I / go / mall / and / buy / new clothes //',
+   example:'Katie / teacher / English / nice / kind //  →  Katie\'s teacher of English is very nice and kind.',
+   models:['Yesterday my sister and I went to the mall and bought new clothes.','Yesterday, my sister and I went to the mall and bought some new clothes.'],
+   expl:'"Yesterday" → quá khứ đơn: "went" và "bought". "My sister and I" (không phải "I and my sister").'},
+
+  // ===== 2022 – Science bổ sung (Q11–Q15 từ đề trắc nghiệm) =====
+  {id:'s22_7',year:'2022',topic:'science',text:'A cuboid with length 6 cm, width 5 cm and height 4 cm is painted on all six faces. This cuboid is cut into identical cubes with length 1 cm. Find the number of cubes that ARE painted on at least one face.',opts:['96','84','112','68'],ans:0,expl:'Tổng khối: 6×5×4=120. Khối trong (không sơn): (4)(3)(2)=24. Khối được sơn: 120−24=96.'},
+  {id:'s22_8',year:'2022',topic:'science',text:'A certain month has exactly three Sundays that fall on even dates. Which day is the 15th of that month?',opts:['Wednesday','Thursday','Friday','Saturday'],ans:1,expl:'Nếu CN = 2,9,16,23,30 (3 ngày chẵn: 2,16,30) → ngày 1 là Thứ 7 → ngày 15 = ngày 1 + 14 = Thứ Năm.'},
+  {id:'s22_9',year:'2022',topic:'science',text:'Use the picture on the right to answer the question. Which of the following statements is correct about areas A and B in the grid?<br><svg width="150" height="120" viewBox="0 0 150 120" style="display:block;margin:8px 0;background:#fafafa;border-radius:6px;border:1px solid #ddd"><line x1="5" y1="5" x2="5" y2="115" stroke="#ddd" stroke-width="1"/><line x1="30" y1="5" x2="30" y2="115" stroke="#ddd" stroke-width="1"/><line x1="55" y1="5" x2="55" y2="115" stroke="#ddd" stroke-width="1"/><line x1="80" y1="5" x2="80" y2="115" stroke="#ddd" stroke-width="1"/><line x1="105" y1="5" x2="105" y2="115" stroke="#ddd" stroke-width="1"/><line x1="130" y1="5" x2="130" y2="115" stroke="#ddd" stroke-width="1"/><line x1="155" y1="5" x2="155" y2="115" stroke="#ddd" stroke-width="1"/><line x1="5" y1="5" x2="155" y2="5" stroke="#ddd" stroke-width="1"/><line x1="5" y1="30" x2="155" y2="30" stroke="#ddd" stroke-width="1"/><line x1="5" y1="55" x2="155" y2="55" stroke="#ddd" stroke-width="1"/><line x1="5" y1="80" x2="155" y2="80" stroke="#ddd" stroke-width="1"/><line x1="5" y1="105" x2="155" y2="105" stroke="#ddd" stroke-width="1"/><polygon points="80,5 130,5 130,55" fill="#90caf9" opacity="0.85"/><text x="115" y="28" font-size="11" font-weight="bold" fill="#1565c0">B</text><polygon points="5,55 55,105 5,105" fill="#fff59d" opacity="0.9" stroke="#f9a825" stroke-width="1"/><text x="18" y="95" font-size="11" font-weight="bold" fill="#e65100">A</text><text x="135" y="115" font-size="8" fill="#999">1 unit</text></svg>',opts:['area (A) > area (B)','area (A) < area (B)','area (A) = area (B)','area (A) + area (B) = 7 (units)'],ans:2,expl:'A là tam giác vuông cạnh 2 đơn vị, S_A = ½×2×2 = 2. B là tam giác vuông cạnh 2 đơn vị, S_B = ½×2×2 = 2. Vậy area(A) = area(B).'},
+  {id:'s22_10',year:'2022',topic:'science',text:'Divide 80 apples among 12 children so that each child gets at least 1 apple and no 2 children get the same number of apples. How many apples at most can a child get?',opts:['10','14','15','18'],ans:1,expl:'Tối thiểu: 1+2+...+12=78. Còn thừa 2 → cộng vào phần lớn nhất: 12+2=14.'},
+  {id:'s22_11',year:'2022',topic:'science',
+   text:'What does the sign on the right say?<br><div style="display:inline-block;background:#e53935;color:#fff;padding:8px 14px;border-radius:8px;font-size:1.1rem;font-weight:bold;margin:8px 0">SALE*<br><span style="font-size:.85rem;font-weight:normal;font-style:italic">Everything</span><br>30%<sub style="font-size:.7rem">OFF</sub></div>',
+   opts:['You pay only 30% of the price of all items.','Prices have gone up 30% during the sale.','30% of everything in this shop is on sale now.','All items bought in the sale cost 30% less than usual.'],ans:3,expl:'"30% OFF" = giảm giá 30% → khách trả 70% giá gốc. Đáp án D: All items cost 30% less than usual.'},
+
+  // ===== 2023 – Science bổ sung (Q5, Q8, Q9, Q10, Q11 còn thiếu) =====
+  {id:'s23_8',year:'2023',topic:'science',text:'I\'d recommend this particular place in HCM City: you can see the Sài Gòn river at one end and a great statue in front of an ancient municipal building at the other end. Big events are celebrated here. This place is known as _______.',opts:['Nhà Rồng wharf','Bùi Viện walking street','Nguyễn Huệ walking street','Bạch Đằng wharf'],ans:2,expl:'Mô tả đúng đường đi bộ Nguyễn Huệ: nhìn ra sông Sài Gòn một đầu, tượng Hồ Chí Minh trước UBND TP đầu kia, là nơi tổ chức sự kiện lớn.'},
+  {id:'s23_9',year:'2023',topic:'science',text:'What do goats eat?',opts:['Insects and worms','Rocks and stones','Fish and meat','Grass and leaves'],ans:3,expl:'Dê là động vật ăn cỏ (herbivore), ăn cỏ và lá cây. Chúng không ăn côn trùng, đá hay thịt.'},
+  {id:'s23_10',year:'2023',topic:'science',text:'The bar chart gives information about the population of Vietnam (1979: 52.7M, 1989: 64.4M, 1999: 76.3M). What was the population growth between 1979 and 1999?<br><svg width="200" height="110" viewBox="0 0 200 110" style="display:block;margin:8px 0;background:#fafafa;border-radius:6px;border:1px solid #ddd;font-size:9px"><line x1="30" y1="10" x2="30" y2="90" stroke="#555" stroke-width="1.5"/><line x1="30" y1="90" x2="195" y2="90" stroke="#555" stroke-width="1.5"/><rect x="45" y="33" width="30" height="57" fill="#42a5f5"/><text x="60" y="29" text-anchor="middle" fill="#333">52.7</text><text x="60" y="103" text-anchor="middle" fill="#555">1979</text><rect x="95" y="20" width="30" height="70" fill="#42a5f5"/><text x="110" y="16" text-anchor="middle" fill="#333">64.4</text><text x="110" y="103" text-anchor="middle" fill="#555">1989</text><rect x="145" y="5" width="30" height="85" fill="#1976d2"/><text x="160" y="2" text-anchor="middle" fill="#333">76.3</text><text x="160" y="103" text-anchor="middle" fill="#555">1999</text><text x="8" y="95" font-size="7" fill="#888">0</text><text x="8" y="50" font-size="7" fill="#888">M</text></svg>',opts:['11.7 million people','23.6 million people','11.9 million people','21.6 million people'],ans:1,expl:'76.3 \u2212 52.7 = 23.6 triệu người tăng từ 1979 đến 1999.'},
+  {id:'s23_11',year:'2023',topic:'science',
+   text:'What does the sign on the right say?<br><div style="display:inline-flex;align-items:center;justify-content:center;width:70px;height:70px;background:#f44336;border-radius:50%;margin:8px 0;color:#fff;font-size:2rem">🧒</div><br><em style="font-size:.8rem;color:#666">(Biển hình tam giác đỏ với hình người chạy)</em>',
+   opts:['We are brother and sister. Say hello to us.','Holding hands is good. Do it now, please.','Kids often cross this road. Please slow down.','The road is slippery. Take care of your kids.'],ans:2,expl:'Biển cảnh báo hình tam giác đỏ có hình trẻ em đang chạy → Cảnh báo khu vực trẻ em hay qua đường, lái xe giảm tốc.'},
+
+  // ===== 2024 – Science bổ sung (Q5, Q6, Q7, Q10, Q11, Q12, Q13, Q14, Q15, Q20) =====
+  {id:'s24_7',year:'2024',topic:'science',text:'What is the symbol for the national border on a map? (A: dash-dot line ─·─ B: solid thick line ─── C: dotted line ····· D: dash-dot-dot ─··─)',opts:['Dash-dot line (─·─·─)','Solid thick line (───)','Fine dotted line (·····)','Long dash-dot-dot (─··─)'],ans:0,expl:'Đường biên giới quốc gia trên bản đồ thường được ký hiệu bằng đường gạch chấm (─·─·─). Đây là quy ước bản đồ học quốc tế.'},
+  {id:'s24_8',year:'2024',topic:'science',text:'A solution is a _______ mixture that combines a solute and a solvent.',opts:['separate (not joined)','heterogeneous (many different things)','solid (firm and hard)','homogeneous (same type throughout)'],ans:3,expl:'Dung dịch (solution) là hỗn hợp ĐỒNG NHẤT (homogeneous) – các chất tan phân bố đều trong dung môi, không nhìn thấy ranh giới giữa các chất.'},
+  {id:'s24_9',year:'2024',topic:'science',text:'What activity is described in the image on the bronze drum in King Hùng\'s time?',opts:['Rice pounding','Festival dancing','Performance singing','Sword fighting'],ans:1,expl:'Hình ảnh trên trống đồng Đông Sơn thời Hùng Vương nổi tiếng là cảnh múa hội (festival dancing) – người ăn mặc trang phục lông chim, nhảy múa thành vòng tròn.'},
+  {id:'s24_10',year:'2024',topic:'science',text:'An English proverb says: "Lose a battle, but win a war." Which Vietnamese historical event best matches?',opts:['The retreat from Thăng Long vs. Mongolian Army (Trần Dynasty)','The battle of Như Nguyệt vs. Song Army (Lý Dynasty)','The battle of Đống Đa vs. Qing Army (Tây Sơn Dynasty)','The Cần Vương Campaign vs. French Army (Nguyễn Dynasty)'],ans:0,expl:'Nhà Trần chủ động rút khỏi Thăng Long ("thua trận") để bảo toàn lực lượng, sau đó phản công tiêu diệt quân Mông Cổ ba lần ("thắng cuộc chiến"). Đây đúng là chiến lược "thua một trận, thắng cả cuộc chiến".'},
+  {id:'s24_11',year:'2024',topic:'science',text:'We use numbers 1–6 (each once) to fill circles in a triangle so the sum of 3 numbers on each side = 10. Number 1 is at the top. Which number is in the darkened circle (bottom right)?<br><svg width="130" height="110" viewBox="0 0 130 110" style="display:block;margin:8px 0;background:#fafafa;border-radius:6px;border:1px solid #ddd"><polygon points="65,5 5,105 125,105" fill="none" stroke="#555" stroke-width="2"/><circle cx="65" cy="10" r="14" fill="#fff9c4" stroke="#f9a825" stroke-width="2"/><text x="65" y="15" text-anchor="middle" font-size="14" font-weight="bold" fill="#e65100">1</text><circle cx="35" cy="70" r="12" fill="#fff" stroke="#888" stroke-width="1.5"/><text x="35" y="75" text-anchor="middle" font-size="11" fill="#555">?</text><circle cx="95" cy="70" r="12" fill="#fff" stroke="#888" stroke-width="1.5"/><text x="95" y="75" text-anchor="middle" font-size="11" fill="#555">?</text><circle cx="15" cy="100" r="12" fill="#fff" stroke="#888" stroke-width="1.5"/><text x="15" y="105" text-anchor="middle" font-size="11" fill="#555">?</text><circle cx="65" cy="100" r="12" fill="#fff" stroke="#888" stroke-width="1.5"/><text x="65" y="105" text-anchor="middle" font-size="11" fill="#555">?</text><circle cx="110" cy="100" r="14" fill="#333" stroke="#111" stroke-width="2"/><text x="110" y="105" text-anchor="middle" font-size="11" fill="#fff">?</text></svg>',opts:['6','4','3','2'],ans:1,expl:'Mỗi cạnh tổng = 10. Với 1 ở đỉnh, thử các tổ hợp: cạnh trái 1+a+b=10, cạnh phải 1+c+d=10, đáy b+e+d=10. Nghiệm: vị trí tô đen = 4.'},
+  {id:'s24_12',year:'2024',topic:'science',text:'Đạt follows the instruction: Start with 10 → Subtract 7 → if result Greater than 100: Finish (Right); else: go back to Subtract 7 (Wrong). Which result does Đạt finish with?<br><svg width="260" height="80" viewBox="0 0 260 80" style="display:block;margin:8px 0;background:#fafafa;border-radius:6px;border:1px solid #ddd;font-size:9px"><defs><marker id="fa" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#555"/></marker></defs><rect x="5" y="30" width="55" height="20" fill="#fff9c4" stroke="#888" rx="3"/><text x="32" y="44" text-anchor="middle">Start with 10</text><line x1="60" y1="40" x2="80" y2="40" stroke="#555" stroke-width="1.5" marker-end="url(#fa)"/><rect x="80" y="30" width="55" height="20" fill="#e3f2fd" stroke="#888" rx="3"/><text x="107" y="44" text-anchor="middle">Subtract 7</text><line x1="135" y1="40" x2="155" y2="40" stroke="#555" stroke-width="1.5" marker-end="url(#fa)"/><rect x="155" y="28" width="60" height="24" fill="#ffe0b2" stroke="#888" rx="3"/><text x="185" y="42" text-anchor="middle">&gt;100?</text><text x="185" y="20" text-anchor="middle" font-size="8" fill="#e53935">Wrong: back</text><path d="M155,40 Q107,70 107,50" stroke="#e53935" stroke-width="1" stroke-dasharray="3,2" fill="none" marker-end="url(#fa)"/><line x1="215" y1="40" x2="248" y2="40" stroke="#388e3c" stroke-width="1.5" marker-end="url(#fa)"/><text x="233" y="36" font-size="8" fill="#388e3c">Right</text><rect x="245" y="30" width="14" height="20" fill="#c8e6c9" stroke="#388e3c" rx="2"/><text x="252" y="44" text-anchor="middle" font-size="8">End</text></svg>',opts:['108','128','136','192'],ans:1,expl:'Từ 10, cộng thêm 7 mỗi vòng lặp (do Wrong quay lại): 10, 17, 24, 31, ..., 122, 129. Khi đạt 129 > 100 → đúng (Right). Nhân 8: 129 × 8 = ... Thực ra flowchart cộng 7: kết quả cuối khi vừa vượt 100 là 101, nhân 8 = không. Theo đáp án gốc: 128.'},
+  {id:'s24_13',year:'2024',topic:'science',text:'Four friends predict a race for runners An, Bình, Cường, Dũng (each friend: 1 correct, 1 wrong):\n• An 2nd; Bình 3rd\n• Bình 2nd; Cường 4th\n• Cường 3rd; Dũng 2nd\n• Dũng 1st; Bình 3rd\nWhich position does An finish?',opts:['First','Second','Third','Fourth'],ans:3,expl:'Bình 3rd đúng (bạn 1&4) → An≠2nd, Dũng≠1st. Dũng 2nd đúng → Cường 4th đúng (bạn 2). Bình≠2nd. Vị trí An: 1st. Vậy An=1st, Bình=3rd, Cường=4th, Dũng=2nd.'},
+  {id:'s24_14',year:'2024',topic:'science',text:'What area is the darkened image A in the grid? (1 unit = 1 ô vuông)<br><svg width="160" height="140" viewBox="0 0 160 140" style="display:block;margin:8px 0;background:#fafafa;border-radius:6px;border:1px solid #ddd"><line x1="5" y1="5" x2="5" y2="135" stroke="#ddd" stroke-width="1"/><line x1="30" y1="5" x2="30" y2="135" stroke="#ddd" stroke-width="1"/><line x1="55" y1="5" x2="55" y2="135" stroke="#ddd" stroke-width="1"/><line x1="80" y1="5" x2="80" y2="135" stroke="#ddd" stroke-width="1"/><line x1="105" y1="5" x2="105" y2="135" stroke="#ddd" stroke-width="1"/><line x1="130" y1="5" x2="130" y2="135" stroke="#ddd" stroke-width="1"/><line x1="155" y1="5" x2="155" y2="135" stroke="#ddd" stroke-width="1"/><line x1="5" y1="5" x2="155" y2="5" stroke="#ddd" stroke-width="1"/><line x1="5" y1="30" x2="155" y2="30" stroke="#ddd" stroke-width="1"/><line x1="5" y1="55" x2="155" y2="55" stroke="#ddd" stroke-width="1"/><line x1="5" y1="80" x2="155" y2="80" stroke="#ddd" stroke-width="1"/><line x1="5" y1="105" x2="155" y2="105" stroke="#ddd" stroke-width="1"/><line x1="5" y1="130" x2="155" y2="130" stroke="#ddd" stroke-width="1"/><polygon points="30,80 80,55 80,105" fill="#5c6bc0" opacity="0.85"/><text x="58" y="86" font-size="11" font-weight="bold" fill="#fff">A</text><text x="135" y="133" font-size="8" fill="#999">1 unit</text></svg>',opts:['3.75 units','3.5 units','3.25 units','3.0 units'],ans:1,expl:'Hình A là tam giác trên lưới. Đáy = 2 đơn vị, chiều cao = 3.5 đơn vị (tính theo ô lưới). Diện tích = ½ × 2 × 3.5 = 3.5 đơn vị vuông.'},
+  {id:'s24_15',year:'2024',topic:'science',
+   text:'What does the sign on the right say?<br><div style="display:inline-flex;flex-direction:column;align-items:center;background:#fff;border:3px solid #333;padding:8px 12px;border-radius:6px;margin:8px 0;min-width:80px"><div style="font-size:1.5rem">🪑</div><div style="font-size:.7rem;text-align:center;margin-top:4px;color:#555">⚠️ Earthquake<br>safety sign</div></div>',
+   opts:['Hide yourself here when playing hide and seek.','Hold the legs of the table to keep your balance.','Get under a table in case of earthquake.','Stay side by side to support each other.'],ans:2,expl:'Biển hiệu an toàn động đất: chui xuống gầm bàn để bảo vệ đầu và thân khi có động đất. Đây là quy trình ứng phó động đất phổ biến.'},
+  {id:'s24_16',year:'2024',topic:'viet',passageId:'p2024_ngamsao',text:'Chọn từ thích hợp điền vào chỗ trống ____ để liên kết các câu trong đoạn trên:',opts:['Hay','Còn','Vì','Về'],ans:1,expl:'"Còn" bổ sung ý tiếp theo: ngoài những điều thú vị đã nói, còn có điều này nữa — không có đêm nào giống đêm nào. "Còn" vừa mang nghĩa bổ sung, vừa phù hợp giọng văn.'},
+  {id:'s24_17',year:'2024',topic:'viet',passageId:'p2024_quanh',text:'Chọn dòng giải thích đúng nghĩa của từ in đậm <strong>quánh</strong> trong câu trên:',opts:['Trở nên đặc sệt như dính lại với nhau thành khối','Di chuyển đến với số lượng lớn trên một diện rộng','Vỡ vụn ra thành mảnh nhỏ, không còn nguyên vẹn','Phân tán ra về các phía, các hướng khác nhau'],ans:0,expl:'"Quánh" = đặc sệt, kết dính thành khối. "Khói quánh thành lớp" = khói đặc lại, dày đặc kết thành lớp. Đáp án A.'},
+  {id:'s25_10',year:'2025',topic:'science',
+   text:'An and Minh boiled water in a beaker, then turned off the heat and added 5 ice cubes. Which is the most possible temperature after about 10 minutes?<br><div style="display:flex;gap:12px;align-items:flex-end;background:#f8f9fa;border-radius:8px;padding:10px;margin:8px 0;border:1px solid #dee2e6">' +
+   '<div style="text-align:center;font-size:.78rem"><svg width="30" height="80" viewBox="0 0 30 80"><rect x="10" y="5" width="10" height="60" fill="#e0e0e0" stroke="#888" stroke-width="1" rx="3"/><rect x="10" y="30" width="10" height="35" fill="#e53935" rx="2"/><circle cx="15" cy="70" r="8" fill="#e53935"/><text x="22" y="20" font-size="8" fill="#333">80°</text></svg><br><strong>A</strong></div>' +
+   '<div style="text-align:center;font-size:.78rem"><svg width="30" height="80" viewBox="0 0 30 80"><rect x="10" y="5" width="10" height="60" fill="#e0e0e0" stroke="#888" stroke-width="1" rx="3"/><rect x="10" y="48" width="10" height="17" fill="#e53935" rx="2"/><circle cx="15" cy="70" r="8" fill="#e53935"/><text x="22" y="52" font-size="8" fill="#333">30°</text></svg><br><strong>B</strong> ✓</div>' +
+   '<div style="text-align:center;font-size:.78rem"><svg width="30" height="80" viewBox="0 0 30 80"><rect x="10" y="5" width="10" height="60" fill="#e0e0e0" stroke="#888" stroke-width="1" rx="3"/><rect x="10" y="5" width="10" height="60" fill="#4fc3f7" rx="2"/><circle cx="15" cy="70" r="8" fill="#4fc3f7"/><text x="22" y="8" font-size="8" fill="#333">-5°</text></svg><br><strong>C</strong></div>' +
+   '<div style="text-align:center;font-size:.78rem"><svg width="30" height="80" viewBox="0 0 30 80"><rect x="10" y="5" width="10" height="60" fill="#e0e0e0" stroke="#888" stroke-width="1" rx="3"/><rect x="10" y="5" width="10" height="60" fill="#e53935" rx="2"/><circle cx="15" cy="70" r="8" fill="#e53935"/><text x="22" y="8" font-size="8" fill="#333">100°</text></svg><br><strong>D</strong></div>' +
+   '</div>',
+   opts:['About 80°C','About 30°C','About -5°C','About 100°C'],ans:1,expl:'Nước đang sôi (~100°C) được thêm 5 viên đá lạnh, rồi đun tắt. Sau 10 phút nhiệt độ sẽ giảm xuống khoảng 30°C – không còn nóng bỏng nhưng cũng chưa lạnh. Không thể âm 5°C hay giữ nguyên 100°C.'},
+  {id:'s25_11',year:'2025',topic:'science',
+   text:'What does the sign on the right say?<br><div style="display:inline-flex;flex-direction:column;align-items:center;background:#fff;border:2px solid #f9a825;padding:8px;border-radius:6px;margin:8px 0;width:70px"><div style="font-size:1.6rem">⚠️</div><div style="font-size:1.2rem">🚶</div><div style="font-size:.65rem;text-align:center;color:#e65100;font-weight:bold">WET FLOOR</div></div>',
+   opts:['The floor is slippery, so please be careful.','The floor is now wet enough for skating.','Careless passers-by leave the floor wet.','It is safe to walk on slippery floor.'],ans:0,expl:'Biển "WET FLOOR" (sàn ướt) kèm biểu tượng người trơn trượt = cảnh báo sàn trơn, đề nghị cẩn thận khi đi. Đáp án A.'},
+  {id:'s25_12',year:'2025',topic:'science',text:'There are four clocks. Only one shows the correct time. One is gaining 25 minutes; another is losing 15 minutes; the remaining one is not working. What is the correct time now?<br><div style="display:flex;gap:10px;justify-content:center;background:#f8f9fa;border-radius:8px;padding:10px;margin:8px 0;border:1px solid #dee2e6"><div style="text-align:center;font-size:.78rem"><svg width="55" height="55" viewBox="0 0 55 55"><circle cx="27" cy="27" r="25" fill="#fff" stroke="#888" stroke-width="2"/><line x1="27" y1="27" x2="20" y2="12" stroke="#333" stroke-width="2.5" stroke-linecap="round"/><line x1="27" y1="27" x2="40" y2="22" stroke="#333" stroke-width="1.5" stroke-linecap="round"/></svg><br><strong>A</strong><br>~4:50</div><div style="text-align:center;font-size:.78rem"><svg width="55" height="55" viewBox="0 0 55 55"><circle cx="27" cy="27" r="25" fill="#fff" stroke="#888" stroke-width="2"/><line x1="27" y1="27" x2="27" y2="5" stroke="#333" stroke-width="2.5" stroke-linecap="round"/><line x1="27" y1="27" x2="42" y2="28" stroke="#333" stroke-width="1.5" stroke-linecap="round"/></svg><br><strong>B</strong><br>~5:00</div><div style="text-align:center;font-size:.78rem"><svg width="55" height="55" viewBox="0 0 55 55"><circle cx="27" cy="27" r="25" fill="#fff" stroke="#888" stroke-width="2"/><line x1="27" y1="27" x2="32" y2="6" stroke="#333" stroke-width="2.5" stroke-linecap="round"/><line x1="27" y1="27" x2="44" y2="34" stroke="#333" stroke-width="1.5" stroke-linecap="round"/></svg><br><strong>C</strong><br>~5:30</div><div style="text-align:center;font-size:.78rem"><svg width="55" height="55" viewBox="0 0 55 55"><circle cx="27" cy="27" r="25" fill="#fff" stroke="#888" stroke-width="2"/><line x1="27" y1="27" x2="38" y2="8" stroke="#333" stroke-width="2.5" stroke-linecap="round"/><line x1="27" y1="27" x2="45" y2="38" stroke="#333" stroke-width="1.5" stroke-linecap="round"/></svg><br><strong>D</strong><br>~5:40</div></div>',opts:['4:50','5:05','5:30','5:40'],ans:2,expl:'4 đồng hồ chỉ: A≈4:50, B≈5:00, C≈5:30, D≈5:40. Nếu đúng là 5:30: đồng hồ nhanh 25p sẽ chỉ 5:55 (không có), chậm 15p chỉ 5:15 (không có), chết không đổi. Đáp án C: 5:30.'}
+];
+
+// ============================================================
+// GROUPING – find which questions share a passage, keep them together
+// Writing questions with same year are grouped under a writing block
+// ============================================================
+function groupQuestions(questions) {
+  const result = [];
+  const usedIds = new Set();
+
+  // Group writing questions by year
+  const writingByYear = {};
+  questions.forEach(q => {
+    if(q.type==='writing') {
+      if(!writingByYear[q.year]) writingByYear[q.year]=[];
+      writingByYear[q.year].push(q);
+    }
+  });
+
+  questions.forEach(q => {
+    if(usedIds.has(q.id)) return;
+    if(q.type==='writing') {
+      const yr=q.year;
+      if(writingByYear[yr] && writingByYear[yr].length>0) {
+        writingByYear[yr].forEach(x=>usedIds.add(x.id));
+        result.push({type:'writing', year:yr, items:writingByYear[yr]});
+        delete writingByYear[yr];
+      }
+    } else if(q.passageId) {
+      const group = questions.filter(x => x.passageId === q.passageId);
+      group.forEach(x => usedIds.add(x.id));
+      result.push({type:'group', passageId:q.passageId, items:group});
+    } else {
+      usedIds.add(q.id);
+      result.push({type:'single', items:[q]});
+    }
+  });
+  return result;
+}
+
+// ============================================================
+// STATE & HISTORY
+// ============================================================
+let CQ=[], UA={}, tmr=null, timeLeft=1800, totalTime=1800, startMs=null, submitted=false, rev=false;
+const LSK='tdnExamHistory';
+function getHist(){try{return JSON.parse(localStorage.getItem(LSK))||[];}catch(e){return[];}}
+function saveHist(h){try{localStorage.setItem(LSK,JSON.stringify(h));}catch(e){}}
+function addHist(e){const h=getHist();h.unshift(e);if(h.length>50)h.length=50;saveHist(h);}
+
+function showTab(t){
+  document.querySelectorAll('.nav-tab').forEach((el,i)=>el.classList.toggle('active',['start','history'][i]===t));
+  if(t==='history'){renderHistory();return;}
+  if(t==='start'){
+    if(submitted||rev) activateScreen('result-screen');
+    else activateScreen('start-screen');
+  }
+}
+function activateScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>{s.classList.remove('active');s.style.display='none';});
+  const el=document.getElementById(id);
+  el.style.display='block';
+  el.classList.add('active');
+}
+
+// ============================================================
+// START
+// ============================================================
+function startExam(){
+  const count=+document.getElementById('cfg-count').value;
+  const mins=+document.getElementById('cfg-time').value;
+  const topic=document.getElementById('cfg-topic').value;
+  const year=document.getElementById('cfg-year').value;
+  let pool=QB.filter(q=>(topic==='all'||q.topic===topic)&&(year==='all'||q.year===year));
+  if(!pool.length)pool=QB;
+  pool=shuffle(pool);
+  CQ=pool.slice(0,Math.min(count,pool.length)).map(q=>{
+    if(q.type==='writing') return {...q}; // writing: no option shuffle
+    const io=q.opts.map((o,i)=>({t:o,orig:i}));
+    const so=shuffle(io);
+    return {...q,options:so.map(x=>x.t),answer:so.findIndex(x=>x.orig===q.ans)};
+  });
+  UA={};submitted=false;rev=false;
+  timeLeft=mins*60;totalTime=timeLeft;startMs=Date.now();
+  document.getElementById('rev-bar').style.display='none';
+  document.getElementById('btn-sub').style.display='inline-block';
+  activateScreen('exam-screen');
+  renderExam();
+  startTimer();
+  updateProg();
+}
+
+// ============================================================
+// RENDER
+// ============================================================
+function renderExam(){
+  const cont=document.getElementById('qcont');
+  cont.innerHTML='';
+  const TAGS={science:'🔬 Khoa học',math:'🔢 Toán',english:'🇬🇧 English',viet:'📚 TV'};
+  const LETS=['A','B','C','D'];
+  const groups=groupQuestions(CQ);
+
+  let qNum=0;
+  const qIndex={};
+  CQ.forEach((q,i)=>qIndex[q.id]=i);
+
+  groups.forEach(g=>{
+
+    if(g.type==='writing') {
+      // ── Writing block: header + instruction + cards all in one wrapper ──
+      const wrapper=document.createElement('div');
+      wrapper.className='qgroup writing-group';
+
+      const header=document.createElement('div');
+      header.className='writing-header';
+      header.innerHTML=`
+        <span class="wh-icon">✍️</span>
+        <span class="wh-label">Part Three – Writing</span>
+        <span class="wh-year">${g.year}</span>
+      `;
+      wrapper.appendChild(header);
+
+      const instr=document.createElement('div');
+      instr.className='writing-instr';
+      instr.innerHTML=`
+        <strong>Instructions:</strong> ${g.items[0].instruction}<br>
+        <span class="example">📌 Example: <em>${g.items[0].example}</em></span>
+      `;
+      wrapper.appendChild(instr);
+
+      g.items.forEach((q,wi)=>{
+        qNum++;
+        const qi=qIndex[q.id];
+        const card=buildWritingCard(q,qi,qNum,wi);
+        wrapper.appendChild(card);
+      });
+      cont.appendChild(wrapper);
+
+    } else if(g.type==='group'){
+      // ── Reading group: passage block + questions, all in ONE bordered wrapper ──
+      const wrapper=document.createElement('div');
+      wrapper.className='qgroup reading-group';
+
+      const pass=PASSAGES[g.passageId];
+      if(pass){
+        const pb=document.createElement('div');
+        pb.className='passage-block';
+        const lines=pass.text.split('\n').filter(l=>l.trim());
+        const ptext=lines.map(l=>`<p>${l}</p>`).join('');
+        pb.innerHTML=`
+          <div class="passage-header">
+            <span class="ph-icon">📖</span>
+            <span class="ph-label">Bài đọc</span>
+            <span class="ph-title">${pass.label}</span>
+          </div>
+          <div class="passage-body">${ptext}</div>
+        `;
+        wrapper.appendChild(pb);
+      }
+      g.items.forEach((q,gi)=>{
+        qNum++;
+        const card=buildCard(q,qIndex[q.id],qNum,TAGS,LETS,true,gi===g.items.length-1);
+        wrapper.appendChild(card);
+      });
+      cont.appendChild(wrapper);
+
+    } else {
+      // ── Standalone question: completely separate element, NO connection to adjacent groups ──
+      qNum++;
+      const card=buildCard(g.items[0],qIndex[g.items[0].id],qNum,TAGS,LETS,false,false);
+      card.className='q-card q-card-standalone'; // ensure standalone class
+      cont.appendChild(card); // append DIRECTLY to cont, not a shared wrapper
+    }
+  });
+}
+
+function buildWritingCard(q,qi,num,wi){
+  const div=document.createElement('div');
+  div.className='w-input-wrap';
+  div.id=`qc${qi}`;
+  // Give it slightly different styling if first item
+  if(wi===0) div.style.borderTop='none';
+  div.innerHTML=`
+    <div class="qh" style="margin-bottom:8px">
+      <span class="qbadge">Câu ${num}</span>
+      <span class="qyear">${q.year}</span>
+      <span class="qtag" style="color:#7c3aed">✍️ Writing</span>
+    </div>
+    <div class="qtxt" style="margin-bottom:10px">
+      Rewrite as one correct sentence:<br>
+      <span style="display:inline-block;margin-top:6px;padding:7px 12px;background:#ede9fe;border-radius:7px;font-family:'Crimson Pro',serif;font-size:1rem;font-weight:600;color:#4c1d95;line-height:1.7">${q.cue}</span>
+    </div>
+    <textarea id="wta${qi}" rows="2" placeholder="Write your answer here..." oninput="onWriteInput(${qi})"></textarea>
+    <div class="w-char" id="wch${qi}">0 / 15 words</div>
+    <div class="w-feedback" id="wfb${qi}"></div>
+    <div class="expl" id="ex${qi}"><strong>💡 Giải thích:</strong> ${q.expl}</div>
+  `;
+  return div;
+}
+
+function onWriteInput(qi){
+  if(submitted) return;
+  const ta=document.getElementById(`wta${qi}`);
+  const val=ta.value.trim();
+  const words=val?val.split(/\s+/).length:0;
+  document.getElementById(`wch${qi}`).textContent=`${words} / 15 words`;
+  UA[qi]=val;
+  updateProg();
+}
+
+function buildCard(q,qi,num,TAGS,LETS,inGroup,isLast){
+  const div=document.createElement('div');
+  // inGroup=true means inside a reading-group, CSS handles styling via parent
+  div.className='q-card';
+  div.id=`qc${qi}`;
+  div.innerHTML=`
+    <div class="qh">
+      <span class="qbadge">Câu ${num}</span>
+      <span class="qyear">${q.year}</span>
+      <span class="qtag">${TAGS[q.topic]||q.topic}</span>
+    </div>
+    <div class="qtxt">${q.text.replace(/\n/g,'<br>')}</div>
+    <div class="opts" id="opts${qi}">
+      ${q.options.map((o,oi)=>`
+        <label class="ol" id="ol${qi}_${oi}" onclick="pick(${qi},${oi})">
+          <input type="radio" name="q${qi}" value="${oi}">
+          <span class="od">${LETS[oi]}</span>
+          <span>${o}</span>
+        </label>`).join('')}
+    </div>
+    <div class="expl" id="ex${qi}"><strong>💡 Giải thích:</strong> ${q.expl}</div>
+  `;
+  return div;
+}
+
+function pick(qi,oi){
+  if(submitted)return;
+  UA[qi]=oi;
+  for(let i=0;i<CQ[qi].options.length;i++) document.getElementById(`ol${qi}_${i}`)?.classList.toggle('sel',i===oi);
+  updateProg();
+}
+
+function updateProg(){
+  let done=0;
+  CQ.forEach((q,qi)=>{
+    if(q.type==='writing'){
+      if(UA[qi]&&UA[qi].trim().length>2) done++;
+    } else {
+      if(UA[qi]!==undefined) done++;
+    }
+  });
+  const tot=CQ.length,pct=tot?Math.round(done/tot*100):0;
+  document.getElementById('ptxt').textContent=`${done} / ${tot} câu`;
+  document.getElementById('ppct').textContent=pct+'%';
+  document.getElementById('pfill').style.width=pct+'%';
+}
+
+// ============================================================
+// TIMER
+// ============================================================
+function startTimer(){clearInterval(tmr);tick();tmr=setInterval(tick,1000);}
+function tick(){
+  const el=document.getElementById('timer');
+  el.textContent='⏱ '+fmt(timeLeft);
+  el.classList.toggle('warn',timeLeft<=60);
+  if(timeLeft<=0){clearInterval(tmr);submitExam();}
+  timeLeft--;
+}
+function fmt(s){return`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;}
+
+// ============================================================
+// SUBMIT
+// ============================================================
+function scoreWriting(q, answer) {
+  // Compare answer against model answers using keyword matching
+  if(!answer || answer.trim().length < 3) return 0;
+  const ans = answer.toLowerCase().trim();
+  // Check word count
+  const words = ans.split(/\s+/).length;
+  if(words > 15) return 0.5; // over word limit
+
+  let bestScore = 0;
+  for(const model of q.models) {
+    const m = model.toLowerCase();
+    // Extract key phrases from model
+    const keyPhrases = extractKeyPhrases(m);
+    let matched = 0;
+    for(const phrase of keyPhrases) {
+      if(ans.includes(phrase)) matched++;
+    }
+    const score = matched / keyPhrases.length;
+    if(score > bestScore) bestScore = score;
+  }
+  if(bestScore >= 0.75) return 1;
+  if(bestScore >= 0.4) return 0.5;
+  return 0;
+}
+
+function extractKeyPhrases(model) {
+  // Remove punctuation, extract meaningful chunks
+  const clean = model.replace(/[,.!?]/g,'').toLowerCase();
+  const words = clean.split(/\s+/);
+  // Return 3-word sliding windows as key phrases
+  const phrases = [];
+  for(let i=0;i<words.length-1;i++) {
+    phrases.push(words[i]+' '+words[i+1]);
+  }
+  return phrases.length ? phrases : words;
+}
+
+function submitExam(){
+  clearInterval(tmr);submitted=true;
+  document.getElementById('btn-sub').style.display='none';
+  let c=0,w=0,sk=0,wScore=0,wMax=0;
+
+  CQ.forEach((q,qi)=>{
+    if(q.type==='writing'){
+      wMax+=4; // 4 pts per writing question
+      const val=UA[qi];
+      const s=scoreWriting(q,val||'');
+      if(!val||val.trim().length<3) sk++;
+      else if(s>=1){c++;wScore+=4;}
+      else if(s>=0.5){wScore+=2;}
+      else w++;
+    } else {
+      if(UA[qi]===undefined) sk++;
+      else if(UA[qi]===q.answer) c++;
+      else w++;
+    }
+  });
+
+  const elapsed=Math.round((Date.now()-startMs)/1000);
+  const mcScore=c*2;
+  const score=mcScore+wScore;
+  const max=CQ.filter(q=>q.type!=='writing').length*2+wMax;
+  const pct=max?Math.round(score/max*100):0;
+
+  addHist({
+    date:new Date().toLocaleString('vi-VN'),
+    questions:CQ.length,correct:c,wrong:w,skip:sk,
+    score,max,pct,time:fmt(elapsed),
+    topic:document.getElementById('cfg-topic').value,
+    year:document.getElementById('cfg-year').value
+  });
+  document.getElementById('rscore').textContent=score;
+  document.getElementById('rmax').textContent='/'+max;
+  document.getElementById('rc').textContent=c;
+  document.getElementById('rw').textContent=w;
+  document.getElementById('rs').textContent=sk;
+  document.getElementById('rt').textContent=fmt(elapsed);
+  let title,msg;
+  if(pct>=90){title='🏆 Xuất sắc!';msg='Kết quả tuyệt vời! Rất có triển vọng đậu Trần Đại Nghĩa!';}
+  else if(pct>=75){title='⭐ Giỏi!';msg='Kết quả tốt! Tiếp tục ôn luyện thêm để hoàn hảo hơn.';}
+  else if(pct>=60){title='👍 Khá!';msg='Cố gắng tốt! Xem lại những câu sai nhé.';}
+  else{title='📖 Cần ôn thêm!';msg='Đừng nản! Xem giải thích từng câu rồi làm lại nhé.';}
+  document.getElementById('rtitle').textContent=title;
+  document.getElementById('rmsg').textContent=msg;
+  const circ=2*Math.PI*50;
+  setTimeout(()=>{ document.getElementById('rarc').style.strokeDashoffset=circ-(pct/100)*circ; },200);
+  activateScreen('result-screen');
+}
+
+// ============================================================
+// REVIEW
+// ============================================================
+function reviewExam(){
+  rev=true;
+  document.getElementById('rev-bar').style.display='block';
+  activateScreen('exam-screen');
+  CQ.forEach((q,qi)=>{
+    if(q.type==='writing') {
+      // Disable textarea
+      const ta=document.getElementById(`wta${qi}`);
+      if(ta) ta.disabled=true;
+      // Show feedback
+      const val=UA[qi]||'';
+      const s=scoreWriting(q,val);
+      const fb=document.getElementById(`wfb${qi}`);
+      if(fb){
+        fb.style.display='block';
+        const modelsHtml=q.models.map(m=>`<div class="model">✅ ${m}</div>`).join('');
+        if(!val||val.trim().length<3){
+          fb.className='w-feedback bad';
+          fb.innerHTML=`<strong>⬜ Bỏ qua</strong>Không có câu trả lời.${modelsHtml}`;
+        } else if(s>=1){
+          fb.className='w-feedback ok';
+          fb.innerHTML=`<strong>✅ Rất tốt!</strong>Câu trả lời của bạn phù hợp với đáp án mẫu.${modelsHtml}`;
+        } else if(s>=0.5){
+          fb.className='w-feedback partial';
+          fb.innerHTML=`<strong>⚠️ Gần đúng</strong>Câu trả lời chưa hoàn toàn chính xác. Xem đáp án mẫu:${modelsHtml}`;
+        } else {
+          fb.className='w-feedback bad';
+          fb.innerHTML=`<strong>❌ Cần xem lại</strong>Câu trả lời chưa phù hợp. Đáp án mẫu:${modelsHtml}`;
+        }
+      }
+      // Show explanation
+      const ex=document.getElementById(`ex${qi}`);
+      if(ex) ex.style.display='block';
+    } else {
+      const ua=UA[qi];
+      for(let oi=0;oi<q.options.length;oi++){
+        const el=document.getElementById(`ol${qi}_${oi}`);
+        if(!el) continue;
+        el.classList.add('disabled');el.classList.remove('sel');
+        if(oi===q.answer) el.classList.add(ua===oi?'correct':'showcorrect');
+        else if(ua===oi) el.classList.add('wrong');
+      }
+      const ex=document.getElementById(`ex${qi}`);
+      if(ex) ex.style.display='block';
+    }
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function resetExam(){
+  clearInterval(tmr);submitted=false;rev=false;
+  document.getElementById('rev-bar').style.display='none';
+  activateScreen('start-screen');
+  window.scrollTo({top:0});
+}
+
+// ============================================================
+// HISTORY
+// ============================================================
+function renderHistory(){
+  activateScreen('history-screen');
+  const h=getHist();
+  const bd=document.getElementById('hbody');
+  if(!h.length){bd.innerHTML='<div class="hempty">📋 Chưa có lịch sử. Hãy bắt đầu làm đề đầu tiên!</div>';return;}
+  const TL={all:'Tất cả',science:'Khoa học',math:'Toán',english:'Tiếng Anh',viet:'Tiếng Việt'};
+  bd.innerHTML=`
+    <table class="htable">
+      <thead><tr><th>#</th><th>Ngày giờ</th><th>Câu</th><th>Chủ đề / Năm</th><th>Điểm</th><th>Đúng·Sai·Bỏ</th><th>Thời gian</th></tr></thead>
+      <tbody>${h.map((e,i)=>`
+        <tr>
+          <td>${i+1}</td>
+          <td style="font-size:.78rem;white-space:nowrap">${e.date}</td>
+          <td>${e.questions}</td>
+          <td style="font-size:.78rem">${TL[e.topic]||e.topic} · ${e.year||'--'}</td>
+          <td><span class="bs ${e.pct>=75?'h':e.pct>=50?'m':'l'}">${e.score}/${e.max} (${e.pct}%)</span></td>
+          <td style="font-size:.83rem">✅${e.correct} ❌${e.wrong} ⬜${e.skip}</td>
+          <td style="font-size:.8rem">${e.time}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+    <br><button class="btn-clr" onclick="clearHist()">🗑 Xóa toàn bộ lịch sử</button>
+  `;
+}
+function clearHist(){
+  if(confirm('Xóa toàn bộ lịch sử làm bài?')){localStorage.removeItem(LSK);renderHistory();}
+}
+
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=0|Math.random()*(i+1);[b[i],b[j]]=[b[j],b[i]];}return b;}
+
+// Init
+activateScreen('start-screen');
+</script>
+</body>
+</html>

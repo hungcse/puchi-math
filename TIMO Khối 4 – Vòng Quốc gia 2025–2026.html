@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TIMO Khối 4 – Vòng Quốc gia 2025–2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1B2A4A; --ink-soft:#4A5878; --muted:#7A86A0;
+  --paper:#FFFFFF; --page:#EAF1FB; --grid:#D6E2F3;
+  --sun:#FFC233; --sun-deep:#F2A900; --wood:#EBC995; --eraser:#F4A3B4; --metal:#B9C2CF;
+  --ok:#17936A; --ok-bg:#E3F6EE; --bad:#D9483B; --bad-bg:#FCE9E6; --skip:#8A93A6; --skip-bg:#EEF0F4;
+  --line:#C9D5E8; --focus:#2F6FE4;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ink:#E6ECF7; --ink-soft:#B7C2D8; --muted:#8C98B2;
+    --paper:#18213A; --page:#0F172B; --grid:#1B2642;
+    --ok-bg:#12352A; --bad-bg:#3A1C1A; --skip-bg:#232B40; --line:#2C3A5C;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#E6ECF7; --ink-soft:#B7C2D8; --muted:#8C98B2;
+  --paper:#18213A; --page:#0F172B; --grid:#1B2642;
+  --ok-bg:#12352A; --bad-bg:#3A1C1A; --skip-bg:#232B40; --line:#2C3A5C;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 96px)}
+*{box-sizing:border-box}
+body{
+  margin:0; color:var(--ink); background-color:var(--page);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px; line-height:1.6;
+}
+h1,h2,h3,.display{font-family:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;line-height:1.15;margin:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.hidden{display:none!important}
+
+/* ---------- Start ---------- */
+#start{min-height:100vh;display:flex;align-items:center;padding:40px 0}
+.cover{background:var(--paper);border:2px solid var(--ink);border-radius:20px;padding:32px 28px;box-shadow:6px 6px 0 var(--ink)}
+.cover .tag{display:inline-block;background:var(--sun);color:#1B2A4A;font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.cover h1{font-size:clamp(34px,7vw,52px);font-weight:800;letter-spacing:-.5px}
+.cover .sub{color:var(--ink-soft);margin:6px 0 22px;font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 24px}
+.fact{border:1.5px dashed var(--line);border-radius:12px;padding:10px 8px;text-align:center}
+.fact b{display:block;font-family:"Baloo 2",sans-serif;font-size:28px;line-height:1.1}
+.fact span{font-size:13px;color:var(--ink-soft)}
+.name-row{display:flex;gap:10px;flex-wrap:wrap}
+.name-row input{flex:1 1 220px;border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:12px 14px}
+.btn{border:2px solid var(--ink);background:var(--sun);color:#1B2A4A;font-weight:700;border-radius:12px;padding:12px 20px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.ghost{background:var(--paper);color:var(--ink)}
+.last{margin-top:16px;font-size:14px;color:var(--muted)}
+
+/* ---------- Header + pencil timer ---------- */
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:2px solid var(--ink)}
+.bar .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+.clock{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:28px;min-width:84px;font-variant-numeric:tabular-nums}
+.clock.warn{color:var(--sun-deep)} .clock.danger{color:var(--bad)}
+.timer-col{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pencil{display:flex;align-items:center;height:20px}
+.eraser{width:14px;height:20px;background:var(--eraser);border-radius:5px 0 0 5px;flex:none}
+.ferrule{width:7px;height:20px;background:var(--metal);flex:none;background-image:repeating-linear-gradient(90deg,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+.track{flex:1;position:relative;height:20px;padding-right:22px}
+.track::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dotted var(--line)}
+.lead{position:relative;height:100%;width:100%;background:linear-gradient(to bottom,#FFD45E 0 33%,var(--sun) 33% 67%,#F5B21C 67%);transition:width .9s linear}
+.lead::after{content:"";position:absolute;right:-20px;top:0;width:20px;height:100%;background:linear-gradient(90deg,var(--wood) 0 68%,#3A3A3A 68%);clip-path:polygon(0 0,100% 50%,0 100%)}
+.lead.warn{background:linear-gradient(to bottom,#FFB36B 0 33%,#FF9A3C 33% 67%,#F2861F 67%)}
+.lead.danger{background:linear-gradient(to bottom,#FF8A80 0 33%,#F2665A 33% 67%,#D9483B 67%)}
+.progress-txt{font-size:13px;color:var(--ink-soft)}
+.bar .btn{padding:9px 16px}
+
+/* ---------- Navigator ---------- */
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 6px}
+.nav a{width:34px;height:34px;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:9px;background:var(--paper);text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
+.nav a.done{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.nav a.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.nav a.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.nav a.skip{background:var(--skip-bg);color:var(--skip)}
+
+/* ---------- Questions ---------- */
+.section-title{display:flex;align-items:baseline;gap:10px;margin:34px 0 12px}
+.section-title h2{font-size:26px;font-weight:800}
+.section-title span{color:var(--ink-soft);font-style:italic}
+.q{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:18px 18px 16px;margin:0 0 14px}
+.qhead{display:grid;grid-template-columns:40px 1fr;gap:12px}
+.qnum{width:36px;height:36px;border-radius:50%;background:var(--sun);color:#1B2A4A;display:grid;place-items:center;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:18px}
+.qtext p{margin:4px 0}
+.vocab{font-size:14px;color:var(--muted);font-style:italic}
+.fig{margin:12px 0 4px;overflow-x:auto;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.ans{display:flex;align-items:center;gap:10px;margin-top:12px;padding-left:52px}
+.ans span{font-weight:600}
+.ans input{width:170px;max-width:100%;border:2px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 12px;font-family:"Baloo 2",sans-serif;font-size:20px;font-weight:700}
+.ans input:not(:placeholder-shown){border-color:var(--ink)}
+.submit-row{display:flex;justify-content:center;margin:30px 0 60px}
+
+/* ---------- Results ---------- */
+.score-card{background:var(--paper);border:2px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:26px;margin:28px 0 10px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.big{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:76px;line-height:.9}
+.big small{font-size:26px;color:var(--ink-soft)}
+.score-meta{color:var(--ink-soft);font-size:15px;margin-top:6px}
+.breakdown{display:grid;gap:8px}
+.brow{display:grid;grid-template-columns:120px 1fr 36px;gap:10px;align-items:center;font-size:14px}
+.btrack{height:12px;border-radius:6px;background:var(--skip-bg);overflow:hidden}
+.bfill{height:100%;background:var(--ok);border-radius:6px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
+.chip{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.q.r-ok{border-color:var(--ok);border-width:2px}
+.q.r-bad{border-color:var(--bad);border-width:2px}
+.q.r-skip{border-color:var(--skip);border-style:dashed}
+.verdict{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0 0 52px;font-size:15px}
+.pill{padding:3px 10px;border-radius:8px;font-weight:600}
+.r-ok .pill.you{background:var(--ok-bg);color:var(--ok)}
+.r-bad .pill.you{background:var(--bad-bg);color:var(--bad);text-decoration:line-through}
+.r-skip .pill.you{background:var(--skip-bg);color:var(--skip)}
+.pill.key{background:var(--ok-bg);color:var(--ok)}
+.expl{margin:12px 0 0 52px;padding:12px 14px;border-left:4px solid var(--sun);background:color-mix(in srgb,var(--sun) 10%,var(--paper));border-radius:0 10px 10px 0;font-size:15px}
+.expl b.t{font-family:"Baloo 2",sans-serif;font-size:17px}
+.expl p{margin:4px 0}
+.expl .fig{text-align:left}
+
+/* ---------- Modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(15,23,43,.55);display:grid;place-items:center;z-index:50;padding:16px}
+.modal .box{background:var(--paper);border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:22px;max-width:400px;width:100%}
+.modal h3{font-size:24px;margin-bottom:6px}
+.modal .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+
+@media (max-width:560px){
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .clock{font-size:22px;min-width:64px}
+  .bar .wrap{gap:10px}
+  .ans,.verdict,.expl{margin-left:0;padding-left:0}
+  .score-card{grid-template-columns:1fr}
+  .brow{grid-template-columns:100px 1fr 32px}
+}
+@media (prefers-reduced-motion:reduce){.lead{transition:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- START -->
+<section id="start">
+  <div class="wrap" style="width:100%">
+    <div class="cover">
+      <span class="tag">Đề chính thức TIMO 2025–2026</span>
+      <h1>Vòng Quốc gia<br>Khối 4</h1>
+      <p class="sub">Thailand International Mathematical Olympiad, Heat Round. Viết đáp án số vào ô trống, không cần ghi đơn vị.</p>
+      <div class="facts">
+        <div class="fact"><b>25</b><span>câu hỏi</span></div>
+        <div class="fact"><b>50</b><span>phút</span></div>
+        <div class="fact"><b>4</b><span>điểm mỗi câu</span></div>
+        <div class="fact"><b>0</b><span>trừ khi sai</span></div>
+      </div>
+      <div class="name-row">
+        <input id="who" type="text" placeholder="Tên học sinh (không bắt buộc)" autocomplete="off" aria-label="Tên học sinh">
+        <button class="btn" id="go">Bắt đầu làm bài</button>
+      </div>
+      <p class="last" id="last"></p>
+    </div>
+  </div>
+</section>
+
+<!-- EXAM -->
+<header class="bar hidden" id="bar">
+  <div class="wrap">
+    <div class="clock" id="clock" aria-live="off">50:00</div>
+    <div class="timer-col">
+      <div class="pencil" role="progressbar" aria-label="Thời gian còn lại" aria-valuemin="0" aria-valuemax="3000" id="pencil">
+        <div class="eraser"></div><div class="ferrule"></div>
+        <div class="track"><div class="lead" id="lead"></div></div>
+      </div>
+      <div class="progress-txt" id="ptxt">Đã làm 0/25 câu</div>
+    </div>
+    <button class="btn" id="submitTop">Nộp bài</button>
+  </div>
+</header>
+
+<main class="wrap hidden" id="exam">
+  <nav class="nav" id="nav" aria-label="Chuyển nhanh tới câu"></nav>
+  <div id="paper"></div>
+  <div class="submit-row"><button class="btn" id="submitBottom">Nộp bài</button></div>
+</main>
+
+<!-- RESULT -->
+<main class="wrap hidden" id="result">
+  <div class="score-card">
+    <div>
+      <div class="big" id="score">0<small>/100</small></div>
+      <div class="score-meta" id="meta"></div>
+    </div>
+    <div class="breakdown" id="breakdown"></div>
+  </div>
+  <div class="tools">
+    <button class="chip" id="fAll" aria-pressed="true">Tất cả câu</button>
+    <button class="chip" id="fWrong" aria-pressed="false">Chỉ câu sai và bỏ trống</button>
+    <button class="btn ghost" id="again" style="margin-left:auto">Làm lại từ đầu</button>
+  </div>
+  <nav class="nav" id="rnav" aria-label="Chuyển nhanh tới câu"></nav>
+  <div id="review"></div>
+  <div style="height:60px"></div>
+</main>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <h3 id="mTitle">Nộp bài ngay?</h3>
+    <p id="mText"></p>
+    <div class="row">
+      <button class="btn ghost" id="mNo">Làm tiếp</button>
+      <button class="btn" id="mYes">Nộp bài</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= FIGURES ================= */
+const STROKE = 'currentColor';
+
+function figDiamonds(){
+  const data=[[21,119,17,3],[36,162,18,4],[55,'?',13,5]];
+  let s='<svg viewBox="0 0 480 150" width="480" xmlns="http://www.w3.org/2000/svg" style="color:var(--ink)" font-family="Baloo 2, sans-serif" font-weight="700" font-size="17">';
+  data.forEach((d,i)=>{
+    const cx=80+i*160, cy=75;
+    s+=`<polygon points="${cx},${cy-42} ${cx+42},${cy} ${cx},${cy+42} ${cx-42},${cy}" fill="none" stroke="${STROKE}" stroke-width="2.5"/>`;
+    s+=`<text x="${cx}" y="${cy-50}" text-anchor="middle" fill="currentColor">${d[0]}</text>`;
+    s+=`<text x="${cx-50}" y="${cy+6}" text-anchor="end" fill="${d[1]==='?'?'#D9483B':'currentColor'}">${d[1]}</text>`;
+    s+=`<text x="${cx+50}" y="${cy+6}" text-anchor="start" fill="currentColor">${d[2]}</text>`;
+    s+=`<text x="${cx}" y="${cy+64}" text-anchor="middle" fill="currentColor">${d[3]}</text>`;
+  });
+  return s+'</svg>';
+}
+
+function figStars(){
+  const c=38, cols=6, rows=5, p=4;
+  let s=`<svg viewBox="0 0 ${cols*c+2*p} ${rows*c+2*p}" width="${cols*c+2*p}" xmlns="http://www.w3.org/2000/svg" style="color:var(--ink)">`;
+  for(let r=0;r<rows;r++)for(let k=0;k<cols;k++)
+    s+=`<rect x="${p+k*c}" y="${p+r*c}" width="${c}" height="${c}" fill="none" stroke="${STROKE}" stroke-width="1.5"/>`;
+  [[2,1],[3,3]].forEach(([k,r])=>{
+    s+=`<text x="${p+k*c+c/2}" y="${p+r*c+c/2+9}" text-anchor="middle" font-size="24" font-weight="700" fill="currentColor">*</text>`;
+  });
+  return s+'</svg>';
+}
+
+function figRects19(){
+  const c=44, p=4;
+  let s=`<svg viewBox="0 0 ${7*c+2*p} ${4*c+2*p}" width="${7*c+2*p}" xmlns="http://www.w3.org/2000/svg" style="color:var(--ink)">`;
+  for(let k=0;k<6;k++) s+=`<rect x="${p+k*c}" y="${p}" width="${c}" height="${c}" fill="none" stroke="${STROKE}" stroke-width="1.5"/>`;
+  for(let r=1;r<4;r++)for(let k=0;k<7;k++)
+    s+=`<rect x="${p+k*c}" y="${p+r*c}" width="${c}" height="${c}" fill="none" stroke="${STROKE}" stroke-width="1.5"/>`;
+  return s+'</svg>';
+}
+
+function figKarina(labels){
+  const u=11, p=4;
+  const R=(x,y,w,h,t)=>`<rect x="${p+x*u}" y="${p+y*u}" width="${w*u}" height="${h*u}" fill="${t?'color-mix(in srgb, var(--sun) 25%, transparent)':'none'}" stroke="${STROKE}" stroke-width="2"/>`+
+    (labels&&t?`<text x="${p+(x+w/2)*u}" y="${p+(y+h/2)*u+5}" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">${t}</text>`:'');
+  let s=`<svg viewBox="0 0 ${19*u+2*p} ${15*u+2*p}" width="${19*u+2*p}" xmlns="http://www.w3.org/2000/svg" style="color:var(--ink)" font-family="Be Vietnam Pro, sans-serif">`;
+  s+=R(0,0,14,4,labels?'14 × 4':'');
+  s+=R(0,4,7,7,labels?'7':'');
+  s+=R(7,4,7,7,labels?'7':'');
+  s+=R(0,11,14,4,labels?'14 × 4':'');
+  s+=R(14,0,5,5,labels?'5':'');
+  s+=R(14,5,5,5,labels?'5':'');
+  s+=R(14,10,5,5,labels?'5':'');
+  return s+'</svg>';
+}
+
+/* Q25 grid: horizontal edges H[y] = list of x where edge (x,y)->(x+1,y) exists;
+   vertical edges V[x] = list of y where edge (x,y)->(x,y+1) exists. */
+const H25={0:[0,1,2,3,4],1:[0,2,3,4],2:[1,2,4],3:[0,1,2,3,4],4:[0,1,2,3,4]};
+const V25={0:[0,1,2,3],1:[0,1,2,3],2:[0,1,2],3:[0,1,2,3],4:[1,2,3],5:[0,1,2,3]};
+function count25(){
+  const N={};
+  for(let y=0;y<=4;y++)for(let x=0;x<=5;x++){
+    if(!x&&!y){N['0,0']=1;continue}
+    let v=0;
+    if(x>0&&H25[y].includes(x-1)) v+=N[(x-1)+','+y];
+    if(y>0&&V25[x].includes(y-1)) v+=N[x+','+(y-1)];
+    N[x+','+y]=v;
+  }
+  return N;
+}
+function figPaths(withCounts){
+  const u=62, px=34, py=30, W=5*u+2*px, Hh=4*u+py+40;
+  const X=x=>px+x*u, Y=y=>py+(4-y)*u;
+  let s=`<svg viewBox="0 0 ${W} ${Hh}" width="${W}" xmlns="http://www.w3.org/2000/svg" style="color:var(--ink)" font-family="Baloo 2, sans-serif">`;
+  s+=``;
+  for(const y in H25) H25[y].forEach(x=>s+=`<line x1="${X(x)}" y1="${Y(+y)}" x2="${X(x+1)}" y2="${Y(+y)}" stroke="${STROKE}" stroke-width="2.5"/>`);
+  for(const x in V25) V25[x].forEach(y=>s+=`<line x1="${X(+x)}" y1="${Y(y)}" x2="${X(+x)}" y2="${Y(y+1)}" stroke="${STROKE}" stroke-width="2.5"/>`);
+  s+=`<text x="${X(0)-(withCounts?30:14)}" y="${Y(0)+(withCounts?6:24)}" font-size="20" font-weight="700" fill="currentColor">A</text>`;
+  s+=`<text x="${X(5)+(withCounts?20:8)}" y="${Y(4)-(withCounts?14:8)}" font-size="20" font-weight="700" fill="currentColor">B</text>`;
+  if(!withCounts){
+    s+=`<circle cx="${X(0)}" cy="${Y(0)}" r="5" fill="currentColor"/><circle cx="${X(5)}" cy="${Y(4)}" r="5" fill="currentColor"/>`;
+    const ax=X(0), ay=Y(0);
+    s+=`<line x1="${ax+10}" y1="${ay+18}" x2="${ax+38}" y2="${ay+18}" stroke="currentColor" stroke-width="1.8"/><polygon points="${ax+44},${ay+18} ${ax+36},${ay+14} ${ax+36},${ay+22}" fill="currentColor"/>`;
+    s+=`<line x1="${ax-10}" y1="${ay-8}" x2="${ax-10}" y2="${ay-36}" stroke="currentColor" stroke-width="1.8"/><polygon points="${ax-10},${ay-42} ${ax-14},${ay-34} ${ax-6},${ay-34}" fill="currentColor"/>`;
+  } else {
+    const N=count25();
+    for(let y=0;y<=4;y++)for(let x=0;x<=5;x++){
+      const end=(x===5&&y===4);
+      s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="${end?15:12}" fill="${end?'#17936A':'#FFC233'}" stroke="#1B2A4A" stroke-width="1.5"/>`;
+      s+=`<text x="${X(x)}" y="${Y(y)+5}" text-anchor="middle" font-size="${end?15:13}" font-weight="800" fill="${end?'#fff':'#1B2A4A'}">${N[x+','+y]}</text>`;
+    }
+  }
+  return s+'</svg>';
+}
+
+/* ================= QUESTIONS ================= */
+const SECTIONS=[
+  {id:'logic',en:'Logical Thinking',vi:'Tư duy logic'},
+  {id:'arith',en:'Arithmetic',vi:'Số học'},
+  {id:'number',en:'Number Theory',vi:'Lí thuyết số'},
+  {id:'geo',en:'Geometry',vi:'Hình học'},
+  {id:'comb',en:'Combinatorics',vi:'Tổ hợp'}
+];
+
+const DAY_OK=['tuesday','tue','thuba','thu3','t3','ba'];
+function normDay(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]/g,'')}
+
+const Q=[
+{n:1,sec:'logic',ans:'6',
+ en:'There are 5 students Alice, Bruno, Claude, Daniel, and Emily. Alice is 5 years old. Bruno is 17 years old. Claude, Daniel, and Emily have the same age. If the average age of these 5 students is 8, how old is Daniel?',
+ vocab:'Same: Giống nhau; Age: Tuổi; Average: Trung bình cộng.',
+ expl:`<p>Tổng tuổi của 5 bạn: 8 × 5 = <b>40</b>.</p><p>Tổng tuổi Claude, Daniel, Emily: 40 − 5 − 17 = <b>18</b>.</p><p>Ba bạn bằng tuổi nhau nên Daniel: 18 ÷ 3 = <b>6</b> tuổi.</p>`},
+{n:2,sec:'logic',ans:'20',
+ en:'There is a total of 28 animals including chickens and rabbits in a farm. The animals have a total of 72 legs. How many chickens are there?',
+ vocab:'Total: Tổng cộng; Animal: Con vật; Including: Bao gồm; Leg: Cái chân.',
+ expl:`<p>Giả sử cả 28 con đều là gà: có 28 × 2 = 56 chân, ít hơn thực tế 72 − 56 = <b>16</b> chân.</p><p>Mỗi lần thay 1 con gà bằng 1 con thỏ thì tăng 2 chân, nên số thỏ là 16 ÷ 2 = <b>8</b> con.</p><p>Số gà: 28 − 8 = <b>20</b> con.</p>`},
+{n:3,sec:'logic',ans:'171',
+ en:'It requires 72 minutes to cut a piece of wood into 9 sections. If the time for each cut is the same, how many minutes are required to cut a piece of wood into 20 sections? (You can only cut one piece of wood into two at a time.)',
+ vocab:'Require: Cần; Minute: Phút; Piece of wood: Khúc gỗ; Section: Phần; The same: Như nhau.',
+ expl:`<p>Cắt thành 9 phần chỉ cần <b>8</b> lần cắt (số lần cắt = số phần − 1). Mỗi lần cắt: 72 ÷ 8 = <b>9</b> phút.</p><p>Cắt thành 20 phần cần 19 lần cắt: 19 × 9 = <b>171</b> phút.</p>`},
+{n:4,sec:'logic',ans:'143',fig:figDiamonds,
+ en:'According to the pattern shown below, what is the missing number?',
+ vocab:'Pattern: Quy luật; Missing number: Số còn thiếu.',
+ expl:`<p>Quy luật: <b>số trên × số bên phải ÷ số dưới = số bên trái</b>.</p><p>21 × 17 ÷ 3 = 119 &nbsp;&nbsp; 36 × 18 ÷ 4 = 162</p><p>Vậy số cần tìm: 55 × 13 ÷ 5 = 715 ÷ 5 = <b>143</b>.</p>`},
+{n:5,sec:'logic',ans:'Tuesday',text:true,
+ check:s=>DAY_OK.includes(normDay(s)),
+ en:'Given that 8th March, 2024 is Friday, which day of the week is 10th September, 2024?',
+ vocab:'March: Tháng 3; Friday: Thứ Sáu; Day of the week: Thứ trong tuần; September: Tháng 9. (Có thể ghi "Tuesday" hoặc "Thứ Ba")',
+ expl:`<p>Đếm số ngày từ 8/3 đến 10/9/2024:</p><p>Tháng 3 còn 31 − 8 = 23; tháng 4: 30; tháng 5: 31; tháng 6: 30; tháng 7: 31; tháng 8: 31; tháng 9: 10.</p><p>Tổng: 23 + 30 + 31 + 30 + 31 + 31 + 10 = <b>186</b> ngày.</p><p>186 = 7 × 26 + 4, nên sau 26 tuần còn dư 4 ngày. Thứ Sáu + 4 ngày = <b>Thứ Ba (Tuesday)</b>.</p>`},
+
+{n:6,sec:'arith',ans:'47',
+ en:'Find the value of 7 − 15 + 23 − 31 + 39 − 47 + 55 − 63 + 71 − 79 + 87.',
+ vocab:'Value: Giá trị.',
+ expl:`<p>Giữ số 7, ghép các số còn lại thành từng cặp:</p><p>7 + (23 − 15) + (39 − 31) + (55 − 47) + (71 − 63) + (87 − 79)</p><p>= 7 + 8 × 5 = 7 + 40 = <b>47</b>.</p>`},
+{n:7,sec:'arith',ans:'1380',
+ en:'Find the value of 31 + 35 + 39 + 43 + ... + 99 + 103 + 107.',
+ vocab:'Value: Giá trị.',
+ expl:`<p>Đây là dãy số cách đều 4 đơn vị.</p><p>Số số hạng: (107 − 31) ÷ 4 + 1 = <b>20</b>.</p><p>Tổng: (31 + 107) × 20 ÷ 2 = 138 × 10 = <b>1380</b>.</p>`},
+{n:8,sec:'arith',ans:'10',
+ en:'Find the value of 28 ÷ 13 − 57 ÷ 13 + 127 ÷ 13 + 32 ÷ 13.',
+ vocab:'Value: Giá trị.',
+ expl:`<p>Các số cùng chia cho 13 nên gộp lại:</p><p>(28 − 57 + 127 + 32) ÷ 13 = 130 ÷ 13 = <b>10</b>.</p>`},
+{n:9,sec:'arith',ans:'11',
+ en:'Find the value of 15 ÷ 9 + 16 ÷ 3 − 14 ÷ 6 + 19 ÷ 3.',
+ vocab:'Value: Giá trị.',
+ expl:`<p>Đưa về cùng "chia cho 3": 15 ÷ 9 = 5 ÷ 3 và 14 ÷ 6 = 7 ÷ 3.</p><p>Biểu thức = (5 + 16 − 7 + 19) ÷ 3 = 33 ÷ 3 = <b>11</b>.</p>`},
+{n:10,sec:'arith',ans:'960',
+ en:'Find the value of 48 × 13 − 48 + 24 × 8 + 96 × 2.',
+ vocab:'Value: Giá trị.',
+ expl:`<p>Đưa về thừa số chung 48: 24 × 8 = 48 × 4 và 96 × 2 = 48 × 4.</p><p>Biểu thức = 48 × (13 − 1 + 4 + 4) = 48 × 20 = <b>960</b>.</p>`},
+
+{n:11,sec:'number',ans:'27',
+ en:'Let A be a natural number such that 4900 is divisible by A. How many different values of A are there?',
+ vocab:'Natural number: Số tự nhiên; Divisible by: Chia hết cho; Different: Khác nhau; Value: Giá trị.',
+ expl:`<p>A là ước của 4900. Phân tích: 4900 = 2 × 2 × 5 × 5 × 7 × 7.</p><p>Mỗi ước được tạo bằng cách chọn số lượng thừa số 2 (0, 1 hoặc 2 cái: 3 cách), thừa số 5 (3 cách), thừa số 7 (3 cách).</p><p>Số ước: 3 × 3 × 3 = <b>27</b>.</p>`},
+{n:12,sec:'number',ans:'6',
+ en:'Find the unit digit of 23 × 56 × 77 × 323 × 546 × 707.',
+ vocab:'Unit digit: Chữ số hàng đơn vị.',
+ expl:`<p>Chỉ cần nhân các chữ số tận cùng: 3 × 6 × 7 × 3 × 6 × 7.</p><p>3 × 6 = 18 (tận cùng 8) → 8 × 7 = 56 (6) → 6 × 3 = 18 (8) → 8 × 6 = 48 (8) → 8 × 7 = 56 (<b>6</b>).</p>`},
+{n:13,sec:'number',ans:'37',
+ en:'How many 3-digit numbers divisible by both 3 and 8 are there?',
+ vocab:'3-digit number: Số có 3 chữ số; Divisible by: Chia hết cho; Both: Cả hai.',
+ expl:`<p>Chia hết cho cả 3 và 8 nghĩa là chia hết cho 24.</p><p>Bội của 24 có 3 chữ số nhỏ nhất là 120 = 24 × 5, lớn nhất là 984 = 24 × 41.</p><p>Số lượng: 41 − 5 + 1 = <b>37</b>.</p>`},
+{n:14,sec:'number',ans:'8',
+ en:'A 9-digit number 27A43456B is divisible by 18. Find the largest value of A.',
+ vocab:'9-digit number: Số có 9 chữ số; Divisible by: Chia hết cho; Largest value: Giá trị lớn nhất.',
+ expl:`<p>18 = 2 × 9, nên số phải chia hết cho 2 (B chẵn) và cho 9 (tổng chữ số chia hết cho 9).</p><p>Tổng chữ số: 2 + 7 + A + 4 + 3 + 4 + 5 + 6 + B = 31 + A + B.</p><p>Thử A = 9: 40 + B chia hết cho 9 thì B = 5, nhưng 5 lẻ, loại.</p><p>Thử A = 8: 39 + B chia hết cho 9 thì B = 6, chẵn, thỏa mãn. Vậy A lớn nhất là <b>8</b>.</p>`},
+{n:15,sec:'number',ans:'9200',
+ en:'Define the operation symbol a ⊗ b = (a + b) × (2 × a − b). Find the value of (6 ⊗ 7) ⊗ 15.',
+ vocab:'Define: Định nghĩa; Operation symbol: Ký hiệu phép toán; Value: Giá trị.',
+ expl:`<p>6 ⊗ 7 = (6 + 7) × (12 − 7) = 13 × 5 = <b>65</b>.</p><p>65 ⊗ 15 = (65 + 15) × (130 − 15) = 80 × 115 = <b>9200</b>.</p>`},
+
+{n:16,sec:'geo',ans:'36',fig:figStars,
+ en:'How many rectangles with 2 "*" are there in the figure below?',
+ vocab:'Rectangle: Hình chữ nhật; Figure: Hình vẽ.',
+ expl:`<p>Hình chữ nhật phải chứa cả hai dấu * (ô ở hàng 2 cột 3 và ô ở hàng 4 cột 4).</p><p>Cạnh trái: nằm bên trái cột 3, có 3 vị trí. Cạnh phải: nằm bên phải cột 4, có 3 vị trí.</p><p>Cạnh trên: nằm phía trên hàng 2, có 2 vị trí. Cạnh dưới: nằm phía dưới hàng 4, có 2 vị trí.</p><p>Số hình: 3 × 3 × 2 × 2 = <b>36</b>.</p>`},
+{n:17,sec:'geo',ans:'24',
+ en:'A pyramid has 46 edges. How many vertices does this pyramid have?',
+ vocab:'Pyramid: Hình chóp; Edges: Cạnh; Vertices: Đỉnh.',
+ expl:`<p>Hình chóp có đáy là đa giác n cạnh thì có n cạnh đáy + n cạnh bên = 2 × n cạnh, và n đỉnh đáy + 1 đỉnh chóp.</p><p>2 × n = 46 nên n = 23. Số đỉnh: 23 + 1 = <b>24</b>.</p>`},
+{n:18,sec:'geo',ans:'198',
+ en:'Given that the area of a rectangle is 120, and the side lengths of the rectangle are integers, what is the difference between the largest and the smallest possible value of the perimeter of the rectangle?',
+ vocab:'Area: Diện tích; Rectangle: Hình chữ nhật; Side length: Độ dài cạnh; Integer: Số nguyên; Difference: Hiệu; Largest: Lớn nhất; Smallest: Nhỏ nhất; Perimeter: Chu vi.',
+ expl:`<p>Hai cạnh nhân với nhau bằng 120. Hai cạnh càng chênh lệch thì chu vi càng lớn, càng gần nhau thì chu vi càng nhỏ.</p><p>Lớn nhất: 1 × 120, chu vi (1 + 120) × 2 = <b>242</b>.</p><p>Nhỏ nhất: 10 × 12, chu vi (10 + 12) × 2 = <b>44</b>.</p><p>Hiệu: 242 − 44 = <b>198</b>.</p>`},
+{n:19,sec:'geo',ans:'252',fig:figRects19,
+ en:'How many rectangles are there in the figure below?',
+ vocab:'Rectangle: Hình chữ nhật; Figure: Hình vẽ.',
+ expl:`<p>Một hình chữ nhật được xác định bởi 2 đường dọc và 2 đường ngang.</p><p><b>Phần 3 hàng dưới</b> (7 cột): có 8 đường dọc và 4 đường ngang. Chọn 2 đường dọc: 8 × 7 ÷ 2 = 28 cách; chọn 2 đường ngang: 4 × 3 ÷ 2 = 6 cách. Được 28 × 6 = <b>168</b> hình.</p><p><b>Hình có dùng hàng trên cùng</b> (6 cột): cạnh trên là đường trên cùng, cạnh dưới có 4 vị trí; 2 cạnh dọc chọn trong 7 đường: 7 × 6 ÷ 2 = 21 cách. Được 21 × 4 = <b>84</b> hình.</p><p>Tổng: 168 + 84 = <b>252</b>.</p>`},
+{n:20,sec:'geo',ans:'56',fig:()=>figKarina(false),
+ en:'Karina uses 3 squares with a perimeter of 20 cm each, 2 squares with a perimeter of 28 cm each and 2 identical small rectangles to form the big rectangle below. Find the area of each small rectangle in cm².',
+ vocab:'Square: Hình vuông; Perimeter: Chu vi; Each: Mỗi; Identical: Giống nhau; Rectangle: Hình chữ nhật; Area: Diện tích.',
+ expl:`<p>Cạnh hình vuông nhỏ: 20 ÷ 4 = <b>5</b> cm. Cạnh hình vuông lớn: 28 ÷ 4 = <b>7</b> cm.</p><p>Cột bên phải có 3 hình vuông nhỏ chồng lên nhau nên hình lớn cao 5 × 3 = <b>15</b> cm.</p><p>Hai hình vuông lớn nằm cạnh nhau dài 7 + 7 = <b>14</b> cm, đó cũng là chiều dài hình chữ nhật nhỏ.</p><p>Chiều cao còn lại 15 − 7 = 8 cm chia đều cho 2 hình chữ nhật, mỗi hình rộng <b>4</b> cm.</p><p>Diện tích: 14 × 4 = <b>56</b> cm².</p><div class="fig">${figKarina(true)}</div>`},
+
+{n:21,sec:'comb',ans:'252',
+ en:'How many 3-digit numbers containing digit "8" are there?',
+ vocab:'3-digit number: Số có 3 chữ số; Contain: Chứa; Digit: Chữ số.',
+ expl:`<p>Có tất cả 900 số có 3 chữ số (từ 100 đến 999).</p><p>Số <b>không</b> chứa chữ số 8: hàng trăm có 8 cách (1 đến 9, bỏ 8), hàng chục 9 cách, hàng đơn vị 9 cách, được 8 × 9 × 9 = <b>648</b> số.</p><p>Số chứa chữ số 8: 900 − 648 = <b>252</b>.</p>`},
+{n:22,sec:'comb',ans:'725',
+ en:'A store has 10 boxes with different numbers of apples. They can divide each box into bags of 5 apples and there will be no apples left. Given that the number of apples in each box is smaller than 100, at most how many apples are there in total?',
+ vocab:'Store: Cửa hàng; Box: Thùng; Different: Khác nhau; Divide: Chia; Bags: Túi; Left: Còn thừa; Smaller than: Nhỏ hơn; At most: Nhiều nhất; In total: Tổng cộng.',
+ expl:`<p>Số táo mỗi thùng chia hết cho 5, nhỏ hơn 100 và các thùng khác nhau.</p><p>Để tổng lớn nhất, chọn 10 số lớn nhất: 95, 90, 85, 80, 75, 70, 65, 60, 55, 50.</p><p>Tổng: (95 + 50) × 10 ÷ 2 = <b>725</b>.</p>`},
+{n:23,sec:'comb',ans:'61',
+ en:'Numbers are drawn among 100 natural numbers from 1 to 100. At least how many numbers do we need to draw at random to ensure that there are two chosen numbers whose sum is 120?',
+ vocab:'Drawn: Được lấy ra; Natural number: Số tự nhiên; At least: Ít nhất; At random: Ngẫu nhiên; Ensure: Chắc chắn; Chosen: Được chọn; Sum: Tổng.',
+ expl:`<p>Các cặp có tổng 120: (20, 100), (21, 99), ..., (59, 61), tất cả <b>40</b> cặp.</p><p>Các số không ghép được cặp nào: 1 đến 19 (19 số) và số 60 (vì 60 + 60 cần hai số giống nhau).</p><p>Trường hợp xấu nhất: lấy hết 19 + 1 = 20 số lẻ loi và mỗi cặp lấy 1 số (40 số), tổng 60 số mà vẫn chưa có cặp nào.</p><p>Lấy thêm 1 số nữa chắc chắn tạo thành cặp. Đáp số: 60 + 1 = <b>61</b>.</p>`},
+{n:24,sec:'comb',ans:'198',
+ en:'The total weight of 3 green balls and 1 yellow ball is 660 g. The weight of the yellow ball is equal to the total weight of 3 red balls. The weight of each red ball is equal to the total weight of 9 green balls. Given that balls of the same color have the same weight, find the weight of a red ball in grams.',
+ vocab:'Total: Tổng; Weight: Cân nặng; Equal: Bằng; The same: Giống nhau.',
+ expl:`<p>1 bóng đỏ = 9 bóng xanh, nên 1 bóng vàng = 3 bóng đỏ = 27 bóng xanh.</p><p>3 bóng xanh + 1 bóng vàng = 3 + 27 = 30 bóng xanh = 660 g, nên 1 bóng xanh = 660 ÷ 30 = <b>22</b> g.</p><p>1 bóng đỏ = 9 × 22 = <b>198</b> g.</p>`},
+{n:25,sec:'comb',ans:'46',fig:()=>figPaths(false),
+ en:'In how many different ways can Daniel walk from point A to point B following the paths outlined in the figure below given that he can only move up or move right?',
+ vocab:'Different: Khác nhau; Way: Cách; Point: Điểm; Path: Đường đi; Figure: Hình vẽ; Move up: Đi lên trên; Move right: Đi sang phải.',
+ expl:`<p>Ghi số cách đi tới mỗi điểm giao, bắt đầu từ A = 1. Số ở mỗi điểm = số ở điểm bên trái + số ở điểm bên dưới, <b>chỉ cộng khi có đoạn đường nối</b> tới điểm đó (chỗ bị khuyết thì không cộng).</p><p>Đến B có <b>46</b> cách.</p><div class="fig">${figPaths(true)}</div>`}
+];
+
+/* ================= STATE ================= */
+const DURATION=50*60;
+let answers={}, endAt=0, startAt=0, tick=null, done=false, filterWrong=false;
+const $=id=>document.getElementById(id);
+const store={
+  get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+
+function isCorrect(q,val){
+  if(val==null||String(val).trim()==='') return null;
+  if(q.check) return q.check(val);
+  return String(val).replace(/[\s.,]/g,'')===q.ans;
+}
+
+/* ================= RENDER EXAM ================= */
+function qHead(q){
+  return `<div class="qhead"><span class="qnum">${q.n}</span><div class="qtext"><p>${q.en}</p><p class="vocab">${q.vocab}</p></div></div>`+
+    (q.fig?`<div class="fig">${q.fig()}</div>`:'');
+}
+function renderExam(){
+  let html='';
+  SECTIONS.forEach(sec=>{
+    html+=`<div class="section-title"><h2>${sec.vi}</h2><span>${sec.en}</span></div>`;
+    Q.filter(q=>q.sec===sec.id).forEach(q=>{
+      html+=`<article class="q" id="q${q.n}">${qHead(q)}
+        <label class="ans"><span>Đáp án</span>
+        <input data-n="${q.n}" type="text" ${q.text?'':'inputmode="numeric"'} autocomplete="off" placeholder=" " aria-label="Đáp án câu ${q.n}"></label></article>`;
+    });
+  });
+  $('paper').innerHTML=html;
+  $('nav').innerHTML=Q.map(q=>`<a href="#q${q.n}" id="nv${q.n}">${q.n}</a>`).join('');
+  $('paper').querySelectorAll('input').forEach(inp=>{
+    inp.addEventListener('input',e=>{
+      const n=+e.target.dataset.n; answers[n]=e.target.value;
+      $('nv'+n).classList.toggle('done',e.target.value.trim()!=='');
+      updateCount();
+    });
+    inp.addEventListener('keydown',e=>{
+      if(e.key==='Enter'){
+        const next=$('paper').querySelector(`input[data-n="${+e.target.dataset.n+1}"]`);
+        if(next) next.focus({preventScroll:false});
+      }
+    });
+  });
+}
+function answeredCount(){return Q.filter(q=>(answers[q.n]||'').trim()!=='').length}
+function updateCount(){$('ptxt').textContent=`Đã làm ${answeredCount()}/25 câu`}
+
+/* ================= TIMER ================= */
+function fmt(s){s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function updateTimer(){
+  const left=(endAt-Date.now())/1000;
+  const pct=Math.max(0,left/DURATION*100);
+  $('clock').textContent=fmt(left);
+  $('lead').style.width=pct+'%';
+  $('pencil').setAttribute('aria-valuenow',Math.max(0,Math.round(left)));
+  const st=left<=300?'danger':left<=600?'warn':'';
+  $('clock').className='clock '+st; $('lead').className='lead '+st;
+  if(left<=0){finish(true)}
+}
+
+/* ================= FLOW ================= */
+function start(){
+  answers={}; done=false; filterWrong=false;
+  renderExam(); updateCount();
+  startAt=Date.now(); endAt=startAt+DURATION*1000;
+  $('start').classList.add('hidden'); $('result').classList.add('hidden');
+  $('bar').classList.remove('hidden'); $('exam').classList.remove('hidden');
+  updateTimer(); clearInterval(tick); tick=setInterval(updateTimer,1000);
+  window.scrollTo(0,0);
+}
+function askSubmit(){
+  const left=25-answeredCount();
+  $('mText').textContent=left>0?`Còn ${left} câu chưa có đáp án. Bạn vẫn còn ${fmt((endAt-Date.now())/1000)} để làm tiếp.`:'Bạn đã trả lời đủ 25 câu. Kiểm tra lại lần cuối hoặc nộp bài ngay.';
+  $('modal').classList.remove('hidden'); $('mNo').focus();
+}
+function finish(timeout){
+  if(done) return; done=true; clearInterval(tick);
+  $('modal').classList.add('hidden');
+  const used=Math.min(DURATION,(Date.now()-startAt)/1000);
+  let correct=0; const bySec={};
+  SECTIONS.forEach(s=>bySec[s.id]=0);
+  Q.forEach(q=>{if(isCorrect(q,answers[q.n])){correct++;bySec[q.sec]++}});
+  const score=correct*4;
+  const who=$('who').value.trim();
+  store.set('timo4_qg_2526_last',{score,correct,used:Math.round(used),who,at:Date.now()});
+
+  $('score').innerHTML=`${score}<small>/100</small>`;
+  $('meta').innerHTML=(who?`<b>${who.replace(/[<>&]/g,'')}</b><br>`:'')+
+    `Đúng ${correct}/25 câu<br>Thời gian làm: ${fmt(used)}`+(timeout?'<br>Hết giờ, bài đã tự nộp.':'');
+  $('breakdown').innerHTML=SECTIONS.map(s=>`<div class="brow"><span>${s.vi}</span><div class="btrack"><div class="bfill" style="width:${bySec[s.id]*20}%"></div></div><b>${bySec[s.id]}/5</b></div>`).join('');
+  renderReview();
+  $('bar').classList.add('hidden'); $('exam').classList.add('hidden'); $('result').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+function renderReview(){
+  let html='';
+  SECTIONS.forEach(sec=>{
+    const items=Q.filter(q=>q.sec===sec.id).filter(q=>!filterWrong||isCorrect(q,answers[q.n])!==true);
+    if(!items.length) return;
+    html+=`<div class="section-title"><h2>${sec.vi}</h2><span>${sec.en}</span></div>`;
+    items.forEach(q=>{
+      const v=answers[q.n], r=isCorrect(q,v);
+      const cls=r===null?'r-skip':r?'r-ok':'r-bad';
+      const you=r===null?'Bỏ trống':String(v).trim().replace(/[<>&]/g,'');
+      html+=`<article class="q ${cls}" id="r${q.n}">${qHead(q)}
+        <div class="verdict"><span>Bài làm: <span class="pill you">${you}</span></span>
+        ${r?'<span class="pill key">Chính xác</span>':`<span>Đáp án đúng: <span class="pill key">${q.ans}</span></span>`}</div>
+        <div class="expl"><b class="t">Lời giải</b>${q.expl}</div></article>`;
+    });
+  });
+  $('review').innerHTML=html||'<p style="margin-top:24px">Tất cả các câu đều đúng. Xuất sắc!</p>';
+  $('rnav').innerHTML=Q.map(q=>{
+    const r=isCorrect(q,answers[q.n]);
+    const hidden=filterWrong&&r===true;
+    return `<a href="#r${q.n}" class="${r===null?'skip':r?'ok':'bad'}" ${hidden?'style="opacity:.35;pointer-events:none"':''}>${q.n}</a>`;
+  }).join('');
+}
+
+/* ================= EVENTS ================= */
+$('go').onclick=start;
+$('who').addEventListener('keydown',e=>{if(e.key==='Enter')start()});
+$('submitTop').onclick=askSubmit; $('submitBottom').onclick=askSubmit;
+$('mNo').onclick=()=>$('modal').classList.add('hidden');
+$('mYes').onclick=()=>finish(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.add('hidden')});
+$('again').onclick=()=>{$('result').classList.add('hidden');$('start').classList.remove('hidden');showLast();window.scrollTo(0,0)};
+$('fAll').onclick=()=>{filterWrong=false;$('fAll').setAttribute('aria-pressed','true');$('fWrong').setAttribute('aria-pressed','false');renderReview()};
+$('fWrong').onclick=()=>{filterWrong=true;$('fAll').setAttribute('aria-pressed','false');$('fWrong').setAttribute('aria-pressed','true');renderReview()};
+window.addEventListener('beforeunload',e=>{if(!done&&startAt&&answeredCount()>0){e.preventDefault();e.returnValue=''}});
+
+function showLast(){
+  const l=store.get('timo4_qg_2526_last');
+  $('last').textContent=l?`Lần làm gần nhất${l.who?' của '+l.who:''}: ${l.score}/100 điểm, ${l.correct}/25 câu đúng, trong ${fmt(l.used)}.`:'';
+}
+showLast();
+</script>
+</body>
+</html>

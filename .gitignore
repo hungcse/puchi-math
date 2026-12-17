@@ -1,0 +1,5 @@
+.DS_Store
+*.pdf
+dist/
+__pycache__/
+_check_*.js
