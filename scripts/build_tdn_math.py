@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import argparse, json, subprocess, re, os, sys
+from lessons_content import LESSONS
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_OUT = os.path.join(ROOT_DIR, "TDN", "tdn_luyen_toan_lop4_song_ngu.html")
@@ -10,20 +11,11 @@ TOPICS = [
         "num": 1,
         "icon": "🧩",
         "color": "#0e7490",
-        "title_vi": "Suy luận Logic & Giả thiết tạm",
-        "title_en": "Logical Reasoning & Supposition",
-        "desc_vi": "Xếp thứ tự, tìm người nói thật/dối, loại trừ bằng bảng và giả thiết tạm.",
-        "desc_en": "Ordering, truth-tellers & liars, elimination tables, and supposition.",
-        "lesson": {
-            "recog_vi": "Đề bài có các nhân vật, đồ vật, câu nói đúng – sai hoặc điều kiện ràng buộc như: 'đúng 1 câu', 'không đứng cạnh', 'ít nhất', 'nhiều nhất'.",
-            "recog_en": "Problems with characters, objects, true/false statements, or constraints like: 'exactly 1 true', 'not next to', 'at least', 'at most'.",
-            "analyze_vi": "1. Tách dữ kiện cố định và dữ kiện điều kiện.\n2. Tìm cặp câu nói mâu thuẫn trực tiếp để khoanh vùng đúng – sai.\n3. Kẻ bảng nhỏ hoặc vẽ sơ đồ vị trí 1 – 2 – 3 – 4.",
-            "analyze_en": "1. Separate fixed facts from conditional clues.\n2. Find directly contradicting statements first.\n3. Draw a small table or position slots 1 – 2 – 3 – 4.",
-            "solve_vi": "Dùng phương pháp loại trừ trên bảng (đánh dấu X và ✓) hoặc Giả thiết tạm (giả sử 1 trường hợp rồi kiểm tra xem có mâu thuẫn không). Luôn kiểm tra ngược lại tất cả điều kiện!",
-            "solve_en": "Use elimination tables (X and ✓) or Supposition (assume one case and check for contradictions). Always verify your answer against every condition!",
-            "example_vi": "Ví dụ (HK1 Lớp 4): Ba hộp Đỏ, Xanh, Vàng đựng Táo, Cam, Xoài. Hộp Đỏ không đựng Táo. Hộp Xanh không đựng Táo và không đựng Cam. Giải: Vì hộp Xanh không đựng Táo và Cam nên hộp Xanh đựng Xoài. Còn Táo và Cam; hộp Đỏ không đựng Táo nên hộp Đỏ đựng Cam, hộp Vàng đựng Táo.",
-            "example_en": "Example: Red, Blue, Yellow boxes hold Apple, Orange, Mango. Red has no Apple. Blue has no Apple and no Orange. Solution: Blue must hold Mango. Red has no Apple, so Red holds Orange, and Yellow holds Apple."
-        }
+        "title_vi": "Suy luận Logic & Bảng loại trừ",
+        "title_en": "Logical Reasoning & Elimination Tables",
+        "desc_vi": "Kẻ bảng đánh dấu ✗ / ✓, tìm câu nói mâu thuẫn và xếp thứ tự.",
+        "desc_en": "Elimination tables (✗ / ✓), contradicting clues, and ordering.",
+        "lesson": LESSONS["c1"]
     },
     {
         "id": "c2",
@@ -31,99 +23,54 @@ TOPICS = [
         "icon": "🔢",
         "color": "#7c3aed",
         "title_vi": "Quy luật Dãy số & Dãy hình",
-        "title_en": "Number & Pattern Sequences",
-        "desc_vi": "Tìm quy luật cộng, nhân, hiệu tăng dần, dãy hình và tính tổng nhanh.",
-        "desc_en": "Find addition, multiplication, increasing-difference patterns, shape sequences, and fast sums.",
-        "lesson": {
-            "recog_vi": "Cho dãy số hoặc dãy hình theo từng bước (Hình 1, Hình 2, Hình 3...), hỏi số tiếp theo, số hạng thứ n hoặc tổng dãy.",
-            "recog_en": "Given a number sequence or step-by-step figures (Figure 1, 2, 3...), find the next term, the n-th term, or the sum.",
-            "analyze_vi": "1. Tính hiệu (hoặc thương) giữa 2 số liên tiếp.\n2. Với dãy hình, đếm số lượng ở Hình 1, 2, 3 rồi viết thành dãy số.\n3. Tìm mối liên hệ giữa số thứ tự bước n và giá trị.",
-            "analyze_en": "1. Find differences (or ratios) between consecutive terms.\n2. For shape sequences, count items in Figures 1, 2, 3 to make a number list.\n3. Connect step number n with the value.",
-            "solve_vi": "Dãy cách đều d: Số hạng thứ n = Số đầu + (n - 1) × d. Tổng = (Số đầu + Số cuối) × Số số hạng : 2. Với dãy hiệu tăng dần, viết dãy hiệu ra để cộng dồn.",
-            "solve_en": "Arithmetic sequence with step d: n-th term = First + (n - 1) × d. Sum = (First + Last) × Count ÷ 2. For increasing differences, list the differences and add step by step.",
-            "example_vi": "Ví dụ (HK1 Lớp 4): Cho dãy 3, 7, 11, 15, ... Tìm số hạng thứ 10. Giải: Dãy cách đều 4 đơn vị. Số hạng thứ 10 = 3 + (10 - 1) × 4 = 3 + 36 = 39.",
-            "example_en": "Example: Sequence 3, 7, 11, 15, ... Find the 10th term. Solution: Common difference is 4. 10th term = 3 + (10 - 1) × 4 = 3 + 36 = 39."
-        }
+        "title_en": "Number & Shape Patterns",
+        "desc_vi": "Nhìn khoảng cách giữa các số, đếm bước nhảy và đoán hình tiếp theo.",
+        "desc_en": "Spot gaps between numbers, count jumps, and extend shape patterns.",
+        "lesson": LESSONS["c2"]
     },
     {
         "id": "c3",
         "num": 3,
         "icon": "⚖️",
         "color": "#059669",
-        "title_vi": "Tổng-Hiệu, Tỷ số & Tính ngược",
-        "title_en": "Sum-Diff, Ratios & Working Backwards",
-        "desc_vi": "Bài toán Tổng-Hiệu, Tổng-Tỷ, Phân số cơ bản và tính ngược từ cuối.",
-        "desc_en": "Sum-Difference, Sum-Ratio, basic fractions, and working backwards from the end.",
-        "lesson": {
-            "recog_vi": "Cho biết tổng và hiệu, hoặc cho nhiều lần thay đổi (thêm, bớt, gấp đôi, lấy một nửa) rồi cho kết quả cuối cùng, hỏi lúc đầu.",
-            "recog_en": "Given sum and difference, or multiple step changes (add, subtract, double, half) with the final result, asking for the starting amount.",
-            "analyze_vi": "1. Nếu biết Tổng và Hiệu: vẽ sơ đồ đoạn thẳng.\n2. Nếu hỏi lúc đầu từ kết quả cuối: viết sơ đồ mũi tên từ đầu đến cuối.",
-            "analyze_en": "1. For Sum & Difference: draw bar models.\n2. For finding the start from the end: draw a step-by-step arrow diagram.",
-            "solve_vi": "Tổng-Hiệu: Số lớn = (Tổng + Hiệu) : 2; Số bé = (Tổng - Hiệu) : 2. Tính ngược: đi ngược từ cuối lên đầu và đảo ngược phép tính (cộng thành trừ, nhân thành chia).",
-            "solve_en": "Sum-Diff: Larger = (Sum + Diff) ÷ 2; Smaller = (Sum - Diff) ÷ 2. Working backwards: reverse from end to start and flip operations (+ becomes -, × becomes ÷).",
-            "example_vi": "Ví dụ (HK1 Lớp 4): Nghĩ một số, nhân với 3 rồi cộng 5 thì được 26. Số đó là bao nhiêu? Giải: Tính ngược từ cuối: (26 - 5) : 3 = 21 : 3 = 7.",
-            "example_en": "Example: Think of a number, multiply by 3 then add 5 to get 26. Solution: Work backwards: (26 - 5) ÷ 3 = 21 ÷ 3 = 7."
-        }
+        "title_vi": "Sơ đồ đoạn thẳng & Tính ngược",
+        "title_en": "Bar Models & Working Backwards",
+        "desc_vi": "Vẽ sơ đồ Tổng – Hiệu, chia phần bằng nhau và đi ngược từ cuối về đầu.",
+        "desc_en": "Sum–Difference bar models, equal parts, and working backwards.",
+        "lesson": LESSONS["c3"]
     },
     {
         "id": "c4",
         "num": 4,
         "icon": "🚲",
         "color": "#d97706",
-        "title_vi": "Chuyển động & Toán thực tế",
-        "title_en": "Motion & Real-World Problems",
-        "desc_vi": "Thời gian, quãng đường, bài toán trồng cây, mua sắm và quy về đơn vị.",
-        "desc_en": "Time, distance, planting-trees intervals, shopping, and unitary method.",
-        "lesson": {
-            "recog_vi": "Bài toán gắn với đời sống: xem đồng hồ, tính quãng đường đi trong mỗi giờ, trồng cây trên đoạn đường, mua vé hoặc đổi tiền.",
-            "recog_en": "Real-life scenarios: reading clocks, distance per hour, planting trees along a road, buying tickets or items.",
-            "analyze_vi": "1. Đổi về cùng đơn vị (giờ – phút, m – km, đồng).\n2. Vẽ sơ đồ đường đi hoặc khoảng cách giữa các cây.",
-            "analyze_en": "1. Convert to the same units (hours-minutes, m-km).\n2. Draw the path or intervals between trees.",
-            "solve_vi": "Chú ý bài toán trồng cây 2 đầu đường: Số cây = Số khoảng + 1. Chuyển động đều: Quãng đường = Vận tốc × Thời gian. Ngược chiều cộng vận tốc, cùng chiều trừ vận tốc.",
-            "solve_en": "Planting trees at both ends: Trees = Intervals + 1. Uniform motion: Distance = Speed × Time. Opposite directions: add speeds; same direction: subtract speeds.",
-            "example_vi": "Ví dụ (HK1 Lớp 4): Đoạn đường dài 20 m, trồng cây cách đều 5 m ở cả hai đầu đường. Hỏi có mấy cây? Giải: Số khoảng = 20 : 5 = 4 khoảng. Số cây = 4 + 1 = 5 cây.",
-            "example_en": "Example: A 20 m road has trees planted every 5 m including both ends. How many trees? Solution: Intervals = 20 ÷ 5 = 4. Trees = 4 + 1 = 5 trees."
-        }
+        "title_vi": "Trồng cây, Cưa gỗ & Chuyển động",
+        "title_en": "Intervals, Cuts & Motion",
+        "desc_vi": "Đếm khoảng cách trước khi đếm cây, đổi giờ – phút và tính quãng đường.",
+        "desc_en": "Count gaps vs trees/cuts, convert hours–minutes, and find distance.",
+        "lesson": LESSONS["c4"]
     },
     {
         "id": "c5",
         "num": 5,
         "icon": "📐",
         "color": "#dc2626",
-        "title_vi": "Hình học trực quan & Đếm hình",
-        "title_en": "Visual Geometry & Counting Shapes",
-        "desc_vi": "Chu vi, diện tích hình vuông/chữ nhật, cắt ghép hình và đếm hình có thứ tự.",
-        "desc_en": "Perimeter, area of squares/rectangles, cut-and-paste shapes, and systematic counting.",
-        "lesson": {
-            "recog_vi": "Tính chu vi, diện tích hình ghép chữ L, hình bị cắt góc; hoặc đếm số đoạn thẳng, hình tam giác, hình chữ nhật.",
-            "recog_en": "Find perimeter/area of L-shapes or cut-corner shapes; or count segments, triangles, and rectangles.",
-            "analyze_vi": "1. Với chu vi hình bậc thang/cắt góc: thử 'đẩy' các cạnh nhỏ ra ngoài.\n2. Với đếm hình: đánh số từng hình đơn (1, 2, 3...) rồi đếm hình ghép 2, ghép 3.",
-            "analyze_en": "1. For cut-corner perimeter: push inner edges outward.\n2. For counting shapes: label single parts (1, 2, 3...) then count 2-part, 3-part shapes.",
-            "solve_vi": "Chu vi hình chữ nhật = (Dài + Rộng) × 2. Diện tích = Dài × Rộng. Đếm đoạn thẳng trên n điểm: (n-1) + (n-2) + ... + 1.",
-            "solve_en": "Rectangle perimeter = (L + W) × 2. Area = L × W. Segments from n points: (n-1) + (n-2) + ... + 1.",
-            "example_vi": "Ví dụ (HK1 Lớp 4): Trên đường thẳng lấy 4 điểm. Có bao nhiêu đoạn thẳng? Giải: Đếm từ trái sang: 3 + 2 + 1 = 6 đoạn thẳng.",
-            "example_en": "Example: 4 points lie on a straight line. How many line segments are there? Solution: 3 + 2 + 1 = 6 segments."
-        }
+        "title_vi": "Chu vi, Diện tích & Đếm hình",
+        "title_en": "Perimeter, Area & Counting Shapes",
+        "desc_vi": "Phân biệt đường viền với mặt bên trong, mẹo dời cạnh và đếm hình theo nhóm.",
+        "desc_en": "Border vs inside area, edge-shifting trick, and systematic shape counting.",
+        "lesson": LESSONS["c5"]
     },
     {
         "id": "c6",
         "num": 6,
         "icon": "🎯",
         "color": "#db2777",
-        "title_vi": "Tổ hợp, Đếm số & Chuồng bồ câu",
-        "title_en": "Combinatorics & Pigeonhole Principle",
-        "desc_vi": "Lập số có điều kiện, đếm cách chọn và tìm số lần lấy ít nhất để chắc chắn.",
-        "desc_en": "Forming numbers with rules, counting choices, and worst-case guarantee problems.",
-        "lesson": {
-            "recog_vi": "Hỏi 'lập được bao nhiêu số', 'có bao nhiêu cách chọn', hoặc 'lấy ra ít nhất bao nhiêu để CHẮC CHẮN có...'.",
-            "recog_en": "Asks 'how many numbers can be formed', 'how many ways', or 'at least how many to GUARANTEE...'.",
-            "analyze_vi": "1. Lập số: chú ý chữ số 0 không đứng đầu.\n2. Bài 'chắc chắn': nghĩ đến trường hợp XUI XẺO NHẤT (xấu nhất).",
-            "analyze_en": "1. Forming numbers: 0 cannot be the first digit.\n2. 'Guarantee' problems: think of the WORST-CASE scenario first.",
-            "solve_vi": "Dùng quy tắc nhân số cách chọn từng hàng. Với bài chắc chắn: lấy tối đa các trường hợp không mong muốn, rồi cộng thêm 1.",
-            "solve_en": "Multiply the number of choices for each position. For worst-case: take the maximum unwanted items, then add 1.",
-            "example_vi": "Ví dụ (HK1 Lớp 4): Hộp có 4 bi đỏ và 3 bi xanh. Lấy ít nhất mấy viên để chắc chắn có 1 bi đỏ? Giải: Xui nhất là lấy hết 3 bi xanh trước. Lấy thêm 1 viên nữa (3 + 1 = 4 viên) chắc chắn có bi đỏ.",
-            "example_en": "Example: A box has 4 red and 3 blue marbles. At least how many to guarantee 1 red? Solution: Worst case is picking all 3 blue first. Pick 1 more (3 + 1 = 4) to guarantee a red marble."
-        }
+        "title_vi": "Lập số & Bốc bi chắc chắn",
+        "title_en": "Making Numbers & Worst-Case Picks",
+        "desc_vi": "Vẽ ô trống lập số (nhớ số 0!) và nghĩ tình huống xui nhất để chắc chắn.",
+        "desc_en": "Digit-box counting (watch out for 0!) and worst-case guarantees.",
+        "lesson": LESSONS["c6"]
     }
 ]
 
@@ -836,8 +783,159 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   }
   .lesson-pills {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 10px; margin-bottom: 20px;
+    gap: 10px; margin-bottom: 24px;
   }
+  /* Pedagogical 8-part Lesson Styles */
+  .lesson-header {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 22px;
+    padding-bottom: 16px; border-bottom: 2px solid #f1f5f9;
+  }
+  .lesson-icon {
+    width: 56px; height: 56px; border-radius: 16px; color: #fff; font-size: 1.7rem;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.12);
+  }
+  .lesson-kicker {
+    font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary);
+  }
+  .sec-en { font-weight: 500; font-size: 0.9rem; color: var(--muted); }
+  .lesson-sec {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+    padding: 20px 22px; margin-bottom: 18px;
+  }
+  .sec-try { background: #fffbeb; border-color: #fde68a; }
+  .sec-head {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+  }
+  .sec-head h3 { margin: 0; font-size: 1.06rem; }
+  .sec-num {
+    width: 28px; height: 28px; border-radius: 999px; background: var(--primary); color: #fff;
+    font-weight: 800; font-size: 0.85rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .hook-box {
+    background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 12px;
+    padding: 14px 16px; font-size: 1.04rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+  }
+  .goal-title { font-weight: 700; margin: 14px 0 6px; font-size: 0.94rem; color: #334155; }
+  .goal-list { margin: 0; padding-left: 0; list-style: none; }
+  .goal-list li { padding: 4px 0; font-size: 0.96rem; }
+  .key-box {
+    background: linear-gradient(135deg, #ecfeff, #f0fdf4); border: 1.5px solid #67e8f9;
+    border-radius: 14px; padding: 16px 18px;
+  }
+  .key-text { font-size: 1.02rem; line-height: 1.65; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .key-visual, .step-visual { margin-top: 12px; overflow-x: auto; }
+  .method-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .method-list li {
+    display: flex; align-items: flex-start; gap: 12px; background: #f8fafc;
+    padding: 12px 14px; border-radius: 12px; border: 1px solid #e2e8f0;
+  }
+  .m-num {
+    width: 26px; height: 26px; border-radius: 8px; background: #e0f2fe; color: #0369a1;
+    font-weight: 800; font-size: 0.85rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .example-box {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px 18px; margin-bottom: 14px;
+  }
+  .ex-title { font-weight: 800; color: var(--primary-dark); margin-bottom: 8px; font-size: 1rem; }
+  .ex-problem {
+    background: #fff; border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+  }
+  .ex-progress { height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 12px 0; }
+  .ex-progress > div { height: 100%; background: var(--success); transition: width .25s; }
+  .steps-wrap { display: grid; gap: 10px; margin-bottom: 12px; }
+  .step-row {
+    display: flex; align-items: flex-start; gap: 12px; background: #fff;
+    border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px;
+  }
+  .step-row.step-new { border-color: #38bdf8; box-shadow: 0 2px 10px rgba(56,189,248,0.14); }
+  .step-dot {
+    width: 26px; height: 26px; border-radius: 999px; background: #dcfce7; color: #166534;
+    font-weight: 800; font-size: 0.84rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .step-body { flex: 1; min-width: 0; }
+  .ex-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .ex-tip { font-size: 0.86rem; color: var(--muted); font-style: italic; }
+  .ex-answer {
+    background: #dcfce7; color: #14532d; border-radius: 10px; padding: 10px 14px; margin-bottom: 8px;
+  }
+  .ex-check {
+    background: #f0f9ff; color: #0c4a6e; border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; font-size: 0.93rem;
+  }
+  .hint-line {
+    background: #fff; border: 1px dashed #f59e0b; border-radius: 10px; padding: 9px 12px; margin-top: 8px; font-size: 0.94rem;
+  }
+  .try-ok { background: #dcfce7; border: 1px solid #86efac; border-radius: 12px; padding: 12px 14px; margin-top: 12px; }
+  .try-bad { background: #fee2e2; border: 1px solid #fca5a5; border-radius: 12px; padding: 12px 14px; margin-top: 12px; }
+  .mistake-grid { display: grid; gap: 10px; }
+  .mistake-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px; background: #f8fafc; border-radius: 12px; padding: 12px 14px; border: 1px solid var(--border);
+  }
+  .mk-wrong { color: #991b1b; background: #fef2f2; padding: 8px 12px; border-radius: 8px; font-size: 0.93rem; }
+  .mk-fix { color: #14532d; background: #f0fdf4; padding: 8px 12px; border-radius: 8px; font-size: 0.93rem; }
+  .vocab-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px;
+  }
+  .vocab-item {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+    text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 2px; position: relative;
+  }
+  .vocab-item:hover { border-color: var(--primary); background: var(--primary-light); }
+  .vocab-item b { color: var(--primary-dark); font-size: 0.96rem; }
+  .vocab-item span { color: var(--muted); font-size: 0.85rem; }
+  .vocab-item i { position: absolute; top: 8px; right: 10px; font-style: normal; font-size: 0.85rem; }
+  .parent-box {
+    background: #faf5ff; border: 1px solid #e9d5ff; color: #581c87;
+    border-radius: 14px; padding: 14px 18px; font-size: 0.94rem;
+  }
+  .en-details {
+    margin-top: 6px; font-size: 0.88rem; color: #475569;
+  }
+  .en-details summary {
+    cursor: pointer; color: #0369a1; font-weight: 600; font-size: 0.82rem; user-select: none;
+  }
+  .en-details > div, .en-details > ol {
+    margin-top: 4px; background: #f8fafc; border-left: 3px solid #94a3b8;
+    padding: 6px 12px; border-radius: 6px;
+  }
+  .tts-mini { flex-shrink: 0; padding: 5px 9px; }
+  /* Visual helpers inside lessons */
+  table.lt { border-collapse: collapse; margin: 6px auto; background: #fff; border-radius: 10px; overflow: hidden; }
+  table.lt th, table.lt td { border: 1.5px solid #cbd5e1; padding: 7px 14px; text-align: center; font-size: 0.93rem; }
+  table.lt th { background: #f1f5f9; font-weight: 700; }
+  table.lt td.x { color: #dc2626; font-weight: 800; background: #fef2f2; }
+  table.lt td.ok { color: #16a34a; font-weight: 800; background: #dcfce7; }
+  table.lt td.new { outline: 2.5px solid #0284c7; outline-offset: -2px; }
+  .chain { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 6px 0; }
+  .nb {
+    background: #fff; border: 2px solid #7c3aed; color: #4c1d95; font-weight: 800;
+    padding: 5px 12px; border-radius: 10px; font-size: 0.98rem;
+  }
+  .nb.hl { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .jump { color: #d97706; font-weight: 800; font-size: 0.88rem; padding: 0 2px; }
+  .bars { display: grid; gap: 8px; margin: 6px 0; }
+  .bar-row { display: flex; align-items: center; gap: 10px; }
+  .bar-lbl { min-width: 48px; font-weight: 700; font-size: 0.9rem; }
+  .bar-track { display: flex; gap: 3px; align-items: center; }
+  .bar-seg {
+    height: 28px; border-radius: 6px; color: #0f172a; font-weight: 800; font-size: 0.86rem;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .bar-total { font-size: 0.86rem; color: #0369a1; font-weight: 700; margin-left: 58px; }
+  .slot {
+    background: #fdf2f8; border: 2px dashed #db2777; border-radius: 10px; padding: 6px 12px;
+    display: inline-flex; flex-direction: column; align-items: center; min-width: 64px;
+  }
+  .slot b { font-size: 1.05rem; color: #9d174d; }
+  .slot small { font-size: 0.74rem; color: #64748b; }
+  .tree { display: grid; gap: 6px; justify-content: center; margin: 6px 0; }
+  .tree-branch { display: flex; align-items: center; gap: 8px; }
+  .leaf { background: #e0f2fe; color: #0369a1; font-weight: 800; padding: 4px 10px; border-radius: 8px; }
+  .marbles { font-size: 1.35rem; text-align: center; letter-spacing: 3px; }
+  .marble-note { text-align: center; font-size: 0.85rem; color: #475569; margin-top: 2px; }
   .stat-row {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 14px; margin: 16px 0 24px;
@@ -1484,41 +1582,181 @@ function renderLessons() {
   `).join('');
 
   const t = TOPICS.find(x => x.id === currentLessonId);
-  const L = t.lesson;
-  const cont = document.getElementById('lesson-content');
-  cont.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-      <h2 style="margin:0;">${t.icon} Chuyên đề ${t.num}: ${t.title_vi}</h2>
-      <button class="btn btn-tts btn-sm" onclick="speakLessonExample('${t.id}')">🔊 Nghe ví dụ mẫu (TTS)</button>
+  const D = t.lesson;
+  const tid = t.id;
+  const isEn = state.langMode === 'en';
+  const H = (vi, en) => isEn ? en : (state.langMode === 'bi' ? `${vi} <span class="sec-en">· ${en}</span>` : vi);
+  const tts = (part, i, j) => `<button class="btn btn-tts btn-sm tts-mini" title="Nghe đọc" onclick="speakLessonPart('${tid}','${part}',${i},${j})">🔊</button>`;
+  const sec = (num, icon, vi, en, body, extraCls = '') => `
+    <section class="lesson-sec ${extraCls}">
+      <div class="sec-head"><span class="sec-num">${num}</span><h3>${icon} ${H(vi, en)}</h3></div>
+      ${body}
+    </section>`;
+
+  // ① Hook + goals
+  const goalsHtml = `<ul class="goal-list">${D.goals.map(g => `<li>🎯 ${LT(g)}</li>`).join('')}</ul>${enListDetails(D.goals)}`;
+  const s1 = sec(1, '🎬', 'Khởi động', 'Warm-up', `
+    <div class="hook-box"><div>${LT(D.hook)}</div>${tts('hook', 0, 0)}</div>
+    ${enDetails(D.hook)}
+    <div class="goal-title">${isEn ? 'After this lesson you can:' : 'Sau bài này con sẽ:'}</div>
+    ${goalsHtml}`);
+
+  // ② Key idea
+  const s2 = sec(2, '💡', 'Bí kíp chính', 'Key idea', `
+    <div class="key-box">
+      <div class="key-text"><div>${LT(D.key)}</div>${tts('key', 0, 0)}</div>
+      ${D.key_visual ? `<div class="key-visual">${D.key_visual}</div>` : ''}
     </div>
-    <div class="lesson-block">
-      <strong>1. Nhận diện dạng đề / Pattern Recognition:</strong>
-      ${renderBi(L.recog_vi, L.recog_en)}
-    </div>
-    <div class="lesson-block">
-      <strong>2. Cách phân tích (Đọc – Lọc – Vẽ) / Analysis:</strong>
-      ${renderBi(L.analyze_vi.replace(/\\n/g,'<br>'), L.analyze_en.replace(/\\n/g,'<br>'))}
-    </div>
-    <div class="lesson-block">
-      <strong>3. Cách giải chuẩn & Mẹo kiểm tra / Standard Method:</strong>
-      ${renderBi(L.solve_vi, L.solve_en)}
-    </div>
-    <div class="lesson-block" style="border-left-color:#16a34a;background:#f0fdf4;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <strong>4. Ví dụ minh họa cho HK1 Lớp 4 / Example:</strong>
-        <button class="btn btn-tts btn-sm" onclick="speakLessonExample('${t.id}')">🔊 Đọc lời giải ví dụ</button>
+    ${enDetails(D.key)}`);
+
+  // ③ Method steps
+  const s3 = sec(3, '🪜', 'Các bước làm bài', 'Step-by-step method', `
+    <ol class="method-list">${D.method.map((m, i) => `<li><span class="m-num">${i + 1}</span><div>${LT(m)}</div></li>`).join('')}</ol>
+    ${enListDetails(D.method)}`);
+
+  // ④ Worked examples (progressive step-by-step reveal)
+  const exHtml = D.examples.map((ex, i) => {
+    const k = `${tid}_${i}`;
+    const shown = lessonReveal[k] || 0;
+    const total = ex.steps.length;
+    const stepsHtml = ex.steps.slice(0, shown).map((s, j) => `
+      <div class="step-row ${j === shown - 1 ? 'step-new' : ''}">
+        <span class="step-dot">${j + 1}</span>
+        <div class="step-body">
+          <div>${LT(s)}</div>${enDetails(s)}
+          ${s.visual ? `<div class="step-visual">${s.visual}</div>` : ''}
+        </div>
+        ${tts('step', i, j)}
+      </div>`).join('');
+    const done = shown >= total;
+    const progress = `<div class="ex-progress"><div style="width:${Math.round(shown * 100 / total)}%"></div></div>`;
+    return `
+      <div class="example-box">
+        <div class="ex-title">${LT(ex.title)}</div>
+        <div class="ex-problem"><div>📝 ${LT(ex.problem)}</div>${tts('problem', i, 0)}</div>
+        ${enDetails(ex.problem)}
+        ${progress}
+        <div class="steps-wrap">${stepsHtml}</div>
+        ${!done ? `
+          <div class="ex-actions">
+            <button class="btn btn-primary btn-sm" onclick="revealStep('${tid}',${i},1)">👉 ${isEn ? 'Show step' : 'Mở bước'} ${shown + 1}/${total}</button>
+            ${shown === 0
+              ? `<span class="ex-tip">${isEn ? 'Think first, then open one step at a time!' : 'Con tự nghĩ thử trước, rồi bấm mở từng bước để so sánh nhé!'}</span>`
+              : `<button class="btn btn-outline btn-sm" onclick="revealStep('${tid}',${i},99)">${isEn ? 'Show all' : 'Mở hết các bước'}</button>`}
+          </div>` : `
+          <div class="ex-answer">🎯 <b>${isEn ? 'Answer' : 'Đáp số'}:</b> ${LT(ex.answer)}</div>
+          ${ex.check ? `<div class="ex-check">🔍 <b>${isEn ? 'Double-check' : 'Kiểm tra lại'}:</b> ${LT(ex.check)}${ex.check_visual ? `<div class="step-visual">${ex.check_visual}</div>` : ''}</div>` : ''}
+          <button class="btn btn-outline btn-sm" onclick="revealStep('${tid}',${i},-99)">↺ ${isEn ? 'Start over' : 'Xem lại từng bước'}</button>`}
+      </div>`;
+  }).join('');
+  const s4 = sec(4, '👀', 'Làm mẫu từng bước', 'Worked examples', exHtml);
+
+  // ⑤ Try it right away
+  const tr = D.try;
+  const ts = lessonTry[tid] || { hints: 0, picked: null };
+  const optLabels = isEn ? tr.opts_en : tr.opts_vi;
+  const answered = ts.picked !== null;
+  const optsHtml = optLabels.map((o, i) => {
+    let cls = 'opt-btn';
+    if (answered) {
+      if (i === tr.ans) cls += ' correct';
+      else if (i === ts.picked) cls += ' wrong';
+    }
+    return `<button class="${cls}" ${answered ? 'disabled' : ''} onclick="pickTry('${tid}',${i})"><span class="opt-letter">${String.fromCharCode(65 + i)}</span><span>${o}</span></button>`;
+  }).join('');
+  const hintsHtml = tr.hints.slice(0, ts.hints).map((h, i) => `<div class="hint-line">💡 <b>${isEn ? 'Hint' : 'Gợi ý'} ${i + 1}:</b> ${LT(h)}</div>`).join('');
+  const s5 = sec(5, '✋', 'Con thử sức ngay', 'Your turn', `
+    <div class="ex-problem"><div>${LT(tr.problem)}</div>${tts('try', 0, 0)}</div>
+    ${enDetails(tr.problem)}
+    ${hintsHtml}
+    ${!answered && ts.hints < tr.hints.length ? `<button class="btn btn-outline btn-sm" style="margin-top:10px;" onclick="showTryHint('${tid}')">💡 ${isEn ? 'Need a hint?' : 'Cần gợi ý?'} (${ts.hints}/${tr.hints.length})</button>` : ''}
+    <div class="opts-grid">${optsHtml}</div>
+    ${answered ? `
+      <div class="${ts.picked === tr.ans ? 'try-ok' : 'try-bad'}">
+        <b>${ts.picked === tr.ans ? (isEn ? '🎉 Awesome! You nailed it!' : '🎉 Giỏi quá! Con hiểu bài rồi đấy!') : (isEn ? '💪 Almost! Read the tip below and try again.' : '💪 Chưa trúng rồi — con xem giải thích ngắn bên dưới nhé.')}</b>
+        <div style="margin-top:6px;">${LT(tr.expl)}</div>
+        ${tr.visual ? `<div class="step-visual">${tr.visual}</div>` : ''}
+        <button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="resetTry('${tid}')">↺ ${isEn ? 'Try again' : 'Thử lại'}</button>
+      </div>` : ''}`, 'sec-try');
+
+  // ⑥ Common traps
+  const s6 = sec(6, '⚠️', 'Bẫy hay gặp (Con nhớ tránh nhé!)', 'Common traps', `
+    <div class="mistake-grid">${D.mistakes.map(m => `
+      <div class="mistake-row">
+        <div class="mk-wrong">❌ ${LT(m.wrong)}</div>
+        <div class="mk-fix">✅ ${LT(m.fix)}</div>
+      </div>`).join('')}</div>`);
+
+  // ⑦ English Math Vocabulary (tap to hear pronunciation)
+  const s7 = sec(7, '🔤', 'Từ khóa Toán Tiếng Anh (Chạm để nghe 🔊)', 'Math English Keywords', `
+    <div class="vocab-grid">${D.vocab.map(([en, vi]) => `
+      <button class="vocab-item" onclick="speakText('${en.replace(/'/g, '')}','en-US')"><b>${en}</b><span>${vi}</span><i>🔊</i></button>`).join('')}</div>`);
+
+  // ⑧ Parent coaching tip
+  const s8 = `<div class="parent-box">👨‍👩‍👧 <b>${isEn ? 'For parents' : 'Góc ba mẹ đồng hành'}:</b> ${LT(D.parent)}</div>`;
+
+  document.getElementById('lesson-content').innerHTML = `
+    <div class="lesson-header">
+      <div class="lesson-icon" style="background:${t.color};">${t.icon}</div>
+      <div>
+        <div class="lesson-kicker">${isEn ? 'Topic' : 'Chuyên đề'} ${t.num}</div>
+        <h2 style="margin:2px 0 0;">${isEn ? t.title_en : t.title_vi}</h2>
+        ${state.langMode === 'bi' ? `<div class="sec-en">${t.title_en}</div>` : ''}
       </div>
-      <div style="margin-top:6px;">${renderBi(L.example_vi, L.example_en)}</div>
     </div>
-    <div style="margin-top:12px;">
-      <button class="btn btn-primary" onclick="quickPracticeTopic('${t.id}')">✏️ Thực hành Chuyên đề ${t.num} ngay</button>
-    </div>
-  `;
+    ${s1}${s2}${s3}${s4}${s5}${s6}${s7}${s8}
+    <div style="margin-top:20px;text-align:center;">
+      <button class="btn btn-primary" onclick="quickPracticeTopic('${tid}')">🚀 ${isEn ? 'Practise Topic' : 'Vào luyện 5 câu Chuyên đề'} ${t.num}</button>
+    </div>`;
 }
 
-function speakLessonExample(topicId) {
-  const t = TOPICS.find(x => x.id === topicId);
-  speakBilingual(t.lesson.example_vi, t.lesson.example_en);
+// ---------- Pedagogical Lesson Interactive Helpers ----------
+let lessonReveal = {};
+let lessonTry = {};
+
+function LT(obj) {
+  if (!obj) return '';
+  return state.langMode === 'en' ? (obj.en || obj.vi) : obj.vi;
+}
+function enDetails(obj) {
+  if (state.langMode !== 'bi' || !obj || !obj.en) return '';
+  return `<details class="en-details"><summary>🇬🇧 Xem bản Tiếng Anh (English)</summary><div>${obj.en}</div></details>`;
+}
+function enListDetails(list) {
+  if (state.langMode !== 'bi' || !list || !list.length) return '';
+  return `<details class="en-details"><summary>🇬🇧 Xem bản Tiếng Anh (English)</summary><ol style="margin:4px 0;padding-left:20px;">${list.map(x => `<li>${x.en}</li>`).join('')}</ol></details>`;
+}
+function revealStep(tid, i, n) {
+  const k = `${tid}_${i}`;
+  const total = TOPICS.find(x => x.id === tid).lesson.examples[i].steps.length;
+  lessonReveal[k] = Math.max(0, Math.min(total, (lessonReveal[k] || 0) + n));
+  renderLessons();
+}
+function showTryHint(tid) {
+  const ts = lessonTry[tid] || { hints: 0, picked: null };
+  ts.hints++;
+  lessonTry[tid] = ts;
+  renderLessons();
+}
+function pickTry(tid, i) {
+  const ts = lessonTry[tid] || { hints: 0, picked: null };
+  ts.picked = i;
+  lessonTry[tid] = ts;
+  renderLessons();
+}
+function resetTry(tid) {
+  lessonTry[tid] = { hints: 0, picked: null };
+  renderLessons();
+}
+function speakLessonPart(tid, part, i, j) {
+  const D = TOPICS.find(x => x.id === tid).lesson;
+  let obj = null;
+  if (part === 'hook') obj = D.hook;
+  else if (part === 'key') obj = D.key;
+  else if (part === 'problem') obj = D.examples[i].problem;
+  else if (part === 'step') obj = D.examples[i].steps[j];
+  else if (part === 'try') obj = D.try.problem;
+  if (obj) speakBilingual(obj.vi, obj.en);
 }
 
 // ==================== TAB 3: PRACTICE & QUIZ ====================
